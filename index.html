@@ -175,14 +175,16 @@ body::before{
 .card .inner{position:absolute;inset:0}
 .card.up{cursor:pointer}
 .board[data-mode="klondike"] .card.up,.board[data-mode="spider"] .card.up,.board[data-mode="free"] .card.up,.board[data-mode="yukon"] .card.up{cursor:grab}
+.card.dealing,.board.dealing .card{will-change:transform}
 .face,.back{
   position:absolute;inset:0;border-radius:calc(var(--cw)*.07);overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:0 2px 5px rgba(0,0,0,.38);
 }
-.back{transform:scaleX(1);transition:transform .2s ease-out calc(var(--fd,0ms) + .2s)}
-.card.up .back{transform:scaleX(0);transition:transform .2s ease-in var(--fd,0ms)}
+.back{transform:perspective(700px) rotateY(0deg);transition:transform .34s cubic-bezier(.22,.72,.26,1) var(--fd,0ms)}
+.card.up .back{transform:perspective(700px) rotateY(-180deg)}
 .face{
-  transform:scaleX(0);transition:transform .2s ease-in var(--fd,0ms),filter .2s ease;color:var(--ink);
+  transform:perspective(700px) rotateY(180deg);transition:transform .34s cubic-bezier(.22,.72,.26,1) var(--fd,0ms),filter .2s ease;color:var(--ink);
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23c4922a' stroke-opacity='.65' stroke-width='.75'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z'/%3E%3Cpath d='M10 5.5L14.5 10L10 14.5L5.5 10Z' stroke-opacity='.85'/%3E%3C/g%3E%3Cg fill='%23c4922a'%3E%3Ccircle cx='10' cy='10' r='1.3' fill-opacity='.85'/%3E%3Ccircle cx='0' cy='0' r='1' fill-opacity='.65'/%3E%3Ccircle cx='20' cy='0' r='1' fill-opacity='.65'/%3E%3Ccircle cx='0' cy='20' r='1' fill-opacity='.65'/%3E%3Ccircle cx='20' cy='20' r='1' fill-opacity='.65'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--cw)*.17) calc(var(--cw)*.17),
     linear-gradient(155deg,#fffdf3 0%,#f6edd3 100%);
@@ -463,7 +465,8 @@ body::before{
 .card.blocked .face{filter:brightness(.74) saturate(.84)}
 .card.red{--ink:var(--ink-red);--tint:rgba(195,38,46,.13);--tint2:rgba(195,38,46,.35)}
 .card.blk{--ink:var(--ink-black);--tint:rgba(26,32,48,.12);--tint2:rgba(26,32,48,.35)}
-.card.up .face{transform:scaleX(1);transition:transform .2s ease-out calc(var(--fd,0ms) + .2s)}
+.card.up .face{transform:perspective(700px) rotateY(0deg)}
+@media (prefers-reduced-motion:reduce){.card,.face,.back{transition-duration:.01ms!important;transition-delay:0ms!important}}
 .card.dragging .face{box-shadow:0 14px 28px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
 .card.drop .face{box-shadow:0 0 0 2px var(--brass),0 0 16px 3px rgba(226,184,106,.65)}
 .card.selected .face{box-shadow:0 0 0 2.5px #ffe08a,0 0 20px 5px rgba(255,215,110,.85)}
@@ -1505,7 +1508,7 @@ function snapshot(){hist.push(JSON.stringify(G));if(hist.length>300)hist.shift()
 /* ---------- game flow ---------- */
 function newGame(){
   breakStreakIfAbandoned();
-  clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(settleT);
+  clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(settleT);board.classList.remove('dealing');
   autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;drag=null;autoPrompted=false;lostShown=false;
   if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}else{pickRandomCustomTheme();}syncModeUI();
   clearTimeout(winT);stopFx();
@@ -1531,24 +1534,26 @@ function newGame(){
   if(mode==='pyramid'){dealPyramid(deck);return;}
   G={mode:'klondike',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0;
     for(var r=0;r<7;r++){
       for(var c=r;c<7;c++){
         var id=G.stock.pop();G.tab[c].push(id);G.up[id]=(r===c);
-        els[id].style.setProperty('--d',n*40+'ms');
-        els[id].style.setProperty('--fd',(n*40+240)+'ms');
+        els[id].style.setProperty('--d',n*24+'ms');
+        els[id].style.setProperty('--fd',(n*24+200)+'ms');
         lift.add(id);n++;
       }
     }
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
-    },n*40+700);
-  },60);
+    },n*24+560);
+  },50);
 }
 
 function drawStock(){
