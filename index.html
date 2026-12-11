@@ -177,6 +177,8 @@ body::before{
 .board[data-mode="klondike"] .card.up,.board[data-mode="spider"] .card.up,.board[data-mode="free"] .card.up,.board[data-mode="yukon"] .card.up{cursor:grab}
 .card.dealing{will-change:transform}
 .board.dealing .face,.board.dealing .back{transition:none!important}
+.deal-cover{z-index:700;pointer-events:none;transition:none!important}
+.deal-cover[hidden]{display:none}
 .face,.back{
   position:absolute;inset:0;border-radius:calc(var(--cw)*.07);overflow:hidden;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -824,10 +826,10 @@ var DEFAULT_MSG='';
 
 var board=$('#board');
 var G=null,L={cw:60,ch:84,gap:8,off:0,tabY:100,du:20,dd:9,allowed:300};
-var POS=[],els=[],colY=[0,0,0,0,0,0,0],slots={},stockBadge=null;
+var POS=[],els=[],colY=[0,0,0,0,0,0,0],slots={},stockBadge=null,dealCover=null;
 var lift=new Set(),hist=[],drawMode=1,won=false,busy=false;
 var autoRun=false,celebrating=false,fxRaf=0,winT=0;
-var lastTap={id:-1,t:0},hintTimer=0,newArmed=0,settleT=0,dealT1=0,dealT2=0,dealRaf=0,drag=null;
+var lastTap={id:-1,t:0},hintTimer=0,newArmed=0,settleT=0,dealT1=0,dealT2=0,dealCoverT=0,dealRaf=0,drag=null;
 var pyrSel=null; /* selected card info for Pyramid */
 var autoPrompted=false,lostShown=false;
 
@@ -1304,6 +1306,11 @@ function build(){
     e.innerHTML='<div class="inner">'+faceHTML(id)+backHTML()+'</div>';
     board.appendChild(e);els[id]=e;
   }
+  dealCover=document.createElement('div');
+  dealCover.className='card deal-cover';
+  dealCover.innerHTML='<div class="inner">'+backHTML()+'</div>';
+  dealCover.hidden=true;
+  board.appendChild(dealCover);
 }
 
 /* ---------- layout + render ---------- */
@@ -1515,11 +1522,18 @@ function startDeal(populateFn){
       dealRaf=requestAnimationFrame(function(){
         if(!G)return;
         board.classList.remove('snap');
-        var maxDelay=populateFn()||0;
+        var res=populateFn()||{delay:0,lastId:-1};
+        var maxDelay=res.delay||0;
+        if(dealCover&&res.lastId>=0&&POS[res.lastId]){
+          dealCover.style.transform='translate3d('+POS[res.lastId].x+'px,'+POS[res.lastId].y+'px,0)';
+          dealCover.hidden=false;
+          dealCoverT=setTimeout(function(){if(dealCover)dealCover.hidden=true;},maxDelay+40);
+        }
         SFX.flick();
         render();
         dealT2=setTimeout(function(){
           board.classList.remove('dealing');
+          if(dealCover)dealCover.hidden=true;
           els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
           lift.clear();busy=false;render();ui();
         },maxDelay+350);
@@ -1529,7 +1543,7 @@ function startDeal(populateFn){
 }
 function newGame(){
   breakStreakIfAbandoned();
-  clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(settleT);cancelAnimationFrame(dealRaf);board.classList.remove('dealing');
+  clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(dealCoverT);clearTimeout(settleT);cancelAnimationFrame(dealRaf);board.classList.remove('dealing');if(dealCover)dealCover.hidden=true;
   autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;drag=null;autoPrompted=false;lostShown=false;
   if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}else{pickRandomCustomTheme();}syncModeUI();
   clearTimeout(winT);stopFx();
@@ -1556,15 +1570,15 @@ function newGame(){
   G={mode:'klondike',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0;
+    var n=0,last=-1;
     for(var r=0;r<7;r++){
       for(var c=r;c<7;c++){
         var id=G.stock.pop();G.tab[c].push(id);G.up[id]=(r===c);
         els[id].style.setProperty('--d',n*16+'ms');
-        lift.add(id);n++;
+        lift.add(id);last=id;n++;
       }
     }
-    return (n-1)*16;
+    return {delay:(n-1)*16,lastId:last};
   });
 }
 
@@ -1834,19 +1848,19 @@ function dealYukon(deck){
   G={mode:'yukon',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0,c,r,id;
+    var n=0,c,r,id,last=-1;
     /* Col 0: 1 face up. Cols 1..6: c face down + 5 face up */
     id=G.stock.pop();G.tab[0].push(id);G.up[id]=true;
     els[id].style.setProperty('--d',n*16+'ms');
-    lift.add(id);n++;
+    lift.add(id);last=id;n++;
     for(c=1;c<7;c++){
       for(r=0;r<c+5;r++){
         id=G.stock.pop();G.tab[c].push(id);G.up[id]=(r>=c);
         els[id].style.setProperty('--d',n*16+'ms');
-        lift.add(id);n++;
+        lift.add(id);last=id;n++;
       }
     }
-    return (n-1)*16;
+    return {delay:(n-1)*16,lastId:last};
   });
 }
 function yukonAuto(id){
@@ -1934,13 +1948,13 @@ function dealPyramid(deck){
   G={mode:'pyramid',p:Array(28).fill(-1),stock:deck,waste:[],removed:[],up:Array(52).fill(false),score:0,moves:0,recycles:0};
   lift=new Set();busy=true;pyrSel=null;
   startDeal(function(){
-    var n=0,i,id;
+    var n=0,i,id,last=-1;
     for(i=0;i<28;i++){
       id=G.stock.pop();G.p[i]=id;G.up[id]=true;
       els[id].style.setProperty('--d',n*18+'ms');
-      lift.add(id);n++;
+      lift.add(id);last=id;n++;
     }
-    return (n-1)*18;
+    return {delay:(n-1)*18,lastId:last};
   });
 }
 function pyrDraw(){
@@ -2096,14 +2110,14 @@ function dealTri(deck){
   G={mode:'tri',t:Array(28).fill(-1),stock:deck,waste:[],up:Array(52).fill(false),score:0,moves:0,streak:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0,i,id;
+    var n=0,i,id,last=-1;
     function stagger(id){
       els[id].style.setProperty('--d',n*18+'ms');
-      lift.add(id);n++;
+      lift.add(id);last=id;n++;
     }
     for(i=0;i<28;i++){id=G.stock.pop();G.t[i]=id;G.up[id]=i>=18;stagger(id);}
     id=G.stock.pop();G.up[id]=true;G.waste.push(id);stagger(id);
-    return (n-1)*18;
+    return {delay:(n-1)*18,lastId:last};
   });
 }
 function triDraw(){
@@ -2244,14 +2258,14 @@ function dealSpider(){
   G={mode:'spider',suits:suits,tab:[[],[],[],[],[],[],[],[],[],[]],stock:deck,done:[],up:Array(104).fill(false),score:500,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0,r,c,id;
+    var n=0,r,c,id,last=-1;
     for(r=0;r<6;r++)for(c=0;c<10;c++){
       if(r===5&&c>=4)continue;
       id=G.stock.pop();G.tab[c].push(id);G.up[id]=(r===5)||(r===4&&c>=4);
       els[id].style.setProperty('--d',n*14+'ms');
-      lift.add(id);n++;
+      lift.add(id);last=id;n++;
     }
-    return (n-1)*14;
+    return {delay:(n-1)*14,lastId:last};
   });
 }
 function spiderDeal(){
@@ -2356,14 +2370,14 @@ function dealGolf(deck){
   G={mode:'golf',tab:[[],[],[],[],[],[],[]],stock:deck,waste:[],up:Array(52).fill(false),score:0,moves:0,streak:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0,r,c,id;
+    var n=0,r,c,id,last=-1;
     function stagger(id){
       els[id].style.setProperty('--d',n*16+'ms');
-      lift.add(id);n++;
+      lift.add(id);last=id;n++;
     }
     for(r=0;r<5;r++)for(c=0;c<7;c++){id=G.stock.pop();G.tab[c].push(id);G.up[id]=true;stagger(id);}
     id=G.stock.pop();G.up[id]=true;G.waste.push(id);stagger(id);
-    return (n-1)*16;
+    return {delay:(n-1)*16,lastId:last};
   });
 }
 function golfDraw(){
@@ -2463,14 +2477,14 @@ function dealFree(deck){
   G={mode:'free',cells:[-1,-1,-1,-1],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[],[]],stock:deck,up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
-    var n=0,r,c,id;
+    var n=0,r,c,id,last=-1;
     for(r=0;r<7;r++)for(c=0;c<8;c++){
       if(r===6&&c>=4)continue;
       id=G.stock.pop();G.tab[c].push(id);G.up[id]=true;
       els[id].style.setProperty('--d',n*14+'ms');
-      lift.add(id);n++;
+      lift.add(id);last=id;n++;
     }
-    return (n-1)*14;
+    return {delay:(n-1)*14,lastId:last};
   });
 }
 function fcMove(loc,tgt){
