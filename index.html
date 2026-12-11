@@ -780,6 +780,7 @@ body::before{
 .setting-sub{font-size:.76rem;color:var(--muted);margin-top:2px}
 .face-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
 .swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px;max-height:220px;overflow-y:auto;padding-right:4px}
+.swatch-sep{grid-column:1/-1;border:none;border-top:1px solid rgba(110,76,40,.28);margin:4px 0;width:100%}
 .swatch{
   border:1.5px solid rgba(226,184,106,.28);border-radius:10px;padding:6px;cursor:pointer;
   background:rgba(0,0,0,.22);color:var(--text);text-align:center;font:600 .68rem/1.2 var(--font-ui);
@@ -3286,10 +3287,9 @@ $('#sreset').addEventListener('click',function(){
 function buildSettingsGrids(){
   var tg=$('#themeGrid');
   if(tg){
-    var html='<button type="button" class="swatch" data-themeid="random" aria-pressed="false">'+
-      '<span class="swatch-box" style="background:linear-gradient(135deg,#e2b86a,#95dad8,#da95ae);display:grid;place-items:center;color:#1f1912;font:800 12px/1 var(--font-ui)">✦</span>'+
-      '<span>Random</span></button>';
-    html+=CUSTOM_THEMES.map(function(ct){
+    var classicIds={montecarlo:1,kyoto:1,celestial:1,artdeco:1,mediterranean:1,botanical:1,victorian:1,alpine:1};
+    var animeIds={anime:1,animelight:1,ronin:1,aviator:1,oracle:1,nocturne:1,alchemist:1,astral:1};
+    function renderSwatch(ct){
       var boxBg='radial-gradient(circle at 35% 35%,'+ct.lit+','+ct.mid+' 55%,'+ct.deep+')';
       var cardBg='linear-gradient(160deg,'+ct.back.c1+','+ct.back.c2+')';
       var cardBorder=(ct.back&&ct.back.ink)?ct.back.ink:'#000';
@@ -3298,7 +3298,16 @@ function buildSettingsGrids(){
         '<span style="width:14px;height:20px;border-radius:3px;border:1px solid '+cardBorder+';background:'+cardBg+'"></span>'+
         '</span>'+
         '<span>'+ct.n+'</span></button>';
-    }).join('');
+    }
+    var modernGroup=CUSTOM_THEMES.filter(function(ct){return !classicIds[ct.id]&&!animeIds[ct.id];});
+    var animeGroup=CUSTOM_THEMES.filter(function(ct){return !!animeIds[ct.id];});
+    var classicGroup=CUSTOM_THEMES.filter(function(ct){return !!classicIds[ct.id];});
+    var html='<button type="button" class="swatch" data-themeid="random" aria-pressed="false">'+
+      '<span class="swatch-box" style="background:linear-gradient(135deg,#e2b86a,#95dad8,#da95ae);display:grid;place-items:center;color:#1f1912;font:800 12px/1 var(--font-ui)">✦</span>'+
+      '<span>Random</span></button>';
+    html+=modernGroup.map(renderSwatch).join('');
+    html+='<hr class="swatch-sep">'+animeGroup.map(renderSwatch).join('');
+    html+='<hr class="swatch-sep">'+classicGroup.map(renderSwatch).join('');
     tg.innerHTML=html;
   }
 }
