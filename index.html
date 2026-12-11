@@ -342,6 +342,151 @@ body::before{
   background:rgba(20,12,7,.28);
   color:rgba(245,232,208,.6);
 }
+.board[data-theme="ravnica"] .card.red{--ink:#b82d28}
+.board[data-theme="ravnica"] .card.blk{--ink:#1b222c}
+.board[data-theme="ravnica"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,252,245,.3) 0%,rgba(245,240,230,.36) 100%),
+    url("assets/ravnica/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #524432;
+  box-shadow:0 2px 5px rgba(0,0,0,.42),inset 0 0 0 2px rgba(196,158,76,.22);
+}
+.board[data-theme="ravnica"] .back{
+  background-image:url("assets/ravnica/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #222933;
+  box-shadow:0 2px 5px rgba(0,0,0,.46),inset 0 0 0 2.5px rgba(212,175,90,.5);
+}
+.board[data-theme="ravnica"] .back .b-art{display:none}
+.board[data-theme="ravnica"] .slot{
+  border-color:rgba(222,202,162,.36);
+  background:rgba(14,18,24,.34);
+  color:rgba(222,202,162,.58);
+}
+.board[data-theme="kamigawa"] .card.red{--ink:#c42352}
+.board[data-theme="kamigawa"] .card.blk{--ink:#141a2b}
+.board[data-theme="kamigawa"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(248,252,255,.3) 0%,rgba(236,242,252,.36) 100%),
+    url("assets/kamigawa/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #2b3654;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2px rgba(0,196,214,.2);
+}
+.board[data-theme="kamigawa"] .back{
+  background-image:url("assets/kamigawa/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #151c33;
+  box-shadow:0 2px 5px rgba(0,0,0,.48),inset 0 0 0 2.5px rgba(72,229,242,.48);
+}
+.board[data-theme="kamigawa"] .back .b-art{display:none}
+.board[data-theme="kamigawa"] .slot{
+  border-color:rgba(130,225,245,.36);
+  background:rgba(10,14,28,.36);
+  color:rgba(130,225,245,.58);
+}
+.board[data-theme="eldraine"] .card.red{--ink:#a92429}
+.board[data-theme="eldraine"] .card.blk{--ink:#1a2b22}
+.board[data-theme="eldraine"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,250,240,.3) 0%,rgba(246,238,220,.36) 100%),
+    url("assets/eldraine/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #5c4620;
+  box-shadow:0 2px 5px rgba(0,0,0,.42),inset 0 0 0 2px rgba(196,154,68,.22);
+}
+.board[data-theme="eldraine"] .back{
+  background-image:url("assets/eldraine/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #1c3024;
+  box-shadow:0 2px 5px rgba(0,0,0,.46),inset 0 0 0 2.5px rgba(218,180,94,.52);
+}
+.board[data-theme="eldraine"] .back .b-art{display:none}
+.board[data-theme="eldraine"] .slot{
+  border-color:rgba(232,210,160,.38);
+  background:rgba(12,22,16,.34);
+  color:rgba(232,210,160,.58);
+}
+.board[data-theme="darkmana"] .card.red{--ink:#ad292c}
+.board[data-theme="darkmana"] .card.blk{--ink:#17171c}
+.board[data-theme="darkmana"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(252,250,248,.3) 0%,rgba(242,238,234,.36) 100%),
+    url("assets/darkmana/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #3e3c42;
+  box-shadow:0 2px 5px rgba(0,0,0,.46),inset 0 0 0 2px rgba(160,160,175,.22);
+}
+.board[data-theme="darkmana"] .back{
+  background-image:url("assets/darkmana/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #222126;
+  box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 0 0 2.5px rgba(205,205,216,.48);
+}
+.board[data-theme="darkmana"] .back .b-art{display:none}
+.board[data-theme="darkmana"] .slot{
+  border-color:rgba(210,210,220,.34);
+  background:rgba(12,12,15,.38);
+  color:rgba(210,210,220,.54);
+}
+.board[data-theme="concrete"] .card.red{--ink:#b83227}
+.board[data-theme="concrete"] .card.blk{--ink:#1e2228}
+.board[data-theme="concrete"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,255,255,.32) 0%,rgba(246,245,242,.38) 100%),
+    url("assets/concrete/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #5e5a52;
+  box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 0 0 2px rgba(184,150,78,.22);
+}
+.board[data-theme="concrete"] .back{
+  background-image:url("assets/concrete/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #2c323b;
+  box-shadow:0 2px 5px rgba(0,0,0,.34),inset 0 0 0 2.5px rgba(206,174,104,.5);
+}
+.board[data-theme="concrete"] .back .b-art{display:none}
+.board[data-theme="obsidian"] .card.red{--ink:#b53629}
+.board[data-theme="obsidian"] .card.blk{--ink:#1c1b1d}
+.board[data-theme="obsidian"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,252,248,.3) 0%,rgba(246,240,234,.36) 100%),
+    url("assets/obsidian/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #5c3f30;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2px rgba(200,126,82,.22);
+}
+.board[data-theme="obsidian"] .back{
+  background-image:url("assets/obsidian/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #2b2729;
+  box-shadow:0 2px 5px rgba(0,0,0,.48),inset 0 0 0 2.5px rgba(214,138,94,.52);
+}
+.board[data-theme="obsidian"] .back .b-art{display:none}
+.board[data-theme="obsidian"] .slot{
+  border-color:rgba(224,162,124,.36);
+  background:rgba(18,16,17,.36);
+  color:rgba(224,162,124,.56);
+}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -916,6 +1061,54 @@ var CUSTOM_THEMES=[
     tableImg:'assets/lodge/table.jpg',
     backImg:'assets/lodge/back.jpg',
     back:{c1:'#294433',c2:'#1a2c21',ink:'rgba(242,233,216,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'ravnica',
+    n:'Ravnica Guildhall',
+    lit:'#36404d',mid:'#242b35',deep:'#151920',ink:'#1c222b',muted:'#555d68',bar:['#f1eee8','#e0dbd0'],
+    tableImg:'assets/ravnica/table.jpg',
+    backImg:'assets/ravnica/back.jpg',
+    back:{c1:'#262f3b',c2:'#181e26',ink:'rgba(218,184,104,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'kamigawa',
+    n:'Kamigawa Neon & Ink',
+    lit:'#232d4a',mid:'#161d33',deep:'#0d1120',ink:'#161c2e',muted:'#4e5873',bar:['#eef2f8','#dce3f0'],
+    tableImg:'assets/kamigawa/table.jpg',
+    backImg:'assets/kamigawa/back.jpg',
+    back:{c1:'#18203a',c2:'#0f1426',ink:'rgba(72,229,242,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'eldraine',
+    n:'Eldraine Enchanted Tome',
+    lit:'#2a4734',mid:'#1c3123',deep:'#101f15',ink:'#1c261e',muted:'#525e4d',bar:['#f4eee1','#e4dac4'],
+    tableImg:'assets/eldraine/table.jpg',
+    backImg:'assets/eldraine/back.jpg',
+    back:{c1:'#1f3628',c2:'#122118',ink:'rgba(222,184,96,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'darkmana',
+    n:'Dark Mana',
+    lit:'#2e2d33',mid:'#1e1d22',deep:'#111014',ink:'#1b1b20',muted:'#575760',bar:['#f0eff2','#dfdde3'],
+    tableImg:'assets/darkmana/table.jpg',
+    backImg:'assets/darkmana/back.jpg',
+    back:{c1:'#222126',c2:'#131216',ink:'rgba(205,205,216,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'concrete',
+    n:'Architectural Concrete & Brass',
+    lit:'#d8d5ce',mid:'#c4c0b8',deep:'#a8a49c',ink:'#1e2228',muted:'#5c5c5a',bar:['#f5f4f0','#e7e5df'],
+    tableImg:'assets/concrete/table.jpg',
+    backImg:'assets/concrete/back.jpg',
+    back:{c1:'#313842',c2:'#20252c',ink:'rgba(206,174,104,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'obsidian',
+    n:'Matte Charcoal & Copper',
+    lit:'#363336',mid:'#252326',deep:'#171518',ink:'#1f1d1f',muted:'#5e585a',bar:['#f4f0ec','#e5ded7'],
+    tableImg:'assets/obsidian/table.jpg',
+    backImg:'assets/obsidian/back.jpg',
+    back:{c1:'#292527',c2:'#1a1719',ink:'rgba(214,138,94,.9)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'montecarlo',
