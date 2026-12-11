@@ -490,6 +490,29 @@ body::before{
   background:rgba(9,13,24,.4);
   color:rgba(56,189,248,.65);
 }
+.board[data-theme="anime"] .card.red{--ink:#c92a54}
+.board[data-theme="anime"] .card.blk{--ink:#1b2038}
+.board[data-theme="anime"] .face{
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 5C15.8 8.5 19 9.5 19 12C19 13.8 16.5 14.5 14 14C11.5 14.5 9 13.8 9 12C9 9.5 12.2 8.5 14 5Z' fill='none' stroke='%23c94b76' stroke-opacity='.2' stroke-width='.8'/%3E%3Cpath d='M14 23C15.8 19.5 19 18.5 19 16C19 14.2 16.5 13.5 14 14C11.5 13.5 9 14.2 9 16C9 18.5 12.2 19.5 14 23Z' fill='none' stroke='%23c94b76' stroke-opacity='.2' stroke-width='.8'/%3E%3Cpath d='M5 14L7 14M21 14L23 14' stroke='%236b5b95' stroke-opacity='.22' stroke-width='.8'/%3E%3Ccircle cx='14' cy='14' r='1.3' fill='%23c94b76' fill-opacity='.22'/%3E%3C/svg%3E") 0 0/28px 28px,
+    linear-gradient(155deg,#fffafc 0%,#f5e8ef 100%);
+  border:1.5px solid #3b2d4a;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2.5px rgba(212,118,148,.24);
+}
+.board[data-theme="anime"] .back{
+  background-image:url("assets/anime/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #2a1f3d;
+  box-shadow:0 2px 5px rgba(0,0,0,.48),inset 0 0 0 2.5px rgba(248,214,226,.55);
+}
+.board[data-theme="anime"] .back .b-art{display:none}
+.board[data-theme="anime"] .slot{
+  border-color:rgba(248,210,224,.4);
+  background:rgba(18,14,32,.36);
+  color:rgba(248,210,224,.62);
+}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -1120,6 +1143,14 @@ var CUSTOM_THEMES=[
     tableImg:'assets/cyberpunk/table.jpg',
     backImg:'assets/cyberpunk/back.jpg',
     back:{c1:'#111c33',c2:'#070d1c',ink:'rgba(34,211,238,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'anime',
+    n:'Sakura Anime',
+    lit:'#30264a',mid:'#1e1833',deep:'#100c1f',ink:'#1b172b',muted:'#5a4e73',bar:['#fcf6f9','#efe1ea'],
+    tableImg:'assets/anime/table.jpg',
+    backImg:'assets/anime/back.jpg',
+    back:{c1:'#2d2147',c2:'#19122b',ink:'rgba(248,210,224,.9)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'montecarlo',
