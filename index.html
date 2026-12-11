@@ -1553,7 +1553,7 @@ function newGame(){
       board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
-    },n*24+600);
+    },n*24+750);
   },60);
 }
 
@@ -1823,6 +1823,7 @@ function dealYukon(deck){
   lift=new Set();busy=true;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,c,r,id;
     /* Col 0: 1 face up. Cols 1..6: c face down + 5 face up */
     id=G.stock.pop();G.tab[0].push(id);G.up[id]=true;
@@ -1929,6 +1930,7 @@ function dealPyramid(deck){
   lift=new Set();busy=true;pyrSel=null;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,i,id;
     for(i=0;i<28;i++){
       id=G.stock.pop();G.p[i]=id;G.up[id]=true;
@@ -2096,6 +2098,7 @@ function dealTri(deck){
   lift=new Set();busy=true;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,i,id;
     function stagger(id){
       els[id].style.setProperty('--d',n*32+'ms');
@@ -2251,6 +2254,7 @@ function dealSpider(){
   lift=new Set();busy=true;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,r,c,id;
     for(r=0;r<6;r++)for(c=0;c<10;c++){
       if(r===5&&c>=4)continue;
@@ -2370,6 +2374,7 @@ function dealGolf(deck){
   lift=new Set();busy=true;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,r,c,id;
     function stagger(id){
       els[id].style.setProperty('--d',n*26+'ms');
@@ -2484,6 +2489,7 @@ function dealFree(deck){
   lift=new Set();busy=true;
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
+    board.classList.remove('snap');void board.offsetWidth;
     var n=0,r,c,id;
     for(r=0;r<7;r++)for(c=0;c<8;c++){
       if(r===6&&c>=4)continue;
