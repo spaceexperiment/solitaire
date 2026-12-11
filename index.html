@@ -513,6 +513,24 @@ body::before{
   background:rgba(18,14,32,.36);
   color:rgba(248,210,224,.62);
 }
+.board[data-theme="animelight"] .card.red{--ink:#c92a4e}
+.board[data-theme="animelight"] .card.blk{--ink:#1e2f4d}
+.board[data-theme="animelight"] .face{
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 4L15.6 12.4L24 14L15.6 15.6L14 24L12.4 15.6L4 14L12.4 12.4Z' fill='none' stroke='%234a78a8' stroke-opacity='.2' stroke-width='.8'/%3E%3Ccircle cx='14' cy='14' r='1.6' fill='%23d46a8c' fill-opacity='.22'/%3E%3Ccircle cx='4' cy='4' r='1' fill='%234a78a8' fill-opacity='.18'/%3E%3C/svg%3E") 0 0/28px 28px,
+    linear-gradient(155deg,#ffffff 0%,#eef4fb 100%);
+  border:1.5px solid #4f6b8c;
+  box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 0 0 2.5px rgba(116,158,204,.24);
+}
+.board[data-theme="animelight"] .back{
+  background-image:url("assets/animelight/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #3f5c80;
+  box-shadow:0 2px 5px rgba(0,0,0,.32),inset 0 0 0 2.5px rgba(255,248,236,.65);
+}
+.board[data-theme="animelight"] .back .b-art{display:none}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -1151,6 +1169,14 @@ var CUSTOM_THEMES=[
     tableImg:'assets/anime/table.jpg',
     backImg:'assets/anime/back.jpg',
     back:{c1:'#2d2147',c2:'#19122b',ink:'rgba(248,210,224,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'animelight',
+    n:'Sakura Morning (Anime)',
+    lit:'#f2f6fc',mid:'#dce7f5',deep:'#bfd2ea',ink:'#1b2638',muted:'#4a5e7a',bar:['#f7fafe','#e6eff9'],
+    tableImg:'assets/animelight/table.jpg',
+    backImg:'assets/animelight/back.jpg',
+    back:{c1:'#d8e8fa',c2:'#a4c4ea',ink:'rgba(34,62,102,.9)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'montecarlo',
