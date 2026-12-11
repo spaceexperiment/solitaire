@@ -317,6 +317,31 @@ body::before{
   box-shadow:0 2px 5px rgba(0,0,0,.42),inset 0 0 0 2.5px rgba(244,232,204,.55);
 }
 .board[data-theme="illuminated"] .back .b-art{display:none}
+.board[data-theme="lodge"] .card.red{--ink:#b22925}
+.board[data-theme="lodge"] .card.blk{--ink:#1b2b20}
+.board[data-theme="lodge"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,252,244,.32) 0%,rgba(247,239,224,.38) 100%),
+    url("assets/lodge/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #47311e;
+  box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 0 0 2px rgba(71,49,30,.15);
+}
+.board[data-theme="lodge"] .back{
+  background-image:url("assets/lodge/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #1e2d23;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2.5px rgba(242,233,216,.55);
+}
+.board[data-theme="lodge"] .back .b-art{display:none}
+.board[data-theme="lodge"] .slot{
+  border-color:rgba(245,232,208,.38);
+  background:rgba(20,12,7,.28);
+  color:rgba(245,232,208,.6);
+}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -881,6 +906,14 @@ var CUSTOM_THEMES=[
     tableImg:'assets/illuminated/table.jpg',
     backImg:'assets/illuminated/back.jpg',
     back:{c1:'#d8c298',c2:'#ab8d56',ink:'rgba(45,30,14,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'lodge',
+    n:'Cozy Mountain Lodge',
+    lit:'#7a5338',mid:'#5a3a25',deep:'#3b2416',ink:'#24180e',muted:'#5c422c',bar:['#f5ebd8','#e5d3b3'],
+    tableImg:'assets/lodge/table.jpg',
+    backImg:'assets/lodge/back.jpg',
+    back:{c1:'#294433',c2:'#1a2c21',ink:'rgba(242,233,216,.9)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'montecarlo',
