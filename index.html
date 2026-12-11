@@ -277,6 +277,46 @@ body::before{
   box-shadow:0 2px 5px rgba(0,0,0,.42),inset 0 0 0 3px rgba(246,236,214,.55);
 }
 .board[data-theme="ukiyoe"] .back .b-art{display:none}
+.board[data-theme="artnouveau"] .card.red{--ink:#b22b2b}
+.board[data-theme="artnouveau"] .card.blk{--ink:#26201a}
+.board[data-theme="artnouveau"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,252,243,.35) 0%,rgba(247,239,218,.42) 100%),
+    url("assets/artnouveau/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #6b4e1e;
+  box-shadow:0 2px 5px rgba(0,0,0,.36),inset 0 0 0 2px rgba(207,167,76,.22);
+}
+.board[data-theme="artnouveau"] .back{
+  background-image:url("assets/artnouveau/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #3a2d1b;
+  box-shadow:0 2px 5px rgba(0,0,0,.4),inset 0 0 0 2.5px rgba(247,238,214,.65);
+}
+.board[data-theme="artnouveau"] .back .b-art{display:none}
+.board[data-theme="illuminated"] .card.red{--ink:#a82424}
+.board[data-theme="illuminated"] .card.blk{--ink:#231a12}
+.board[data-theme="illuminated"] .face{
+  background-image:
+    linear-gradient(155deg,rgba(255,250,238,.32) 0%,rgba(244,232,204,.4) 100%),
+    url("assets/illuminated/face.jpg");
+  background-size:100% 100%,cover;
+  background-position:center;
+  border:1.5px solid #6b4c1c;
+  box-shadow:0 2px 5px rgba(0,0,0,.38),inset 0 0 0 2px rgba(212,175,90,.24);
+}
+.board[data-theme="illuminated"] .back{
+  background-image:url("assets/illuminated/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #332415;
+  box-shadow:0 2px 5px rgba(0,0,0,.42),inset 0 0 0 2.5px rgba(244,232,204,.55);
+}
+.board[data-theme="illuminated"] .back .b-art{display:none}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -825,6 +865,22 @@ var CUSTOM_THEMES=[
     tableImg:'assets/ukiyoe/table.jpg',
     backImg:'assets/ukiyoe/back.jpg',
     back:{c1:'#29436b',c2:'#192b48',ink:'rgba(246,236,214,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'artnouveau',
+    n:'Art Nouveau (Mucha Era)',
+    lit:'#eee1c6',mid:'#dcc9a4',deep:'#bfa67a',ink:'#261d14',muted:'#614c34',bar:['#f7f0e2','#e8dbc0'],
+    tableImg:'assets/artnouveau/table.jpg',
+    backImg:'assets/artnouveau/back.jpg',
+    back:{c1:'#dfd0a8',c2:'#b89b64',ink:'rgba(58,45,27,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'illuminated',
+    n:'Illuminated Manuscript & Tarot',
+    lit:'#eadbc0',mid:'#d8c29d',deep:'#b99c6e',ink:'#241a10',muted:'#5c462c',bar:['#f5ebd8','#e5d3b3'],
+    tableImg:'assets/illuminated/table.jpg',
+    backImg:'assets/illuminated/back.jpg',
+    back:{c1:'#d8c298',c2:'#ab8d56',ink:'rgba(45,30,14,.9)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'montecarlo',
