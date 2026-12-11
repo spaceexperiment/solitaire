@@ -176,6 +176,7 @@ body::before{
 .card.up{cursor:pointer}
 .board[data-mode="klondike"] .card.up,.board[data-mode="spider"] .card.up,.board[data-mode="free"] .card.up,.board[data-mode="yukon"] .card.up{cursor:grab}
 .card.dealing,.board.dealing .card{will-change:transform}
+.board.dealing .face,.board.dealing .back{transition:none!important}
 .face,.back{
   position:absolute;inset:0;border-radius:calc(var(--cw)*.07);overflow:hidden;
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
@@ -1819,6 +1820,7 @@ function renderYukon(){
 function dealYukon(deck){
   G={mode:'yukon',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,c,r,id;
@@ -1836,6 +1838,7 @@ function dealYukon(deck){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*24+700);
@@ -1925,6 +1928,7 @@ function renderPyramid(){
 function dealPyramid(deck){
   G={mode:'pyramid',p:Array(28).fill(-1),stock:deck,waste:[],removed:[],up:Array(52).fill(false),score:0,moves:0,recycles:0};
   lift=new Set();busy=true;pyrSel=null;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,i,id;
@@ -1936,6 +1940,7 @@ function dealPyramid(deck){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*30+700);
@@ -2092,6 +2097,7 @@ function renderTri(){
 function dealTri(deck){
   G={mode:'tri',t:Array(28).fill(-1),stock:deck,waste:[],up:Array(52).fill(false),score:0,moves:0,streak:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,i,id;
@@ -2105,6 +2111,7 @@ function dealTri(deck){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*32+750);
@@ -2247,6 +2254,7 @@ function dealSpider(){
   for(i=103;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
   G={mode:'spider',suits:suits,tab:[[],[],[],[],[],[],[],[],[],[]],stock:deck,done:[],up:Array(104).fill(false),score:500,moves:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,r,c,id;
@@ -2260,6 +2268,7 @@ function dealSpider(){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*24+750);
@@ -2366,6 +2375,7 @@ function renderGolf(){
 function dealGolf(deck){
   G={mode:'golf',tab:[[],[],[],[],[],[],[]],stock:deck,waste:[],up:Array(52).fill(false),score:0,moves:0,streak:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,r,c,id;
@@ -2379,6 +2389,7 @@ function dealGolf(deck){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*26+750);
@@ -2480,6 +2491,7 @@ function renderFree(){
 function dealFree(deck){
   G={mode:'free',cells:[-1,-1,-1,-1],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[],[]],stock:deck,up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
+  board.classList.add('dealing');
   render({snap:true});ui();say(DEFAULT_MSG);
   dealT1=setTimeout(function(){
     var n=0,r,c,id;
@@ -2493,6 +2505,7 @@ function dealFree(deck){
     SFX.flick();
     render();
     dealT2=setTimeout(function(){
+      board.classList.remove('dealing');
       els.forEach(function(e){e.style.removeProperty('--d');e.style.removeProperty('--fd');});
       lift.clear();busy=false;render();ui();
     },n*24+750);
