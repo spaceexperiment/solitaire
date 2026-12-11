@@ -367,6 +367,7 @@ body::before{
 .idx svg{width:1.45em;height:1.45em;margin-top:.12em;fill:currentColor}
 .idx.br{left:auto;top:auto;right:6%;bottom:4%;transform:rotate(180deg)}
 .art{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;color:var(--ink)}
+.art image{mix-blend-mode:multiply}
 .gold{fill:#dcb04a;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
 
 .back{
@@ -517,6 +518,7 @@ body::before{
     <symbol id="s2" viewBox="0 0 100 100"><circle cx="50" cy="29" r="21"/><circle cx="27" cy="63" r="21"/><circle cx="73" cy="63" r="21"/><circle cx="50" cy="55" r="14"/><path d="M50 50C50 72 46 86 37 96h26c-9-10-13-24-13-46z"/></symbol>
     <symbol id="s3" viewBox="0 0 100 100"><path d="M50 3C60 22 76 38 90 50 76 62 60 78 50 97 40 78 24 62 10 50 24 38 40 22 50 3z"/></symbol>
     <symbol id="cardBackArt" viewBox="0 0 100 140"></symbol>
+    <clipPath id="courtClip"><rect x="23" y="12" width="54" height="116" rx="4"/></clipPath>
   </defs>
 </svg>
 
@@ -1067,116 +1069,11 @@ function pips(r){
   return[];
 }
 function courtArt(r,s){
-  var frame='<rect x="23" y="12" width="54" height="116" rx="5" fill="currentColor" fill-opacity=".04" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/>'+
-    '<rect x="26" y="15" width="48" height="110" rx="3" fill="none" stroke="#dcb04a" stroke-opacity=".55" stroke-width=".8"/>'+
-    '<use href="#s'+s+'" x="28" y="17" width="9" height="9"/>'+
-    '<use href="#s'+s+'" x="63" y="114" width="9" height="9" transform="rotate(180 67.5 118.5)"/>';
-  if(r===13){
-    /* King: full-card 3/4 royal portrait with crown, ermine mantle, sword & orb */
-    return frame+
-      '<g transform="translate(50 70) scale(0.88)">'+
-        /* Flowing royal cape */
-        '<path d="M-24 54C-25 22 -18 4 0 4C18 4 25 22 24 54Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width="1.2"/>'+
-        /* Crown */
-        '<path class="gold" d="M-14 -34L-17 -48L-8 -40L0 -51L8 -40L17 -48L14 -34Z"/>'+
-        '<rect class="gold" x="-14" y="-34" width="28" height="4.5" rx="1.2"/>'+
-        '<circle cx="0" cy="-52.5" r="2" fill="#dcb04a" stroke="currentColor" stroke-width=".9"/>'+
-        '<circle cx="-8" cy="-41" r="1.4" fill="currentColor"/><circle cx="8" cy="-41" r="1.4" fill="currentColor"/>'+
-        '<circle cx="0" cy="-31.8" r="1.3" fill="currentColor"/>'+
-        /* Hair & Face */
-        '<path d="M-11 -29C-15 -22 -15 -13 -11 -8M11 -29C15 -22 15 -13 11 -8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'+
-        '<ellipse cx="0" cy="-19" rx="9" ry="11" fill="none" stroke="currentColor" stroke-width="1.25"/>'+
-        /* Brows, eyes, nose */
-        '<path d="M-5.5 -22.5Q-3 -24 -1 -22.5M1 -22.5Q3 -24 5.5 -22.5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>'+
-        '<circle cx="-3.2" cy="-20.5" r="1" fill="currentColor"/><circle cx="3.2" cy="-20.5" r="1" fill="currentColor"/>'+
-        '<path d="M0 -21V-16.5" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>'+
-        /* Mustache & Royal Beard */
-        '<path d="M-5 -14.5Q-2.5 -16 0 -14.5Q2.5 -16 5 -14.5" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>'+
-        '<path d="M-8 -15C-8 -6 -3 -2 0 -1C3 -2 8 -6 8 -15C5 -12 -5 -12 -8 -15Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.1"/>'+
-        /* Ermine Collar & Robe */
-        '<path d="M-21 16C-21 4 -11 -1 0 -1C11 -1 21 4 21 16L18 54H-18Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.25"/>'+
-        '<path class="gold" d="M-15 2L0 14L15 2L11 10L0 20L-11 10Z"/>'+
-        '<path d="M-5 20V54M5 20V54" stroke="#dcb04a" stroke-width="1.4"/>'+
-        '<circle class="gold" cx="0" cy="24" r="3.2"/><path d="M-12 36H12" stroke="#dcb04a" stroke-width="1.3"/>'+
-        /* Broadsword on right */
-        '<g transform="translate(20 6)">'+
-          '<path d="M0 -42L2.8 -33V10H-2.8V-33Z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="1.1"/>'+
-          '<path d="M0 -40V10" stroke="currentColor" stroke-width=".7" stroke-opacity=".6"/>'+
-          '<path class="gold" d="M-6 10H6M0 10V21"/><circle class="gold" cx="0" cy="23" r="2.3"/>'+
-        '</g>'+
-        /* Royal Orb on left */
-        '<g transform="translate(-19 20)">'+
-          '<circle class="gold" cx="0" cy="0" r="6"/>'+
-          '<path d="M-6 0H6M0 -6V6" stroke="currentColor" stroke-width=".9"/>'+
-          '<path d="M0 -11V-6M-2.5 -9H2.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>'+
-        '</g>'+
-      '</g>';
-  }
-  if(r===12){
-    /* Queen: full-card 3/4 royal portrait with diadem, veil, pearl gown, rose & scepter */
-    return frame+
-      '<g transform="translate(50 70) scale(0.88)">'+
-        /* Flowing veil & gown silhouette */
-        '<path d="M-22 54C-23 20 -16 2 0 2C16 2 23 20 22 54Z" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.15"/>'+
-        /* Arched Diadem */
-        '<path class="gold" d="M-12 -33C-14 -43 -9 -47 -6 -43C-3 -48 0 -51 0 -51C0 -51 3 -48 6 -43C9 -47 14 -43 12 -33Z"/>'+
-        '<circle class="gold" cx="0" cy="-52.5" r="1.8"/><circle class="gold" cx="-7" cy="-45" r="1.3"/><circle class="gold" cx="7" cy="-45" r="1.3"/>'+
-        '<circle cx="0" cy="-37" r="1.5" fill="currentColor"/>'+
-        /* Wavy hair & delicate face */
-        '<path d="M-9 -32C-14 -24 -15 -12 -10 -4M9 -32C14 -24 15 -12 10 -4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'+
-        '<ellipse cx="0" cy="-20" rx="8.2" ry="10.2" fill="none" stroke="currentColor" stroke-width="1.2"/>'+
-        '<path d="M-5 -23.5Q-2.8 -24.8 -1 -23.5M1 -23.5Q2.8 -24.8 5 -23.5" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>'+
-        '<circle cx="-2.8" cy="-21.5" r=".9" fill="currentColor"/><circle cx="2.8" cy="-21.5" r=".9" fill="currentColor"/>'+
-        '<path d="M0 -21.5V-17.5M-2.2 -14.2Q0 -12.5 2.2 -14.2" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>'+
-        /* Pearl necklace & Gown bodice */
-        '<path d="M-7 -8Q0 -2 7 -8" fill="none" stroke="#dcb04a" stroke-width="1.6" stroke-dasharray="1.6 1.6"/>'+
-        '<path d="M-18 14C-17 3 -9 -2 0 -2C9 -2 17 3 18 14L19 54H-19Z" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.2"/>'+
-        '<path class="gold" d="M-9 2L0 18L9 2" fill="none" stroke-width="1.3"/>'+
-        '<path d="M-7 18H7M-12 32Q0 38 12 32M-15 44Q0 50 15 44" fill="none" stroke="#dcb04a" stroke-width="1.1"/>'+
-        '<circle class="gold" cx="0" cy="8" r="2.2"/>'+
-        /* Blooming Rose on right */
-        '<g transform="translate(20 6)">'+
-          '<path d="M0 -12V24" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>'+
-          '<ellipse cx="-3.5" cy="6" rx="3.8" ry="1.6" transform="rotate(-32 -3.5 6)" fill="currentColor" fill-opacity=".35"/>'+
-          '<ellipse cx="3.5" cy="14" rx="3.8" ry="1.6" transform="rotate(32 3.5 14)" fill="currentColor" fill-opacity=".35"/>'+
-          '<circle cx="0" cy="-16" r="6" fill="currentColor" fill-opacity=".26" stroke="currentColor" stroke-width="1.15"/>'+
-          '<path d="M-3.5 -16A3.5 3.5 0 0 1 3.5 -16M-2 -18A2 2 0 0 0 2 -14" fill="none" stroke="currentColor" stroke-width=".95"/>'+
-          '<circle class="gold" cx="0" cy="-16" r="2"/>'+
-        '</g>'+
-        /* Floral Scepter on left */
-        '<g transform="translate(-19 10)">'+
-          '<path d="M0 -16V24" stroke="#dcb04a" stroke-width="1.5" stroke-linecap="round"/>'+
-          '<polygon class="gold" points="0,-24 4,-17 0,-12 -4,-17"/>'+
-        '</g>'+
-      '</g>';
-  }
-  /* Jack: full-card 3/4 gallant portrait with plumed beret, doublet & halberd */
-  return frame+
-    '<g transform="translate(50 70) scale(0.88)">'+
-      /* Plumed Tudor Beret */
-      '<path class="gold" d="M-13 -31C-14 -42 -4 -47 5 -45C12 -43 14 -37 13 -31Z"/>'+
-      '<path class="gold" d="M5 -44C14 -55 24 -50 20 -39C16 -44 10 -43 5 -44Z"/>'+
-      '<path d="M-13 -31H13" stroke="currentColor" stroke-width="1.3"/>'+
-      /* Pageboy hair & confident face */
-      '<path d="M-9 -29C-13 -22 -13 -14 -8 -9M9 -29C13 -22 13 -14 8 -9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>'+
-      '<ellipse cx="0" cy="-20" rx="8.2" ry="10" fill="none" stroke="currentColor" stroke-width="1.2"/>'+
-      '<path d="M-5 -23.5L-1.2 -22.8M1.2 -22.8L5 -23.5" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>'+
-      '<circle cx="-2.8" cy="-21" r=".95" fill="currentColor"/><circle cx="2.8" cy="-21" r=".95" fill="currentColor"/>'+
-      '<path d="M0 -21V-17M-2.2 -14.2Q0 -13 2.5 -14.8" fill="none" stroke="currentColor" stroke-width=".9" stroke-linecap="round"/>'+
-      /* Quilted Doublet, Baldric Sash & Cape */
-      '<path d="M-19 14C-18 3 -9 -2 0 -2C9 -2 18 3 19 14L17 54H-17Z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.25"/>'+
-      '<path class="gold" d="M-14 4L14 38L10 44L-17 11Z"/>'+
-      '<path d="M-7 -1L0 10L7 -1" fill="none" stroke="currentColor" stroke-width="1.2"/>'+
-      '<path d="M0 10V54" stroke="currentColor" stroke-width="1" stroke-opacity=".55"/>'+
-      '<circle class="gold" cx="0" cy="18" r="1.6"/><circle class="gold" cx="0" cy="30" r="1.6"/><circle class="gold" cx="0" cy="42" r="1.6"/>'+
-      /* Ceremonial Halberd on right */
-      '<g transform="translate(20 2)">'+
-        '<path d="M0 -42V36" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>'+
-        '<path class="gold" d="M0 -46L3.5 -36H-3.5Z"/>'+
-        '<path d="M0 -34C9 -37 12 -26 7 -19L0 -23Z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.15"/>'+
-        '<path d="M0 -29L-6 -26L0 -24" fill="none" stroke="#dcb04a" stroke-width="1.2"/>'+
-      '</g>'+
-    '</g>';
+  var rk=r===11?'j':r===12?'q':'k';
+  var su=['s','h','c','d'][s];
+  return '<image href="assets/courts/'+rk+su+'.jpg" x="23" y="12" width="54" height="116" preserveAspectRatio="xMidYMid slice" clip-path="url(#courtClip)"/>'+
+    '<rect x="23" y="12" width="54" height="116" rx="4" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.2"/>'+
+    '<rect x="25.5" y="14.5" width="49" height="111" rx="2.5" fill="none" stroke="#dcb04a" stroke-opacity=".6" stroke-width=".75"/>';
 }
 function aceArt(s){
   var extra='';
