@@ -429,6 +429,31 @@ body::before{
   background:rgba(12,68,84,.24);
   color:rgba(255,248,228,.88);
 }
+.board[data-theme="scarab"] .card.red{--ink:#b83824}
+.board[data-theme="scarab"] .card.blk{--ink:#1b2838}
+.board[data-theme="scarab"] .face{
+  background-color:#efe2c4;
+  background-image:url("assets/scarab/face.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #4a3721;
+  box-shadow:0 2px 5px rgba(0,0,0,.38),inset 0 0 0 2.5px rgba(196,154,68,.28);
+}
+.board[data-theme="scarab"] .back{
+  background-image:url("assets/scarab/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #3d2c19;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2.5px rgba(218,175,98,.54);
+}
+.board[data-theme="scarab"] .back .b-art{display:none}
+.board[data-theme="scarab"] .slot{
+  border-color:rgba(255,244,214,.68);
+  background:rgba(48,34,18,.28);
+  color:rgba(255,244,214,.86);
+}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -991,6 +1016,18 @@ var CUSTOM_THEMES=[
     courtsDir:'assets/monolith/courts',
     sharedCourts:true,
     back:{c1:'#c9bda3',c2:'#383028',ink:'rgba(218,175,98,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'scarab',
+    n:'Sunlit Scarab Mural',
+    lit:'#e8d5ad',mid:'#b8965e',deep:'#6e522d',ink:'#241a0e',muted:'#5c4427',bar:['#faf3e3','#ebdcbe'],
+    tableImg:'assets/scarab/table.jpg',
+    tableCover:true,
+    backImg:'assets/scarab/back.jpg',
+    faceImg:'assets/scarab/face.jpg',
+    courtsDir:'assets/scarab/courts',
+    sharedCourts:true,
+    back:{c1:'#d4b378',c2:'#284775',ink:'rgba(242,208,130,.92)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'astrolabe',
