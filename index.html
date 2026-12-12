@@ -679,16 +679,6 @@ body::before{
   </div>
 </div>
 
-<div class="modal" id="autoModal" hidden>
-  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="atitle" style="max-width:400px;text-align:center">
-    <h2 id="atitle">Auto-complete deal?</h2>
-    <p id="atext">Every remaining card can be moved cleanly to the foundations.</p>
-    <div class="prompt-actions">
-      <button class="btn" id="autoDecline" type="button">Keep playing</button>
-      <button class="btn primary" id="autoConfirm" type="button">Auto-complete</button>
-    </div>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -1367,7 +1357,7 @@ function newGame(){
   autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;drag=null;autoPrompted=false;lostShown=false;
   if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}else{pickRandomCustomTheme();}syncModeUI();
   clearTimeout(winT);stopFx();
-  $('#win').hidden=true;$('#loseModal').hidden=true;$('#autoModal').hidden=true;$('#auto').hidden=true;
+  $('#win').hidden=true;$('#loseModal').hidden=true;$('#auto').hidden=true;
   clearTimeout(newArmed);newArmed=0;$('#new').textContent='New deal';
   setFaces(mode==='spider'?spiderMap(suits):[0,1,2,3,0,1,2,3]);
   POS.length=0;
@@ -1513,6 +1503,23 @@ function klondikeHasMoves(){
       }
     }
   }
+  for(var f=0;f<4;f++){
+    var fp=G.found[f];
+    if(!fp.length)continue;
+    var fid=fp[fp.length-1];
+    for(t=0;t<7;t++){
+      if(!canTab(fid,t))continue;
+      if(wasteCards.some(function(wid){return RED(wid)!==RED(fid)&&R(fid)===R(wid)+1;}))return true;
+      for(t2=0;t2<7;t2++){
+        if(t2===t)continue;
+        var c2=G.tab[t2];
+        for(pos=0;pos<c2.length;pos++){
+          var cid=c2[pos];
+          if(G.up[cid]&&RED(cid)!==RED(fid)&&R(fid)===R(cid)+1&&(pos>0?!G.up[c2[pos-1]]||canFound(c2[pos-1]):true))return true;
+        }
+      }
+    }
+  }
   return false;
 }
 function yukonHasMoves(){
@@ -1552,7 +1559,7 @@ function afterMove(){
 function undo(){
   if(!hist.length||won||busy)return;
   autoRun=false;pyrSel=null;lostShown=false;autoPrompted=false;
-  $('#loseModal').hidden=true;$('#autoModal').hidden=true;
+  $('#loseModal').hidden=true;
   G=JSON.parse(hist.pop());lift=new Set();SFX.flick();render();ui();
   var canA=(G.mode==='free'&&!won&&fcCanAuto())||(G.mode==='yukon'&&!won&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}))||(G.mode==='klondike'&&!won&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}));
   $('#auto').hidden=!canA;say('');
@@ -2787,8 +2794,8 @@ var RULES={
   ]}
 };
 
-function anyModalOpen(){return !$('#rulesModal').hidden||!$('#statsModal').hidden||!$('#settingsModal').hidden||!$('#loseModal').hidden||!$('#autoModal').hidden;}
-function closeAllModals(){$('#rulesModal').hidden=true;$('#statsModal').hidden=true;$('#settingsModal').hidden=true;$('#loseModal').hidden=true;$('#autoModal').hidden=true;}
+function anyModalOpen(){return !$('#rulesModal').hidden||!$('#statsModal').hidden||!$('#settingsModal').hidden||!$('#loseModal').hidden;}
+function closeAllModals(){$('#rulesModal').hidden=true;$('#statsModal').hidden=true;$('#settingsModal').hidden=true;$('#loseModal').hidden=true;}
 
 function showRules(){
   closeAllModals();
@@ -2910,9 +2917,7 @@ $('#loseUndo').addEventListener('click',function(){undo();});
 $('#loseNew').addEventListener('click',function(){newGame();});
 $('#loseClose').addEventListener('click',function(){$('#loseModal').hidden=true;});
 $('#loseModal').addEventListener('click',function(e){if(e.target===this)$('#loseModal').hidden=true;});
-$('#autoConfirm').addEventListener('click',function(){$('#autoModal').hidden=true;autoFinish();});
-$('#autoDecline').addEventListener('click',function(){$('#autoModal').hidden=true;});
-$('#autoModal').addEventListener('click',function(e){if(e.target===this)$('#autoModal').hidden=true;});
+
 document.querySelectorAll('#singleClickSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     prefs.singleClick=(b.dataset.singleclick==='on');
