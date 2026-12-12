@@ -1,0 +1,36 @@
+Solitaire Theme Asset & Image Optimization Notes
+================================================
+
+Directory Layout (per theme `<id>`)
+-----------------------------------
+assets/<id>/
+  table.jpg          # 16:9 scenic background (tableCover: true)
+  back.jpg           # 2:3 card back
+  courts/
+    j.jpg            # 2:3 Jack (suit-neutral, sharedCourts: true)
+    q.jpg            # 2:3 Queen (suit-neutral, sharedCourts: true)
+    k.jpg            # 2:3 King (suit-neutral, sharedCourts: true)
+
+Image Optimization Rules (macOS `sips`)
+---------------------------------------
+1. Cards (`back.jpg` and `courts/{j,q,k}.jpg`):
+   - Target size: 310px wide (310x465 at 2:3).
+   - Rationale: `.app { max-width: 1180px }` caps 7-column card width at ~155px CSS,
+     so 310px provides sharp 2x Retina rendering (~60-100 KB per file).
+   - Command:
+     sips --resampleWidth 310 -s formatOptions 82 \
+       assets/<id>/back.jpg assets/<id>/courts/j.jpg assets/<id>/courts/q.jpg assets/<id>/courts/k.jpg
+
+2. Table Background (`table.jpg`):
+   - Keep native resolution (e.g. 2688x1512) for Retina displays — do NOT downscale to 1080p.
+   - Only re-encode at quality 82 if it actually reduces file size (test in /tmp first,
+     since an already-compressed ~900 KB JPEG can grow when re-saved at q82):
+     sips -s formatOptions 82 assets/<id>/table.jpg --out /tmp/table_q82.jpg
+     # Compare sizes before replacing assets/<id>/table.jpg
+
+Artwork Conventions
+-------------------
+- Bright, colorful, luminous anime fantasy aesthetic (avoid dark/muddy palettes).
+- `table.jpg`: full-bleed scenic landscape/environment (no top-down drawings of tables).
+- `courts/{j,q,k}.jpg`: full-bleed edge-to-edge portraits with no white borders,
+  no corner letters/ranks, and no suit symbols.
