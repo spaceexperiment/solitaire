@@ -481,6 +481,52 @@ body::before{
   background:rgba(18,15,12,.42);
   color:rgba(218,175,98,.62);
 }
+.board[data-theme="astrolabe"] .card.red{--ink:#b02537}
+.board[data-theme="astrolabe"] .card.blk{--ink:#142638}
+.board[data-theme="astrolabe"] .face{
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%232e6a73' stroke-opacity='.18' stroke-width='.8'/%3E%3Cpath d='M14 4V24M4 14H24' stroke='%232e6a73' stroke-opacity='.12' stroke-width='.7'/%3E%3Ccircle cx='14' cy='14' r='2' fill='none' stroke='%23b58e3a' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E") 0 0/28px 28px,
+    linear-gradient(155deg,#f4f8fa 0%,#dce7ee 100%);
+  border:1.5px solid #16303d;
+  box-shadow:0 2px 5px rgba(0,0,0,.44),inset 0 0 0 2.5px rgba(196,158,78,.28);
+}
+.board[data-theme="astrolabe"] .back{
+  background-image:url("assets/astrolabe/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #122630;
+  box-shadow:0 2px 5px rgba(0,0,0,.5),inset 0 0 0 2.5px rgba(196,158,78,.48);
+}
+.board[data-theme="astrolabe"] .back .b-art{display:none}
+.board[data-theme="astrolabe"] .slot{
+  border-color:rgba(120,214,224,.38);
+  background:rgba(10,24,34,.42);
+  color:rgba(196,158,78,.68);
+}
+.board[data-theme="sanctuary"] .card.red{--ink:#c42b45}
+.board[data-theme="sanctuary"] .card.blk{--ink:#183629}
+.board[data-theme="sanctuary"] .face{
+  background:
+    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%233d7a52' stroke-opacity='.18' stroke-width='.8'/%3E%3Cpath d='M14 4V24M4 14H24' stroke='%233d7a52' stroke-opacity='.12' stroke-width='.7'/%3E%3Ccircle cx='14' cy='14' r='2' fill='none' stroke='%23c49a3a' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E") 0 0/28px 28px,
+    linear-gradient(155deg,#fffef8 0%,#eaf3ea 100%);
+  border:1.5px solid #2b543b;
+  box-shadow:0 2px 5px rgba(0,0,0,.32),inset 0 0 0 2.5px rgba(196,154,58,.26);
+}
+.board[data-theme="sanctuary"] .back{
+  background-image:url("assets/sanctuary/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #234731;
+  box-shadow:0 2px 5px rgba(0,0,0,.38),inset 0 0 0 2.5px rgba(236,204,118,.58);
+}
+.board[data-theme="sanctuary"] .back .b-art{display:none}
+.board[data-theme="sanctuary"] .slot{
+  border-color:rgba(255,244,206,.65);
+  background:rgba(20,54,42,.26);
+  color:rgba(255,244,206,.85);
+}
 .board[data-theme="alpine"] .face{
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z' fill='none' stroke='%235b4330' stroke-opacity='.1' stroke-width='.7'/%3E%3C/svg%3E") 0 0/20px 20px,
@@ -1042,6 +1088,28 @@ var CUSTOM_THEMES=[
     courtsDir:'assets/monolith/courts',
     sharedCourts:true,
     back:{c1:'#c9bda3',c2:'#383028',ink:'rgba(218,175,98,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'astrolabe',
+    n:'Sunken Astrolabe',
+    lit:'#1b3d4a',mid:'#102631',deep:'#08151c',ink:'#12242e',muted:'#446675',bar:['#eef5f7','#d6e4ea'],
+    tableImg:'assets/astrolabe/table.jpg',
+    tableCover:true,
+    backImg:'assets/astrolabe/back.jpg',
+    courtsDir:'assets/astrolabe/courts',
+    sharedCourts:true,
+    back:{c1:'#1c4757',c2:'#0b1e28',ink:'rgba(196,158,78,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'sanctuary',
+    n:'Sunlit Spirit Sanctuary',
+    lit:'#d8f0dc',mid:'#7fb98e',deep:'#2d5c43',ink:'#1b3828',muted:'#466b54',bar:['#f8fbf6','#e3efe3'],
+    tableImg:'assets/sanctuary/table.jpg',
+    tableCover:true,
+    backImg:'assets/sanctuary/back.jpg',
+    courtsDir:'assets/sanctuary/courts',
+    sharedCourts:true,
+    back:{c1:'#4fa874',c2:'#1d4d35',ink:'rgba(236,204,118,.92)',pw:16,ph:16,pat:'none',art:''}
   },
   {
     id:'obsidian',
@@ -3091,7 +3159,7 @@ function buildSettingsGrids(){
   var tg=$('#themeGrid');
   if(tg){
     var classicIds={montecarlo:1,kyoto:1,celestial:1,artdeco:1,mediterranean:1,botanical:1,victorian:1,alpine:1};
-    var animeIds={anime:1,animelight:1,ronin:1,aviator:1,oracle:1,nocturne:1,alchemist:1,astral:1};
+    var animeIds={anime:1,animelight:1,ronin:1,aviator:1,oracle:1,nocturne:1,alchemist:1,astral:1,sanctuary:1};
     function renderSwatch(ct){
       var boxBg='radial-gradient(circle at 35% 35%,'+ct.lit+','+ct.mid+' 55%,'+ct.deep+')';
       var cardBg='linear-gradient(160deg,'+ct.back.c1+','+ct.back.c2+')';
