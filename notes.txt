@@ -34,3 +34,28 @@ Artwork Conventions
 - `table.jpg`: full-bleed scenic landscape/environment (no top-down drawings of tables).
 - `courts/{j,q,k}.jpg`: full-bleed edge-to-edge portraits with no white borders,
   no corner letters/ranks, and no suit symbols.
+
+Background Scrim, Vignette & Card Separation (`index.html`)
+-----------------------------------------------------------
+1. Scrim + Vignette (`body::before` -> `background-image`, layer above `var(--tile)`):
+   Current setting:
+     radial-gradient(ellipse 115% 95% at 50% 38%,rgba(0,0,0,.24) 0%,rgba(0,0,0,.38) 58%,rgba(0,0,0,.62) 100%)
+
+   How to adjust:
+   - Center (`rgba(0,0,0,.24) 0%`): controls overall dimming behind the main tableau
+     (lower = brighter table art; higher = stronger card contrast).
+   - Mid (`rgba(0,0,0,.38) 58%`): controls the transition across the outer columns;
+     adjust the `58%` stop (e.g. 50%–65%) to widen or tighten the lit center.
+   - Edges (`rgba(0,0,0,.62) 100%`): controls outer framing around stock, foundations,
+     and viewport edges.
+   - Reference presets tested:
+     - Subtle: 0.06 / 0.14 (65%) / 0.30
+     - Medium: 0.14 / 0.26 (62%) / 0.46
+     - High (current): 0.24 / 0.38 (58%) / 0.62
+
+2. Card Drop Shadows (`:root` -> `--card-shadow` & `.card.buried`):
+   - `--card-shadow` sets the 3-layer contact + ambient shadow across all themes.
+   - `.card.buried:not(.dragging)` sets `--card-shadow: 0 0 0 transparent` on
+     non-top cards in stacked piles (`stock`, `waste`, `found`, `done`, `removed`)
+     so shadows never multiply on top of each other.
+
