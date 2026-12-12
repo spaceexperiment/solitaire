@@ -720,6 +720,25 @@ var autoPrompted=false,lostShown=false;
 /* ---------- Persistent Settings & Stats (localStorage) ---------- */
 var LS_PREFS='gb_solitaire_prefs_v1';
 var LS_STATS='gb_solitaire_stats_v1';
+var LS_DEAL='gb_solitaire_deal_v1';
+function saveDeal(){
+  if(!G||won)return;
+  try{
+    localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist}));
+  }catch(_){
+    try{
+      localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist.slice(-40)}));
+    }catch(__){
+      try{localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:[]}));}catch(___){}
+    }
+  }
+}
+function clearDeal(){
+  try{localStorage.removeItem(LS_DEAL);}catch(_){}
+}
+function loadDeal(){
+  try{var raw=localStorage.getItem(LS_DEAL);return raw?JSON.parse(raw):null;}catch(_){return null;}
+}
 var prefs={
   volume:75,
   autoPrompt:true,
@@ -1308,6 +1327,7 @@ function ui(){
   $('#streakStat').hidden=!triOn;
   if(triOn)$('#streak').textContent=G.streak||0;
   $('#undo').disabled=!hist.length||won||busy;
+  if(G&&!busy&&!won)saveDeal();
 }
 function snapshot(){hist.push(JSON.stringify(G));if(hist.length>300)hist.shift();}
 
@@ -1322,6 +1342,7 @@ function startDeal(populateFn){
         if(!G)return;
         board.classList.remove('snap');
         var res=populateFn()||{delay:0,lastId:-1};
+        saveDeal();
         var maxDelay=res.delay||0;
         if(dealCover&&res.lastId>=0&&POS[res.lastId]){
           dealCover.style.transform='translate3d('+POS[res.lastId].x+'px,'+POS[res.lastId].y+'px,0)';
@@ -2621,7 +2642,7 @@ function stopFx(){
   var ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
 }
 function win(){
-  won=true;autoRun=false;ui();
+  won=true;autoRun=false;clearDeal();ui();
   $('#auto').hidden=true;
   SFX.win();
   var res=recordWinStats(G.mode||'klondike',G.score,G.moves);
@@ -2908,6 +2929,7 @@ $('#themeGrid').addEventListener('click',function(e){
     applyCustomTheme(tid);
   }
   savePrefs();syncSettingsUI();
+  if(G&&!busy&&!won)saveDeal();
 });
 
 function setSuitUI(){
@@ -2939,7 +2961,7 @@ function setDrawUI(){
 document.querySelectorAll('#drawSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     drawMode=+b.dataset.draw;setDrawUI();
-    if(G){render();say(drawMode===3?'Drawing three cards at a time.':'Drawing one card at a time.');}
+    if(G){render();say(drawMode===3?'Drawing three cards at a time.':'Drawing one card at a time.');if(!busy&&!won)saveDeal();}
   });
 });
 
@@ -2988,11 +3010,14 @@ function start(data){
       if(okS){suits=d.suits||1;setFaces(spiderMap(suits));}
       syncModeUI();
       G=data.G;drawMode=data.drawMode||1;
+      pyrSel=(okP&&data.pyrSel&&typeof data.pyrSel.id==='number')?data.pyrSel:null;
       if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}
       else if(typeof data.activeThemeId==='string'&&applyCustomTheme(data.activeThemeId)){}
       else{pickRandomCustomTheme();}
       hist.length=0;(data.hist||[]).forEach(function(h){hist.push(h);});
       setDrawUI();render({snap:true});ui();say(DEFAULT_MSG);
+      var canA=(G.mode==='free'&&!won&&fcCanAuto())||(G.mode==='yukon'&&!won&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}))||(G.mode==='klondike'&&!won&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}));
+      $('#auto').hidden=!canA;
       return;
     }
   }catch(_){}
@@ -3000,8 +3025,10 @@ function start(data){
   newGame();
 }
 var hot=window.claude&&window.claude.hot;
-try{if(hot&&hot.snapshot)hot.snapshot(function(){return{G:G,drawMode:drawMode,activeThemeId:activeThemeId,hist:hist.slice(-60)};});}catch(_){}
-if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+try{if(hot&&hot.snapshot)hot.snapshot(function(){return{G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist.slice(-60)};});}catch(_){}
+if(hot&&hot.ready)hot.ready(function(data){start(data||loadDeal());});else start((hot&&hot.data)||loadDeal());
+window.addEventListener('pagehide',function(){if(G&&!busy&&!won)saveDeal();});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&G&&!busy&&!won)saveDeal();});
 })();
 </script>
 </body></html>
