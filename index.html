@@ -659,8 +659,9 @@ function canTab(s,id,t){
 function allTabUp(s){return s.tab.every(function(c){return c.every(function(id){return s.up[id];});});}
 function canAutoFinish(mode,s){
   if(mode==='klondike')return !s.stock.length&&!s.waste.length&&allTabUp(s);
-  if(mode==='yukon')return allTabUp(s);
+  if(mode==='yukon'||mode==='russian')return allTabUp(s);
   if(mode==='free'||mode==='bakers')return fcCanAuto(s);
+  if(mode==='eightoff'||mode==='seahaven')return Rules.eoCanAuto(s);
   if(mode==='canfield')return cfCanAuto(s);
   if(mode==='forty')return ftCanAuto(s);
   return false;
@@ -1167,6 +1168,23 @@ return{
   PYR:PYR,PYRCOV:PYRCOV,pyrFree:pyrFree,pyrExposedList:pyrExposedList,pyrPairs:pyrPairs,pyrLost:pyrLost,
   bhFits:function(s,id){if(!s.hole.length)return false;var d=Math.abs(R(id)-R(s.hole[s.hole.length-1]));return d===1||d===12;},
   bhMoves:function(s){var out=[],f,c;for(f=0;f<17;f++){c=s.fans[f];if(c.length&&this.bhFits(s,c[c.length-1]))out.push(f);}return out;},
+  rsCanTab:function(s,id,t){var p=s.tab[t];if(!p.length)return R(id)===13;var top=p[p.length-1];return !!s.up[top]&&S(top)===S(id)&&R(top)===R(id)+1;},
+  eoTabFits:function(s,id,size,t){var c=s.tab[t];if(!c.length)return R(id)===13&&size<=fcLimit(s,true);var top=c[c.length-1];return S(top)===S(id)&&R(top)===R(id)+1&&size<=fcLimit(s,false);},
+  eoCanAuto:function(s){var tab=s.tab.map(function(c){return c.slice();}),cells=s.cells.slice(),f=s.found.map(function(p){return p.length;}),moved=true,i,t;while(moved){moved=false;for(i=0;i<cells.length;i++){var v=cells[i];if(v>=0&&f[S(v)]===R(v)-1){f[S(v)]++;cells[i]=-1;moved=true;}}for(t=0;t<tab.length;t++){var c=tab[t];if(c.length){var id=c[c.length-1];if(f[S(id)]===R(id)-1){f[S(id)]++;c.pop();moved=true;}}}}return f.every(function(n){return n===13;});},
+  eoMoves:function(s){var out=[],t,t2,pos,id,n,loc,tc=s.tab.length;s.cells.forEach(function(cid,ci){if(cid<0)return;var cl={pile:'cell',idx:ci,pos:0};if(fcFoundFits(s,cid))out.push({loc:cl,tgt:{pile:'found',idx:S(cid)},id:cid,pr:1});for(var d=0;d<tc;d++)if(Rules.eoTabFits(s,cid,1,d))out.push({loc:cl,tgt:{pile:'tab',idx:d},id:cid,pr:s.tab[d].length?2:5});});for(t=0;t<tc;t++){var c=s.tab[t];for(pos=0;pos<c.length;pos++){if(!bgRun(s,t,pos))continue;id=c[pos];n=c.length-pos;loc={pile:'tab',idx:t,pos:pos};if(n===1&&fcFoundFits(s,id))out.push({loc:loc,tgt:{pile:'found',idx:S(id)},id:id,pr:1});for(t2=0;t2<tc;t2++){if(t2===t||!Rules.eoTabFits(s,id,n,t2))continue;if(!s.tab[t2].length&&pos===0)continue;out.push({loc:loc,tgt:{pile:'tab',idx:t2},id:id,pr:s.tab[t2].length?3:4});}}}return out;},
+  bisCanUp:function(s,id,f){var p=s.foundUp[f];if(!p.length)return false;var su=S(p[0]);return S(id)===su&&R(id)===p.length+1&&p.length+s.foundDown[f].length<13;},
+  bisCanDown:function(s,id,f){var p=s.foundDown[f];if(!p.length)return R(id)===13&&s.foundUp[f].length<13;var su=S(p[0]);return S(id)===su&&R(id)===13-p.length&&s.foundUp[f].length+p.length<13;},
+  bisCanTab:function(s,id,t){var c=s.tab[t];if(!c.length)return false;var top=c[c.length-1];return S(top)===S(id)&&Math.abs(R(top)-R(id))===1;},
+  bisMoves:function(s){var out=[],t,t2,f,id;for(t=0;t<13;t++){var c=s.tab[t];if(!c.length)continue;id=c[c.length-1];for(f=0;f<4;f++){if(Rules.bisCanUp(s,id,f))out.push({t:t,tgt:{pile:'up',idx:f},id:id,pr:1});if(Rules.bisCanDown(s,id,f))out.push({t:t,tgt:{pile:'down',idx:f},id:id,pr:1});}for(t2=0;t2<13;t2++)if(t2!==t&&Rules.bisCanTab(s,id,t2))out.push({t:t,tgt:{pile:'tab',idx:t2},id:id,pr:3});}return out;},
+  casCanTab:function(s,id,t){var c=s.tab[t];if(!c.length)return true;return R(c[c.length-1])===R(id)+1;},
+  casMoves:function(s){var out=[],t,t2,id;for(t=0;t<8;t++){var c=s.tab[t];if(!c.length)continue;id=c[c.length-1];if(fcFoundFits(s,id))out.push({t:t,tgt:{pile:'found',idx:S(id)},id:id,pr:1});for(t2=0;t2<8;t2++){if(t2===t||!Rules.casCanTab(s,id,t2))continue;if(!s.tab[t2].length&&c.length===1)continue;out.push({t:t,tgt:{pile:'tab',idx:t2},id:id,pr:s.tab[t2].length?2:4});}}return out;},
+  belleCanTab:function(s,id,f){var c=s.fans[f];if(!c.length)return false;var top=c[c.length-1];return S(top)===S(id)&&R(top)===R(id)+1;},
+  belleMoves:function(s){var out=[],f,f2,id;for(f=0;f<18;f++){var c=s.fans[f];if(!c.length)continue;id=c[c.length-1];if(fcFoundFits(s,id))out.push({f:f,tgt:{pile:'found',idx:S(id)},id:id,pr:1});for(f2=0;f2<18;f2++)if(f2!==f&&Rules.belleCanTab(s,id,f2))out.push({f:f,tgt:{pile:'fan',idx:f2},id:id,pr:2});}return out;},
+  auRank:function(id){var r=R(id);return r===1?14:r;},
+  auCanDiscard:function(s,t){var c=s.tab[t];if(!c.length)return false;var id=c[c.length-1],rk=Rules.auRank(id),su=S(id);for(var i=0;i<4;i++){if(i===t||!s.tab[i].length)continue;var top=s.tab[i][s.tab[i].length-1];if(S(top)===su&&Rules.auRank(top)>rk)return true;}return false;},
+  mcAdjacent:function(i,j){if(i===j)return false;var r1=Math.floor(i/5),c1=i%5,r2=Math.floor(j/5),c2=j%5;return Math.abs(r1-r2)<=1&&Math.abs(c1-c2)<=1;},
+  mcPairs:function(s){var out=[],i,j;for(i=0;i<25;i++){if(s.grid[i]<0)continue;for(j=i+1;j<25;j++){if(s.grid[j]>=0&&R(s.grid[i])===R(s.grid[j])&&Rules.mcAdjacent(i,j))out.push([i,j]);}}return out;},
+  mcCanCompact:function(s){var gap=false;for(var i=0;i<25;i++){if(s.grid[i]<0)gap=true;else if(gap)return true;}return false;},
   validateState:validateState
 };
 })();
@@ -1752,6 +1770,74 @@ function layoutBlackHole(W,avail){
   L={W:W,gap:bg,cw:bcw,ch:bch,off:Math.floor((W-(6*bcw+5*bg))/2),du:bdu,rowH:rowH};
   setBoardMetrics(bcw,bch,2*rowH+bch+2*bdu+10);
 }
+function layoutEightOff(W,avail){
+  var fg=Math.max(4,Math.round(W*.01));
+  var fcw=Math.floor((W-fg*7)/8);
+  var fcwH=Math.floor((avail-fg*3)/(5.8*1.4));
+  fcw=Math.max(30,Math.min(fcw,Math.max(fcwH,70)));
+  var fch=Math.round(fcw*1.4);
+  var row1=fch+Math.round(fg*1.4);
+  var tabY=2*row1;
+  var allowed=fch*2.8;
+  L={W:W,gap:fg,cw:fcw,ch:fch,row1:row1,tabY:tabY,off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.26,allowed:allowed};
+  setBoardMetrics(fcw,fch,tabY+allowed+fch+8);
+}
+function layoutBisley(W,avail){
+  var bg=Math.max(4,Math.round(W*.01));
+  var bcw=Math.floor((W-bg*7)/8);
+  var bcwH=Math.floor((avail-bg*2.8)/(4.65*1.4));
+  bcw=Math.max(30,Math.min(bcw,Math.max(bcwH,72)));
+  var bch=Math.round(bcw*1.4);
+  var bdu=Math.round(bch*.22);
+  var rowH=bch+3*bdu+Math.round(bg*1.5);
+  var row1=bch+Math.round(bg*1.8);
+  L={W:W,gap:bg,cw:bcw,ch:bch,row1:row1,rowH:rowH,off:Math.floor((W-(8*bcw+7*bg))/2),du:bdu};
+  setBoardMetrics(bcw,bch,row1+rowH+bch+3*bdu+10);
+}
+function layoutCastle(W,avail){
+  var cg=Math.max(5,Math.round(W*.014));
+  var ccw=Math.floor((W-cg*2)/5.8);
+  var ccwH=Math.floor((avail-cg*3)/(4.2*1.4));
+  ccw=Math.max(32,Math.min(ccw,Math.max(ccwH,84)));
+  var cch=Math.round(ccw*1.4);
+  var rowH=cch+Math.round(cg*1.3);
+  var totalW=Math.round(5.8*ccw+2*cg);
+  var off=Math.floor((W-totalW)/2);
+  var fanW=Math.round(2.4*ccw);
+  L={W:W,gap:cg,cw:ccw,ch:cch,rowH:rowH,off:off,fanW:fanW,centerX:off+fanW+cg,rightX:off+fanW+2*cg+ccw,dx:ccw*.28};
+  setBoardMetrics(ccw,cch,3*rowH+cch+10);
+}
+function layoutBelle(W,avail){
+  var bg=Math.max(5,Math.round(W*.013));
+  var bcw=Math.floor((W-bg*5)/6);
+  var bcwH=Math.floor((avail-bg*3.4)/(5.2*1.4));
+  bcw=Math.max(34,Math.min(bcw,Math.max(bcwH,82)));
+  var bch=Math.round(bcw*1.4);
+  var bdu=Math.round(bch*.18);
+  var rowH=bch+2*bdu+Math.round(bg*1.2);
+  var tabY=bch+Math.round(bg*1.8);
+  L={W:W,gap:bg,cw:bcw,ch:bch,tabY:tabY,rowH:rowH,off:Math.floor((W-(6*bcw+5*bg))/2),du:bdu};
+  setBoardMetrics(bcw,bch,tabY+2*rowH+bch+2*bdu+10);
+}
+function layoutAcesUp(W,avail){
+  var ag=Math.max(5,Math.round(W*.015));
+  var acw=Math.floor((W-ag*5)/6);
+  var acwH=Math.floor((avail-ag*2)/(4.2*1.4));
+  acw=Math.max(36,Math.min(acw,Math.max(acwH,96)));
+  var ach=Math.round(acw*1.4);
+  L={W:W,gap:ag,cw:acw,ch:ach,off:Math.floor((W-(6*acw+5*ag))/2),du:ach*.26,allowed:ach*2.8};
+  setBoardMetrics(acw,ach,L.allowed+ach+12);
+}
+function layoutMonteCarlo(W,avail){
+  var mg=Math.max(5,Math.round(W*.013));
+  var mcw=Math.floor((W-mg*5)/6);
+  var mcwH=Math.floor((avail-mg*4)/(5*1.4));
+  mcw=Math.max(32,Math.min(mcw,Math.max(mcwH,84)));
+  var mch=Math.round(mcw*1.4);
+  var rowH=mch+mg;
+  L={W:W,gap:mg,cw:mcw,ch:mch,rowH:rowH,off:Math.floor((W-(6*mcw+5*mg))/2)};
+  setBoardMetrics(mcw,mch,4*rowH+mch+10);
+}
 /* Klondike and Yukon share one layout */
 function layoutKlondike(W,avail){
   var gap=Math.max(5,Math.round(W*.013));
@@ -1774,7 +1860,7 @@ function updateStockBadge(x,y){
   var gm=G&&gameOf(G);
   if(!gm||!gm.hasStock){stockBadge.hidden=true;return;}
   stockBadge.hidden=false;
-  var n=G.stock.length;
+  var n=gm.stockCount?gm.stockCount():G.stock.length;
   stockBadge.textContent=n;
   var hasPen=!!(gm.penalty&&gm.penalty());
   stockBadge.classList.toggle('penalty',hasPen);
@@ -3484,6 +3570,660 @@ function pdBlackHole(e){
   }
 }
 
+/* ---------- Russian Solitaire ---------- */
+function dealRussian(deck){
+  G={mode:'russian',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  lift=new Set();busy=true;
+  startDeal(function(){
+    var n=0,c,r,id,last=-1;
+    id=G.stock.pop();G.tab[0].push(id);G.up[id]=true;
+    els[id].style.setProperty('--d',n*16+'ms');lift.add(id);last=id;n++;
+    for(c=1;c<7;c++){
+      for(r=0;r<c+5;r++){
+        id=G.stock.pop();G.tab[c].push(id);G.up[id]=(r>=c);
+        els[id].style.setProperty('--d',n*16+'ms');lift.add(id);last=id;n++;
+      }
+    }
+    return {delay:(n-1)*16,lastId:last};
+  });
+}
+function markTargetsRussian(d){
+  var id=d.ids[0];
+  if(d.ids.length===1&&canFound(id))slots.found[S(id)].classList.add('drop');
+  for(var t=0;t<7;t++){
+    if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
+    if(!Rules.rsCanTab(G,id,t))continue;
+    var col=G.tab[t];
+    if(col.length)els[col[col.length-1]].classList.add('drop');else slots.tab[t].classList.add('drop');
+  }
+}
+function pickTargetRussian(d){
+  var cw=L.cw,ch=L.ch,id=d.ids[0];
+  var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy,best=null,bestA=cw*ch*.1;
+  function inter(x,y){var w=Math.min(rx+cw,x+cw)-Math.max(rx,x),h=Math.min(ry+ch,y+ch)-Math.max(ry,y);return w>0&&h>0?w*h:0;}
+  if(d.ids.length===1&&canFound(id)){
+    for(var f=0;f<4;f++){var a=inter(colX(3+f),0);if(a>bestA){bestA=a;best={pile:'found',idx:S(id)};}}
+  }
+  for(var t=0;t<7;t++){
+    if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
+    if(!Rules.rsCanTab(G,id,t))continue;
+    var a2=inter(colX(t),colY[t]);if(a2>bestA){bestA=a2;best={pile:'tab',idx:t};}
+  }
+  return best;
+}
+function rsAuto(id){
+  var loc=locate(id);if(!loc||!G.up[id])return false;
+  var arr=pileArr(loc);
+  if(loc.pile==='found'&&loc.pos!==arr.length-1)return false;
+  if(loc.pile!=='found'&&loc.pos===arr.length-1&&canFound(id)){moveRun(loc,{pile:'found',idx:S(id)});return true;}
+  var order=[],t;
+  for(t=0;t<7;t++)if(G.tab[t].length)order.push(t);
+  for(t=0;t<7;t++)if(!G.tab[t].length)order.push(t);
+  for(var i=0;i<order.length;i++){
+    t=order[i];
+    if(loc.pile==='tab'&&loc.idx===t)continue;
+    if(!Rules.rsCanTab(G,id,t))continue;
+    if(!G.tab[t].length&&loc.pile==='tab'&&loc.pos===0)continue;
+    moveRun(loc,{pile:'tab',idx:t});return true;
+  }
+  shakeCard(id);return false;
+}
+function rsHint(){
+  var best=null;
+  function consider(prio,loc,to){if(!best||prio<best.prio)best={prio:prio,loc:loc,to:to};}
+  G.tab.forEach(function(col,t){
+    col.forEach(function(id,pos){
+      if(!G.up[id])return;
+      var loc={pile:'tab',idx:t,pos:pos};
+      if(pos===col.length-1&&canFound(id))consider(1,loc,{pile:'found',idx:S(id)});
+      for(var t2=0;t2<7;t2++){
+        if(t2===t||!Rules.rsCanTab(G,id,t2))continue;
+        var reveals=pos>0&&!G.up[col[pos-1]],empties=pos===0;
+        if(!G.tab[t2].length&&empties)continue;
+        if(!reveals&&!empties&&pos>0){var below=col[pos-1];if(S(below)===S(id)&&R(below)===R(id)+1)continue;}
+        consider(reveals?2:3,loc,{pile:'tab',idx:t2});
+      }
+    });
+  });
+  if(best){
+    var id2=G.tab[best.loc.idx][best.loc.pos],msg,target;
+    if(best.to.pile==='found'){msg='Send the '+nm(id2)+' up to its stack.';target=slots.found[best.to.idx];}
+    else{
+      var dst=G.tab[best.to.idx];
+      if(dst.length){msg='Move the '+nm(id2)+' (and its stack) onto the '+nm(dst[dst.length-1])+'.';target=els[dst[dst.length-1]];}
+      else{msg='Move the '+nm(id2)+' into the empty column.';target=slots.tab[best.to.idx];}
+    }
+    say(msg);flash([els[id2],target]);
+  }else{
+    say('No moves left. Undo a few moves or start a new deal.');
+  }
+}
+
+/* ---------- Eight Off & Seahaven Towers ---------- */
+function renderEightOff(){
+  G.cells.forEach(function(id,c){if(id>=0)placeCard(id,colX(c),0,10);});
+  G.found.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,colX(2+f),L.row1,10+i,false,i<p.length-1);});});
+  G.tab.forEach(function(col,t){
+    var raw=0;for(var i=0;i<col.length-1;i++)raw+=L.du;
+    var k=raw>L.allowed?L.allowed/raw:1,y=L.tabY;
+    colY[t]=L.tabY;
+    col.forEach(function(id,j){placeCard(id,colX(t),y,10+j);colY[t]=y;y+=L.du*k;});
+  });
+  for(var c=0;c<8;c++){slots.ecell[c].style.transform='translate3d('+colX(c)+'px,0px,0)';slots.ftab[c].style.transform='translate3d('+colX(c)+'px,'+L.tabY+'px,0)';}
+  for(var f=0;f<4;f++)slots.found[f].style.transform='translate3d('+colX(2+f)+'px,'+L.row1+'px,0)';
+  stockBadge.hidden=true;
+}
+function dealEightOff(deck){
+  G={mode:'eightoff',cells:[-1,-1,-1,-1,-1,-1,-1,-1],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  lift=new Set();busy=true;
+  startDeal(function(){
+    var n=0,r,c,id,last=-1;
+    for(r=0;r<6;r++)for(c=0;c<8;c++){
+      id=deck.pop();G.tab[c].push(id);G.up[id]=true;
+      els[id].style.setProperty('--d',n*13+'ms');lift.add(id);last=id;n++;
+    }
+    for(c=0;c<4;c++){
+      id=deck.pop();G.cells[c]=id;G.up[id]=true;
+      els[id].style.setProperty('--d',n*13+'ms');lift.add(id);last=id;n++;
+    }
+    return {delay:(n-1)*13,lastId:last};
+  });
+}
+function renderSeahaven(){
+  G.cells.forEach(function(id,c){if(id>=0)placeCard(id,colX(c),0,10);});
+  G.found.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,colX(6+f),0,10+i,false,i<p.length-1);});});
+  G.tab.forEach(function(col,t){
+    var raw=0;for(var i=0;i<col.length-1;i++)raw+=L.du;
+    var k=raw>L.allowed?L.allowed/raw:1,y=L.tabY;
+    colY[t]=L.tabY;
+    col.forEach(function(id,j){placeCard(id,colX(t),y,10+j);colY[t]=y;y+=L.du*k;});
+  });
+  for(var c=0;c<4;c++){slots.fcell[c].style.transform='translate3d('+colX(c)+'px,0px,0)';slots.found[c].style.transform='translate3d('+colX(6+c)+'px,0px,0)';}
+  for(var t=0;t<10;t++)slots.stab[t].style.transform='translate3d('+colX(t)+'px,'+L.tabY+'px,0)';
+  stockBadge.hidden=true;
+}
+function dealSeahaven(deck){
+  G={mode:'seahaven',cells:[-1,-1,-1,-1],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  lift=new Set();busy=true;
+  startDeal(function(){
+    var n=0,r,c,id,last=-1;
+    for(r=0;r<5;r++)for(c=0;c<10;c++){
+      id=deck.pop();G.tab[c].push(id);G.up[id]=true;
+      els[id].style.setProperty('--d',n*13+'ms');lift.add(id);last=id;n++;
+    }
+    for(c=1;c<=2;c++){
+      id=deck.pop();G.cells[c]=id;G.up[id]=true;
+      els[id].style.setProperty('--d',n*13+'ms');lift.add(id);last=id;n++;
+    }
+    return {delay:(n-1)*13,lastId:last};
+  });
+}
+function eoMove(loc,tgt){
+  snapshot();
+  var run;
+  if(loc.pile==='cell'){run=[G.cells[loc.idx]];G.cells[loc.idx]=-1;}
+  else run=G.tab[loc.idx].splice(loc.pos);
+  if(tgt.pile==='found'){G.found[tgt.idx].push(run[0]);G.score+=10;SFX.flick();}
+  else if(tgt.pile==='cell'){G.cells[tgt.idx]=run[0];SFX.slide();}
+  else{Array.prototype.push.apply(G.tab[tgt.idx],run);SFX.slide();}
+  G.moves++;lift=new Set(run);render();
+  if(POS[run[0]]&&tgt.pile==='found'&&R(run[0])===13&&!G.found.every(full13))burstFx(POS[run[0]].x,POS[run[0]].y);
+  eoAfter();
+}
+function eoAfter(){
+  ui();settle();say('');
+  if(G.found.every(full13)){$('#auto').hidden=true;win();return;}
+  var can=Rules.eoCanAuto(G);
+  $('#auto').hidden=!can;
+  if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
+  if(fcEmptyCells()===0&&!Rules.eoMoves(G).length)showLost('No free cells or legal moves remain.');
+}
+function eoAutoFinish(){
+  if(autoRun||won)return;
+  autoRun=true;
+  (function step(){
+    if(!autoRun||won){autoRun=false;return;}
+    var mv=null,i,t,id;
+    for(i=0;i<G.cells.length&&!mv;i++){id=G.cells[i];if(id>=0&&fcFoundFits(id))mv={loc:{pile:'cell',idx:i,pos:0},tgt:{pile:'found',idx:S(id)}};}
+    for(t=0;t<G.tab.length&&!mv;t++){var c=G.tab[t];if(c.length){id=c[c.length-1];if(fcFoundFits(id))mv={loc:{pile:'tab',idx:t,pos:c.length-1},tgt:{pile:'found',idx:S(id)}};}}
+    if(mv){eoMove(mv.loc,mv.tgt);setTimeout(step,95);}else autoRun=false;
+  })();
+}
+function pdEo(e){
+  var fe=e.target.closest('.card');if(!fe)return;
+  var fid=+fe.dataset.id,floc=null,fids=null,fci=G.cells.indexOf(fid),ft,fq;
+  if(fci>=0){floc={pile:'cell',idx:fci,pos:0};fids=[fid];}
+  else{
+    for(ft=0;ft<G.tab.length&&!floc;ft++){
+      fq=G.tab[ft].indexOf(fid);
+      if(fq>=0){if(!Rules.bgRun(G,ft,fq)){shakeCard(fid);return;}floc={pile:'tab',idx:ft,pos:fq};fids=G.tab[ft].slice(fq);}
+    }
+  }
+  if(floc)beginDrag(e,fid,floc,fids);
+}
+function markTargetsEo(d){
+  var id=d.ids[0],t,fn=d.ids.length,tc=G.tab.length,isSea=(G.mode==='seahaven');
+  var tabSlots=isSea?slots.stab:slots.ftab,cellSlots=isSea?slots.fcell:slots.ecell;
+  if(fn===1&&fcFoundFits(id))slots.found[S(id)].classList.add('drop');
+  for(t=0;t<tc;t++){
+    if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
+    if(!Rules.eoTabFits(G,id,fn,t))continue;
+    var fc=G.tab[t];if(fc.length)els[fc[fc.length-1]].classList.add('drop');else tabSlots[t].classList.add('drop');
+  }
+  if(fn===1&&d.loc.pile==='tab')G.cells.forEach(function(v,ci){if(v<0)cellSlots[ci].classList.add('drop');});
+}
+function pickTargetEo(d){
+  var cw=L.cw,ch=L.ch,id=d.ids[0],n=d.ids.length,tc=G.tab.length,isSea=(G.mode==='seahaven');
+  var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy,best=null,bestA=cw*ch*.1;
+  function inter(x,y){var w=Math.min(rx+cw,x+cw)-Math.max(rx,x),hh=Math.min(ry+ch,y+ch)-Math.max(ry,y);return w>0&&hh>0?w*hh:0;}
+  var a,t,c;
+  if(n===1&&fcFoundFits(id)){a=inter(colX((isSea?6:2)+S(id)),isSea?0:L.row1);if(a>bestA){bestA=a;best={pile:'found',idx:S(id)};}}
+  for(t=0;t<tc;t++){if(d.loc.pile==='tab'&&d.loc.idx===t)continue;if(!Rules.eoTabFits(G,id,n,t))continue;a=inter(colX(t),colY[t]);if(a>bestA){bestA=a;best={pile:'tab',idx:t};}}
+  if(n===1&&d.loc.pile==='tab'){for(c=0;c<G.cells.length;c++){if(G.cells[c]>=0)continue;a=inter(colX(c),0);if(a>bestA){bestA=a;best={pile:'cell',idx:c};}}}
+  return best;
+}
+function eoAuto(id){
+  var loc=null,ids,ci=G.cells.indexOf(id),t,q,tc=G.tab.length;
+  if(ci>=0){loc={pile:'cell',idx:ci,pos:0};ids=[id];}
+  else{for(t=0;t<tc&&!loc;t++){q=G.tab[t].indexOf(id);if(q>=0){if(!Rules.bgRun(G,t,q)){shakeCard(id);return false;}loc={pile:'tab',idx:t,pos:q};ids=G.tab[t].slice(q);}}}
+  if(!loc)return false;
+  var n=ids.length;
+  if(n===1&&fcFoundFits(id)){eoMove(loc,{pile:'found',idx:S(id)});return true;}
+  for(t=0;t<tc;t++){if(loc.pile==='tab'&&loc.idx===t)continue;if(G.tab[t].length&&Rules.eoTabFits(G,id,n,t)){eoMove(loc,{pile:'tab',idx:t});return true;}}
+  for(t=0;t<tc;t++){if(loc.pile==='tab'&&loc.idx===t)continue;if(!G.tab[t].length&&Rules.eoTabFits(G,id,n,t)&&!(loc.pile==='tab'&&loc.pos===0)){eoMove(loc,{pile:'tab',idx:t});return true;}}
+  if(n===1&&loc.pile==='tab'){var ec=G.cells.indexOf(-1);if(ec>=0){eoMove(loc,{pile:'cell',idx:ec});return true;}}
+  shakeCard(id);return false;
+}
+function eoHint(){
+  var m=Rules.eoMoves(G).sort(function(a,b){return a.pr-b.pr;}),isSea=(G.mode==='seahaven');
+  var tabSlots=isSea?slots.stab:slots.ftab,cellSlots=isSea?slots.fcell:slots.ecell;
+  if(m.length){
+    var b=m[0];
+    if(b.tgt.pile==='found'){say('Send the '+nm(b.id)+' up to its stack.');flash([els[b.id],slots.found[b.tgt.idx]]);}
+    else{var dst=G.tab[b.tgt.idx];if(dst.length){say('Move the '+nm(b.id)+' onto the '+nm(dst[dst.length-1])+'.');flash([els[b.id],els[dst[dst.length-1]]]);}else{say('Move the '+nm(b.id)+' into the empty column.');flash([els[b.id],tabSlots[b.tgt.idx]]);}}
+    return;
+  }
+  var ec=G.cells.indexOf(-1);
+  if(ec>=0){var best=-1,t;for(t=0;t<G.tab.length;t++)if(G.tab[t].length&&(best<0||G.tab[t].length>G.tab[best].length))best=t;if(best>=0){var pid=G.tab[best][G.tab[best].length-1];say('Park the '+nm(pid)+' in a free cell.');flash([els[pid],cellSlots[ec]]);return;}}
+  say('No moves left. Undo a few moves or start a new deal.');
+}
+
+/* ---------- Bisley ---------- */
+function renderBisley(){
+  G.foundUp.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,colX(f),0,10+i,false,i<p.length-1);});});
+  G.foundDown.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,colX(4+f),0,10+i,false,i<p.length-1);});});
+  G.tab.forEach(function(col,t){
+    var row=t<7?0:1,colIdx=t<7?t:t-7,x=colX(colIdx+(row?0.5:0)),y0=L.row1+row*L.rowH;
+    colY[t]=y0;
+    col.forEach(function(id,j){placeCard(id,x,y0+j*L.du,10+j,j<col.length-1,false);colY[t]=y0+j*L.du;});
+  });
+  for(var f=0;f<4;f++){slots.bfoundUp[f].style.transform='translate3d('+colX(f)+'px,0px,0)';slots.bfoundDown[f].style.transform='translate3d('+colX(4+f)+'px,0px,0)';}
+  for(var t=0;t<13;t++){var r=t<7?0:1,ci=t<7?t:t-7;slots.btab[t].style.transform='translate3d('+colX(ci+(r?0.5:0))+'px,'+(L.row1+r*L.rowH)+'px,0)';}
+  stockBadge.hidden=true;
+}
+function dealBisley(deck){
+  var aces=[0,13,26,39];
+  deck=deck.filter(function(id){return aces.indexOf(id)<0;});
+  G={mode:'bisley',foundUp:[[0],[13],[26],[39]],foundDown:[[],[],[],[]],tab:[[],[],[],[],[],[],[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  aces.forEach(function(a){G.up[a]=true;});
+  lift=new Set(aces);busy=true;
+  startDeal(function(){
+    var n=0,t,r,id,last=-1;
+    for(t=0;t<13;t++){
+      var cnt=t<4?3:4;
+      for(r=0;r<cnt;r++){id=deck.pop();G.tab[t].push(id);G.up[id]=true;els[id].style.setProperty('--d',n*12+'ms');lift.add(id);last=id;n++;}
+    }
+    return {delay:(n-1)*12,lastId:last};
+  });
+}
+function bisMove(loc,tgt){
+  snapshot();
+  var id=G.tab[loc.idx].pop();
+  if(tgt.pile==='up'){G.foundUp[tgt.idx].push(id);G.score+=10;SFX.flick();}
+  else if(tgt.pile==='down'){G.foundDown[tgt.idx].push(id);G.score+=10;SFX.flick();}
+  else{G.tab[tgt.idx].push(id);SFX.slide();}
+  G.moves++;lift=new Set([id]);render();bisAfter();
+}
+function bisAfter(){
+  ui();settle();say('');
+  var done=true;for(var f=0;f<4;f++)if(G.foundUp[f].length+G.foundDown[f].length<13){done=false;break;}
+  if(done){G.score+=100;ui();win();return;}
+  if(!Rules.bisMoves(G).length)showLost('No legal moves remain.');
+}
+function pdBisley(e){
+  var ce=e.target.closest('.card');if(!ce)return;
+  var id=+ce.dataset.id;
+  for(var t=0;t<13;t++){var c=G.tab[t];if(c.length&&c[c.length-1]===id){beginDrag(e,id,{pile:'tab',idx:t,pos:c.length-1},[id]);return;}}
+}
+function markTargetsBisley(d){
+  var id=d.ids[0];
+  for(var f=0;f<4;f++){if(Rules.bisCanUp(G,id,f))slots.bfoundUp[f].classList.add('drop');if(Rules.bisCanDown(G,id,f))slots.bfoundDown[f].classList.add('drop');}
+  for(var t=0;t<13;t++){if(t!==d.loc.idx&&Rules.bisCanTab(G,id,t))els[G.tab[t][G.tab[t].length-1]].classList.add('drop');}
+}
+function pickTargetBisley(d){
+  var cw=L.cw,ch=L.ch,id=d.ids[0];
+  var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy,best=null,bestA=cw*ch*.1;
+  function inter(x,y){var w=Math.min(rx+cw,x+cw)-Math.max(rx,x),hh=Math.min(ry+ch,y+ch)-Math.max(ry,y);return w>0&&hh>0?w*hh:0;}
+  for(var f=0;f<4;f++){
+    if(Rules.bisCanUp(G,id,f)){var a1=inter(colX(f),0);if(a1>bestA){bestA=a1;best={pile:'up',idx:f};}}
+    if(Rules.bisCanDown(G,id,f)){var a2=inter(colX(4+f),0);if(a2>bestA){bestA=a2;best={pile:'down',idx:f};}}
+  }
+  for(var t=0;t<13;t++){
+    if(t===d.loc.idx||!Rules.bisCanTab(G,id,t))continue;
+    var r=t<7?0:1,ci=t<7?t:t-7,a3=inter(colX(ci+(r?0.5:0)),colY[t]);
+    if(a3>bestA){bestA=a3;best={pile:'tab',idx:t};}
+  }
+  return best;
+}
+function bisAuto(id){
+  for(var t=0;t<13;t++){
+    var c=G.tab[t];if(!c.length||c[c.length-1]!==id)continue;
+    var loc={pile:'tab',idx:t,pos:c.length-1};
+    for(var f=0;f<4;f++){if(Rules.bisCanUp(G,id,f)){bisMove(loc,{pile:'up',idx:f});return true;}if(Rules.bisCanDown(G,id,f)){bisMove(loc,{pile:'down',idx:f});return true;}}
+    for(var t2=0;t2<13;t2++)if(t2!==t&&Rules.bisCanTab(G,id,t2)){bisMove(loc,{pile:'tab',idx:t2});return true;}
+    shakeCard(id);return false;
+  }
+  return false;
+}
+function bisHint(){
+  var m=Rules.bisMoves(G).sort(function(a,b){return a.pr-b.pr;});
+  if(m.length){
+    var b=m[0];
+    if(b.tgt.pile==='up'){say('Build the '+nm(b.id)+' up onto its Ace foundation.');flash([els[b.id],slots.bfoundUp[b.tgt.idx]]);}
+    else if(b.tgt.pile==='down'){say('Build the '+nm(b.id)+' down onto its King foundation.');flash([els[b.id],slots.bfoundDown[b.tgt.idx]]);}
+    else{var top=G.tab[b.tgt.idx][G.tab[b.tgt.idx].length-1];say('Move the '+nm(b.id)+' onto the '+nm(top)+'.');flash([els[b.id],els[top]]);}
+  }else say('No moves left. Undo a few moves or start a new deal.');
+}
+
+/* ---------- Beleaguered Castle ---------- */
+function renderCastle(){
+  G.found.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,L.centerX,f*L.rowH,10+i,false,i<p.length-1);});});
+  G.tab.forEach(function(col,t){
+    var isRight=t>=4,row=isRight?t-4:t,x0=isRight?L.rightX:L.off,y=row*L.rowH;
+    var raw=Math.max(0,col.length-1)*L.dx,maxFan=L.fanW-L.cw,k=raw>maxFan?maxFan/raw:1,step=L.dx*k;
+    colY[t]={x:x0,y:y};
+    col.forEach(function(id,j){var x=x0+j*step;placeCard(id,x,y,10+j,j<col.length-1,false);colY[t]={x:x,y:y};});
+  });
+  for(var f=0;f<4;f++)slots.found[f].style.transform='translate3d('+L.centerX+'px,'+(f*L.rowH)+'px,0)';
+  for(var t=0;t<8;t++){var r=t>=4?t-4:t,x=t>=4?L.rightX:L.off;slots.ctab[t].style.transform='translate3d('+x+'px,'+(r*L.rowH)+'px,0)';}
+  stockBadge.hidden=true;
+}
+function dealCastle(deck){
+  var aces=[0,13,26,39];
+  deck=deck.filter(function(id){return aces.indexOf(id)<0;});
+  G={mode:'castle',found:[[0],[13],[26],[39]],tab:[[],[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  aces.forEach(function(a){G.up[a]=true;});
+  lift=new Set(aces);busy=true;
+  startDeal(function(){
+    var n=0,t,r,id,last=-1;
+    for(r=0;r<6;r++)for(t=0;t<8;t++){
+      id=deck.pop();G.tab[t].push(id);G.up[id]=true;
+      els[id].style.setProperty('--d',n*12+'ms');lift.add(id);last=id;n++;
+    }
+    return {delay:(n-1)*12,lastId:last};
+  });
+}
+function casMove(loc,tgt){
+  snapshot();
+  var id=G.tab[loc.idx].pop();
+  if(tgt.pile==='found'){G.found[tgt.idx].push(id);G.score+=10;SFX.flick();}
+  else{G.tab[tgt.idx].push(id);SFX.slide();}
+  G.moves++;lift=new Set([id]);render();
+  if(POS[id]&&tgt.pile==='found'&&R(id)===13&&!G.found.every(full13))burstFx(POS[id].x,POS[id].y);
+  casAfter();
+}
+function casAfter(){
+  ui();settle();say('');
+  if(G.found.every(full13)){$('#auto').hidden=true;win();return;}
+  var can=G.tab.every(function(c){for(var i=0;i<c.length-1;i++)if(R(c[i])<R(c[i+1]))return false;return true;});
+  $('#auto').hidden=!can;
+  if(can){say('All rows are ordered. Auto-finish will play it out.');promptAutoComplete();return;}
+  if(!Rules.casMoves(G).length)showLost('No legal moves remain.');
+}
+function casAutoFinish(){
+  if(autoRun||won)return;
+  autoRun=true;
+  (function step(){
+    if(!autoRun||won){autoRun=false;return;}
+    var moved=false;
+    for(var t=0;t<8&&!moved;t++){var c=G.tab[t];if(c.length&&fcFoundFits(c[c.length-1])){casMove({pile:'tab',idx:t,pos:c.length-1},{pile:'found',idx:S(c[c.length-1])});moved=true;}}
+    if(moved)setTimeout(step,95);else autoRun=false;
+  })();
+}
+function pdCastle(e){
+  var ce=e.target.closest('.card');if(!ce)return;
+  var id=+ce.dataset.id;
+  for(var t=0;t<8;t++){var c=G.tab[t];if(c.length&&c[c.length-1]===id){beginDrag(e,id,{pile:'tab',idx:t,pos:c.length-1},[id]);return;}}
+}
+function markTargetsCastle(d){
+  var id=d.ids[0];
+  if(fcFoundFits(id))slots.found[S(id)].classList.add('drop');
+  for(var t=0;t<8;t++){if(t===d.loc.idx||!Rules.casCanTab(G,id,t))continue;var c=G.tab[t];if(c.length)els[c[c.length-1]].classList.add('drop');else slots.ctab[t].classList.add('drop');}
+}
+function pickTargetCastle(d){
+  var cw=L.cw,ch=L.ch,id=d.ids[0];
+  var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy,best=null,bestA=cw*ch*.1;
+  function inter(x,y){var w=Math.min(rx+cw,x+cw)-Math.max(rx,x),hh=Math.min(ry+ch,y+ch)-Math.max(ry,y);return w>0&&hh>0?w*hh:0;}
+  if(fcFoundFits(id)){var a=inter(L.centerX,S(id)*L.rowH);if(a>bestA){bestA=a;best={pile:'found',idx:S(id)};}}
+  for(var t=0;t<8;t++){if(t===d.loc.idx||!Rules.casCanTab(G,id,t))continue;var a2=inter(colY[t].x,colY[t].y);if(a2>bestA){bestA=a2;best={pile:'tab',idx:t};}}
+  return best;
+}
+function casAuto(id){
+  for(var t=0;t<8;t++){
+    var c=G.tab[t];if(!c.length||c[c.length-1]!==id)continue;
+    var loc={pile:'tab',idx:t,pos:c.length-1};
+    if(fcFoundFits(id)){casMove(loc,{pile:'found',idx:S(id)});return true;}
+    for(var t2=0;t2<8;t2++)if(t2!==t&&G.tab[t2].length&&Rules.casCanTab(G,id,t2)){casMove(loc,{pile:'tab',idx:t2});return true;}
+    for(var t3=0;t3<8;t3++)if(t3!==t&&!G.tab[t3].length&&c.length>1){casMove(loc,{pile:'tab',idx:t3});return true;}
+    shakeCard(id);return false;
+  }
+  return false;
+}
+function casHint(){
+  var m=Rules.casMoves(G).sort(function(a,b){return a.pr-b.pr;});
+  if(m.length){
+    var b=m[0];
+    if(b.tgt.pile==='found'){say('Send the '+nm(b.id)+' to its center foundation.');flash([els[b.id],slots.found[b.tgt.idx]]);}
+    else{var dst=G.tab[b.tgt.idx];if(dst.length){say('Move the '+nm(b.id)+' onto the '+nm(dst[dst.length-1])+'.');flash([els[b.id],els[dst[dst.length-1]]]);}else{say('Move the '+nm(b.id)+' into the empty row.');flash([els[b.id],slots.ctab[b.tgt.idx]]);}}
+  }else say('No moves left. Undo a few moves or start a new deal.');
+}
+
+/* ---------- La Belle Lucie ---------- */
+function renderBelle(){
+  slots.stock.style.transform='translate3d('+colX(0)+'px,0px,0)';
+  for(var f=0;f<4;f++)slots.found[f].style.transform='translate3d('+colX(2+f)+'px,0px,0)';
+  G.found.forEach(function(p,f){p.forEach(function(id,i){placeCard(id,colX(2+f),0,10+i,false,i<p.length-1);});});
+  G.fans.forEach(function(fan,idx){
+    var col=idx%6,row=Math.floor(idx/6),x=colX(col),y0=L.tabY+row*L.rowH;
+    colY[idx]={x:x,y:y0};
+    fan.forEach(function(id,j){placeCard(id,x,y0+j*L.du,15+j,j<fan.length-1,false);colY[idx]={x:x,y:y0+j*L.du};});
+  });
+  updateStockBadge(colX(0),0);
+}
+function dealBelle(deck){
+  G={mode:'belle',found:[[],[],[],[]],fans:[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0,redeals:2};
+  lift=new Set();busy=true;
+  startDeal(function(){
+    var n=0,idx,r,id,last=-1;
+    for(idx=0;idx<18;idx++){
+      var cnt=idx<17?3:1;
+      for(r=0;r<cnt;r++){id=deck.pop();G.fans[idx].push(id);G.up[id]=true;els[id].style.setProperty('--d',n*12+'ms');lift.add(id);last=id;n++;}
+    }
+    return {delay:(n-1)*12,lastId:last};
+  });
+}
+function belleRedeal(){
+  if(won||busy)return;
+  if((G.redeals||0)<=0){say('No redeals remaining (max 2).');SFX.error();return;}
+  var pool=[];
+  G.fans.forEach(function(fan){while(fan.length)pool.push(fan.pop());});
+  if(!pool.length)return;
+  snapshot();
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  G.fans=Array.from({length:18},function(){return[];});
+  for(var k=0;k<pool.length;k++)G.fans[Math.floor(k/3)].push(pool[k]);
+  G.redeals--;G.moves++;lift=new Set(pool);SFX.flip();render();belleAfter();
+  say('Redealt remaining cards ('+G.redeals+' redeal'+(G.redeals===1?'':'s')+' left).');
+}
+function belleMove(loc,tgt){
+  snapshot();
+  var id=G.fans[loc.idx].pop();
+  if(tgt.pile==='found'){G.found[tgt.idx].push(id);G.score+=10;SFX.flick();}
+  else{G.fans[tgt.idx].push(id);SFX.slide();}
+  G.moves++;lift=new Set([id]);render();
+  if(POS[id]&&tgt.pile==='found'&&R(id)===13&&!G.found.every(full13))burstFx(POS[id].x,POS[id].y);
+  belleAfter();
+}
+function belleAfter(){
+  ui();settle();
+  if(G.found.every(full13)){$('#auto').hidden=true;win();return;}
+  if((G.redeals||0)<=0&&!Rules.belleMoves(G).length)showLost('No redeals or legal moves remain.');
+}
+function pdBelle(e){
+  var ce=e.target.closest('.card');
+  if(!ce){if(e.target.closest('.slot.stock'))belleRedeal();return;}
+  var id=+ce.dataset.id;
+  for(var f=0;f<18;f++){var fan=G.fans[f];if(fan.length&&fan[fan.length-1]===id){beginDrag(e,id,{pile:'fan',idx:f,pos:fan.length-1},[id]);return;}}
+}
+function markTargetsBelle(d){
+  var id=d.ids[0];
+  if(fcFoundFits(id))slots.found[S(id)].classList.add('drop');
+  for(var f=0;f<18;f++){if(f!==d.loc.idx&&Rules.belleCanTab(G,id,f))els[G.fans[f][G.fans[f].length-1]].classList.add('drop');}
+}
+function pickTargetBelle(d){
+  var cw=L.cw,ch=L.ch,id=d.ids[0];
+  var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy,best=null,bestA=cw*ch*.1;
+  function inter(x,y){var w=Math.min(rx+cw,x+cw)-Math.max(rx,x),hh=Math.min(ry+ch,y+ch)-Math.max(ry,y);return w>0&&hh>0?w*hh:0;}
+  if(fcFoundFits(id)){var a=inter(colX(2+S(id)),0);if(a>bestA){bestA=a;best={pile:'found',idx:S(id)};}}
+  for(var f=0;f<18;f++){if(f===d.loc.idx||!Rules.belleCanTab(G,id,f))continue;var a2=inter(colY[f].x,colY[f].y);if(a2>bestA){bestA=a2;best={pile:'fan',idx:f};}}
+  return best;
+}
+function belleAuto(id){
+  for(var f=0;f<18;f++){
+    var fan=G.fans[f];if(!fan.length||fan[fan.length-1]!==id)continue;
+    var loc={pile:'fan',idx:f,pos:fan.length-1};
+    if(fcFoundFits(id)){belleMove(loc,{pile:'found',idx:S(id)});return true;}
+    for(var f2=0;f2<18;f2++)if(f2!==f&&Rules.belleCanTab(G,id,f2)){belleMove(loc,{pile:'fan',idx:f2});return true;}
+    shakeCard(id);return false;
+  }
+  return false;
+}
+function belleHint(){
+  var m=Rules.belleMoves(G).sort(function(a,b){return a.pr-b.pr;});
+  if(m.length){
+    var b=m[0];
+    if(b.tgt.pile==='found'){say('Send the '+nm(b.id)+' up to its foundation.');flash([els[b.id],slots.found[b.tgt.idx]]);}
+    else{var top=G.fans[b.tgt.idx][G.fans[b.tgt.idx].length-1];say('Move the '+nm(b.id)+' onto the '+nm(top)+'.');flash([els[b.id],els[top]]);}
+  }else if((G.redeals||0)>0){
+    say('No plays left. Click the redeal slot (or press Spacebar) to reshuffle.');flash([slots.stock]);
+  }else say('No moves left. Undo a few moves or start a new deal.');
+}
+
+/* ---------- Aces Up ---------- */
+function renderAcesUp(){
+  slots.stock.style.transform='translate3d('+colX(0)+'px,0px,0)';
+  G.stock.forEach(function(id,i){placeCard(id,colX(0),0,10+i,false,i<G.stock.length-1);});
+  G.discard.forEach(function(id,i){placeCard(id,colX(5),0,10+i,false,i<G.discard.length-1);});
+  G.tab.forEach(function(col,t){
+    var raw=0;for(var i=0;i<col.length-1;i++)raw+=L.du;
+    var k=raw>L.allowed?L.allowed/raw:1,y=0;
+    colY[t]=0;
+    col.forEach(function(id,j){placeCard(id,colX(1+t),y,10+j,false,false);colY[t]=y;y+=L.du*k;});
+    slots.atab[t].style.transform='translate3d('+colX(1+t)+'px,0px,0)';
+  });
+  updateStockBadge(colX(0),0);
+}
+function dealAcesUp(deck){
+  G={mode:'acesup',stock:deck,discard:[],tab:[[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
+  lift=new Set();busy=true;
+  startDeal(function(){
+    var n=0,t,id,last=-1;
+    for(t=0;t<4;t++){id=G.stock.pop();G.tab[t].push(id);G.up[id]=true;els[id].style.setProperty('--d',n*30+'ms');lift.add(id);last=id;n++;}
+    return {delay:(n-1)*30,lastId:last};
+  });
+}
+function auDeal(){
+  if(won||busy)return;
+  if(!G.stock.length){say('The stock is empty.');SFX.error();return;}
+  snapshot();
+  var moved=[],t,id;
+  for(t=0;t<4&&G.stock.length;t++){id=G.stock.pop();G.up[id]=true;G.tab[t].push(id);moved.push(id);}
+  G.moves++;lift=new Set(moved);SFX.flip();say('');render();auAfter();
+}
+function auDiscard(t){
+  if(won||busy)return;
+  if(!Rules.auCanDiscard(G,t)){shakeCard(G.tab[t][G.tab[t].length-1]);return;}
+  snapshot();
+  var id=G.tab[t].pop();G.discard.push(id);G.score+=10;G.moves++;
+  lift=new Set([id]);SFX.flick();say('');render();auAfter();
+}
+function auMoveEmpty(fromT,toT){
+  snapshot();
+  var id=G.tab[fromT].pop();G.tab[toT].push(id);G.moves++;
+  lift=new Set([id]);SFX.slide();say('');render();auAfter();
+}
+function auAfter(){
+  ui();settle();
+  if(!G.stock.length&&G.tab.every(function(c){return c.length===1&&R(c[0])===1;})){G.score+=100;ui();win();return;}
+  if(!G.stock.length&&!auHasMoves())showLost('No cards can be discarded or moved.');
+}
+function auHasMoves(){
+  for(var t=0;t<4;t++)if(Rules.auCanDiscard(G,t))return true;
+  var hasEmpty=G.tab.some(function(c){return !c.length;});
+  if(hasEmpty&&G.tab.some(function(c){return c.length>1;}))return true;
+  return false;
+}
+function pdAcesUp(e){
+  var ce=e.target.closest('.card');
+  if(!ce){if(e.target.closest('.slot.stock'))auDeal();return;}
+  var id=+ce.dataset.id;
+  if(G.stock.indexOf(id)>=0){auDeal();return;}
+  for(var t=0;t<4;t++){
+    var c=G.tab[t];if(!c.length||c[c.length-1]!==id)continue;
+    if(Rules.auCanDiscard(G,t)){auDiscard(t);return;}
+    for(var t2=0;t2<4;t2++)if(!G.tab[t2].length&&c.length>1){auMoveEmpty(t,t2);return;}
+    shakeCard(id);return;
+  }
+}
+function auHint(){
+  for(var t=0;t<4;t++)if(Rules.auCanDiscard(G,t)){var id=G.tab[t][G.tab[t].length-1];say('Click the '+nm(id)+' to discard it.');flash([els[id]]);return;}
+  var ec=-1,src=-1;
+  for(var i=0;i<4;i++){if(!G.tab[i].length&&ec<0)ec=i;if(G.tab[i].length>1&&src<0)src=i;}
+  if(ec>=0&&src>=0){var id2=G.tab[src][G.tab[src].length-1];say('Move the '+nm(id2)+' into the empty column.');flash([els[id2],slots.atab[ec]]);return;}
+  if(G.stock.length){say('Deal 4 more cards from the stock.');flash([slots.stock,els[G.stock[G.stock.length-1]]]);}
+  else say('No moves left. Undo a few moves or start a new deal.');
+}
+
+/* ---------- Monte Carlo ---------- */
+function renderMonteCarlo(){
+  slots.stock.style.transform='translate3d('+colX(0)+'px,0px,0)';
+  slots.waste.style.transform='translate3d('+colX(0)+'px,'+L.rowH+'px,0)';
+  G.stock.forEach(function(id,i){placeCard(id,colX(0),0,10+i,false,i<G.stock.length-1);});
+  G.removed.forEach(function(id,i){placeCard(id,colX(0),L.rowH,10+i,false,i<G.removed.length-1);});
+  G.grid.forEach(function(id,idx){
+    if(id<0)return;
+    var r=Math.floor(idx/5),c=idx%5;
+    placeCard(id,colX(1+c),r*L.rowH,15+idx,false,false);
+  });
+  updateStockBadge(colX(0),0);
+}
+function dealMonteCarlo(deck){
+  G={mode:'montecarlo',grid:Array(25).fill(-1),stock:deck,removed:[],up:Array(52).fill(false),score:0,moves:0};
+  lift=new Set();busy=true;pyrSel=null;
+  startDeal(function(){
+    var n=0,i,id,last=-1;
+    for(i=0;i<25;i++){id=G.stock.pop();G.grid[i]=id;G.up[id]=true;els[id].style.setProperty('--d',n*16+'ms');lift.add(id);last=id;n++;}
+    return {delay:(n-1)*16,lastId:last};
+  });
+}
+function mcConsolidate(){
+  if(won||busy)return;
+  pyrSel=null;
+  var canC=Rules.mcCanCompact(G),hasEmpty=G.grid.some(function(v){return v<0;});
+  if(!canC&&(!G.stock.length||!hasEmpty)){say(G.stock.length?'No empty spaces to fill. Remove a pair first.':'No gaps left to compact.');SFX.error();render();return;}
+  snapshot();
+  var compacted=G.grid.filter(function(v){return v>=0;});
+  while(compacted.length<25&&G.stock.length){var nid=G.stock.pop();G.up[nid]=true;compacted.push(nid);}
+  while(compacted.length<25)compacted.push(-1);
+  G.grid=compacted;G.moves++;
+  lift=new Set(compacted.filter(function(v){return v>=0;}));SFX.flip();say('');render();mcAfter();
+}
+function mcClickCard(id){
+  if(won||busy)return;
+  var idx=G.grid.indexOf(id);if(idx<0)return;
+  if(!pyrSel){pyrSel={src:'mc',idx:idx,id:id};SFX.slide();render();return;}
+  if(pyrSel.id===id){pyrSel=null;render();return;}
+  if(R(pyrSel.id)===R(id)&&Rules.mcAdjacent(pyrSel.idx,idx)){
+    snapshot();
+    G.grid[pyrSel.idx]=-1;G.grid[idx]=-1;
+    G.removed.push(pyrSel.id,id);G.score+=10;G.moves++;
+    lift=new Set([pyrSel.id,id]);pyrSel=null;SFX.flick();say('');render();mcAfter();
+  }else{
+    pyrSel=null;shakeCard(id);render();
+  }
+}
+function mcAfter(){
+  ui();settle();
+  if(G.grid.every(function(v){return v<0;})&&!G.stock.length){G.score+=100;ui();win();return;}
+  if(!G.stock.length&&!Rules.mcPairs(G).length&&!Rules.mcCanCompact(G))showLost('No adjacent matching pairs remain.');
+}
+function pdMonteCarlo(e){
+  var ce=e.target.closest('.card');
+  if(!ce){if(e.target.closest('.slot.stock'))mcConsolidate();return;}
+  var id=+ce.dataset.id;
+  if(G.stock.indexOf(id)>=0){mcConsolidate();return;}
+  mcClickCard(id);
+}
+function mcHint(){
+  var pairs=Rules.mcPairs(G);
+  if(pairs.length){
+    var p=pairs[0],id1=G.grid[p[0]],id2=G.grid[p[1]];
+    say('Pair the '+nm(id1)+' with the adjacent '+nm(id2)+'.');flash([els[id1],els[id2]]);
+  }else if(Rules.mcCanCompact(G)||(G.stock.length&&G.grid.some(function(v){return v<0;}))){
+    say('Click the stock (or press Spacebar) to compact and deal.');flash([slots.stock]);
+  }else say('No moves left. Undo a few moves or start a new deal.');
+}
+
 /* ---------- dragging ---------- */
 function clearTargets(){document.querySelectorAll('.drop').forEach(function(n){n.classList.remove('drop');});}
 function markTargets(d){var g=gameOf(G);if(g.markTargets)g.markTargets(d);}
@@ -4024,10 +4764,10 @@ function setSuitUI(){
   document.querySelectorAll('#suitSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.suits===suits));});
 }
 var GAME_FAMILIES=[
-  {label:'Klondike & Builders',keys:['klondike','yukon','canfield','forty']},
-  {label:'FreeCell',keys:['free','bakers']},
+  {label:'Klondike & Builders',keys:['klondike','yukon','russian','canfield','forty','belle','castle','bisley']},
+  {label:'FreeCell',keys:['free','bakers','eightoff','seahaven']},
   {label:'Spider',keys:['spider','scorpion']},
-  {label:'Golf & Pairing',keys:['tri','golf','blackhole','pyramid']}
+  {label:'Golf & Pairing',keys:['tri','golf','blackhole','pyramid','montecarlo','acesup']}
 ];
 function syncModeUI(){
   var g=GAMES[mode]||GAMES.klondike;
@@ -4299,6 +5039,87 @@ defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){r
     ['How to play',['Only the top card of each fan is playable.','Click a playable card that is one rank higher or lower than the top card of the Black Hole. Suits do not matter, and Kings wrap around to Aces.']],
     ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']],
     ['Shortcuts',['Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},name:'Russian Solitaire',sel:'russian',
+  layout:layoutKlondike,render:renderYukon,deal:function(){dealRussian(shuffledDeck(52));},hint:rsHint,auto:rsAuto,autoFinish:tableauAutoFinish,
+  pointerDown:pdKlondike,markTargets:markTargetsRussian,pickTarget:pickTargetRussian,drop:moveRun,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:foundWinX,
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'Russian Solitaire rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['Dealt just like Yukon: 7 columns with no stock. Column 1 has 1 face-up card; columns 2–7 have 1 to 6 face-down cards topped by 5 face-up cards.']],
+    ['Moving cards',['Build columns downward by the SAME suit (unlike Yukon, which alternates colors).','You can grab ANY face-up card and move it together with all cards on top of it.','Only a King (and the cards above it) can move into an empty column.']],
+    ['Scoring',['+10 per card to a foundation, +5 for revealing a face-down card, -15 from a foundation back to a column.']],
+    ['Shortcuts',['Double-click a card to send it to the best place. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},draggable:true,state:{cards:52,fields:{cells:'pile?:8',found:'piles:4',tab:'piles:8'}},name:'Eight Off',sel:'eightoff',
+  layout:layoutEightOff,render:renderEightOff,deal:function(){dealEightOff(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
+  pointerDown:pdEo,markTargets:markTargetsEo,pickTarget:pickTargetEo,drop:eoMove,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(2+S(id));},
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'Eight Off rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['Eight columns hold 6 face-up cards each (48 cards). Four of the 8 free cells start occupied; four start empty.']],
+    ['Moving cards',['Build columns downward by the SAME suit. Only a King (or same-suit run starting with a King) can fill an empty column.','You can drag a same-suit descending run up to (empty cells + 1) × 2^(empty columns) cards.']],
+    ['Scoring',['+10 for every card sent to a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:10'}},name:'Seahaven Towers',sel:'seahaven',
+  layout:layoutSpider,render:renderSeahaven,deal:function(){dealSeahaven(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
+  pointerDown:pdEo,markTargets:markTargetsEo,pickTarget:pickTargetEo,drop:eoMove,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(6+S(id));},
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'Seahaven Towers rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['Ten columns hold 5 face-up cards each (50 cards). Two of the 4 free cells start occupied; two start empty.']],
+    ['Moving cards',['Build columns downward by the SAME suit. Only a King (or same-suit run starting with a King) can fill an empty column.','You can drag a same-suit descending run up to (empty cells + 1) × 2^(empty columns) cards.']],
+    ['Scoring',['+10 for every card sent to a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},bfoundDown:{n:4,html:function(){return '<span class="k">K</span>';}},btab:{n:13}},draggable:true,state:{cards:52,fields:{foundUp:'piles:4',foundDown:'piles:4',tab:'piles:13'}},name:'Bisley',sel:'bisley',
+  layout:layoutBisley,render:renderBisley,deal:function(){dealBisley(shuffledDeck(52));},hint:bisHint,auto:bisAuto,
+  pointerDown:pdBisley,markTargets:markTargetsBisley,pickTarget:pickTargetBisley,drop:bisMove,
+  stockPos:stockPosDefault,winText:'All four suits met in the middle.',winStartX:function(id){return colX(S(id));},
+  resumable:function(d){for(var f=0;f<4;f++)if(d.foundUp[f].length+d.foundDown[f].length<13)return true;return false;},rules:{title:'Bisley rules',goal:'Move all 52 cards onto the four Ace-up and four King-down foundations until each suit meets in the middle.',sections:[
+    ['The table',['The four Aces start in the top-left foundations. The remaining 48 cards are dealt face up into 13 columns.']],
+    ['Moving cards',['Only the top card of each column can move. Build columns either UP or DOWN by the SAME suit.','Empty columns cannot be filled.','Foundations on the left build up from Ace; foundations on the right build down from King in the matching suit.']],
+    ['Scoring',['+10 per card sent to a foundation, +100 bonus for clearing the table.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation or column. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:true,state:{cards:52,fields:{found:'piles:4',tab:'piles:8'}},name:'Beleaguered Castle',sel:'castle',
+  layout:layoutCastle,render:renderCastle,deal:function(){dealCastle(shuffledDeck(52));},hint:casHint,auto:casAuto,autoFinish:casAutoFinish,
+  pointerDown:pdCastle,markTargets:markTargetsCastle,pickTarget:pickTargetCastle,drop:casMove,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(){return L.centerX;},
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'Beleaguered Castle rules',goal:'Move all 52 cards onto the four center foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['The four Aces start in the center. The remaining 48 cards are dealt face up into 8 flanking rows of 6 cards each.']],
+    ['Moving cards',['Only the outermost card of each row can move.','Build rows downward by rank regardless of suit. Any single card can fill an empty row.']],
+    ['Scoring',['+10 per card sent to a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation or row. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fields:{found:'piles:4',fans:'piles:18'}},name:'La Belle Lucie',sel:'belle',hasStock:true,stockCount:function(){return G.redeals||0;},
+  layout:layoutBelle,render:renderBelle,deal:function(){dealBelle(shuffledDeck(52));},draw:belleRedeal,hint:belleHint,auto:belleAuto,
+  pointerDown:pdBelle,markTargets:markTargetsBelle,pickTarget:pickTargetBelle,drop:belleMove,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(2+S(id));},
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'La Belle Lucie rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['All 52 cards are dealt face up into 17 fans of 3 cards and 1 fan of a single card.']],
+    ['Moving cards',['Only the top card of each fan is playable. Build fans downward by the SAME suit. Empty fans cannot be filled.']],
+    ['Redeals',['Click the redeal slot (or press Spacebar) to gather, shuffle, and redeal the remaining fan cards into fans of 3 (up to 2 redeals).']],
+    ['Scoring',['+10 per card sent to a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation or fan. Press Spacebar to redeal, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:false,state:{cards:52,fields:{stock:'pile',discard:'pile',tab:'piles:4'}},name:'Aces Up',sel:'acesup',hasStock:true,
+  layout:layoutAcesUp,render:renderAcesUp,deal:function(){dealAcesUp(shuffledDeck(52));},draw:auDeal,hint:auHint,
+  pointerDown:pdAcesUp,stockPos:stockPosDefault,
+  winText:'Only the four Aces remain!',winStartX:function(id){return colX(1+S(id));},
+  resumable:function(d){return d.stock.length>0||!d.tab.every(function(c){return c.length===1&&R(c[0])===1;});},rules:{title:'Aces Up rules',goal:'Discard all 48 non-Ace cards, leaving only the four Aces at the bottom of the four columns.',sections:[
+    ['How to play',['If two or more top cards share the same suit, click the lower-ranked card to discard it (Aces are high).','Click any top card when there is an empty column to move it into the empty space.']],
+    ['The stock',['Click the stock (or press Spacebar) to deal 1 card onto each of the 4 columns.']],
+    ['Scoring',['+10 per card discarded, +100 bonus for leaving only the four Aces.']],
+    ['Shortcuts',['Press Spacebar to deal, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'montecarlo',slots:['stock','waste'],state:{cards:52,fields:{grid:'pile?:25',stock:'pile',removed:'pile'}},name:'Monte Carlo',sel:'montecarlo',hasStock:true,
+  layout:layoutMonteCarlo,render:renderMonteCarlo,deal:function(){dealMonteCarlo(shuffledDeck(52));},draw:mcConsolidate,hint:mcHint,
+  pointerDown:pdMonteCarlo,stockPos:stockPosDefault,
+  winText:'The entire 5×5 grid is cleared.',winStartX:function(){return colX(0);},
+  resumable:function(d){return d.stock.length>0||d.grid.some(function(v){return v>=0;});},rules:{title:'Monte Carlo rules',goal:'Remove all 52 cards in adjacent pairs of the same rank.',sections:[
+    ['How to play',['25 cards are dealt face up into a 5×5 grid.','Click two cards of the SAME rank that touch horizontally, vertically, or diagonally to remove both.']],
+    ['Compact & Deal',['Click the stock (or press Spacebar) to slide remaining cards together to fill gaps and deal new cards from the stock.']],
+    ['Scoring',['+10 per pair removed, +100 bonus for clearing all 52 cards.']],
+    ['Shortcuts',['Press Spacebar to compact/deal, U to undo, and H for a hint.']]
   ]}});
 
 loadPrefs();
