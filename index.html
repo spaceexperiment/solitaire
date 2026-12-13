@@ -711,16 +711,18 @@ var autoPrompted=false,lostShown=false;
 var LS_PREFS='gb_solitaire_prefs_v1';
 var LS_STATS='gb_solitaire_stats_v1';
 var LS_DEAL='gb_solitaire_deal_v1';
+/* Only the most recent snapshots are persisted: the in-memory undo stack can hold
+   300 full-state JSON strings (large for Spider), which is too heavy to re-serialize
+   on every move and can exceed the localStorage quota. */
+var PERSIST_HIST=40;
 function saveDeal(){
   if(!G||won)return;
-  try{
-    localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist}));
-  }catch(_){
+  var sizes=[PERSIST_HIST,12,0],i;
+  for(i=0;i<sizes.length;i++){
     try{
-      localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist.slice(-40)}));
-    }catch(__){
-      try{localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:[]}));}catch(___){}
-    }
+      localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:sizes[i]?hist.slice(-sizes[i]):[]}));
+      return;
+    }catch(_){}
   }
 }
 function clearDeal(){
@@ -801,6 +803,24 @@ function breakStreakIfAbandoned(){
       saveStats();
     }
   }
+}
+/* True when leaving the current deal would reset a win streak. */
+function streakAtRisk(){
+  if(!G||won||!(G.moves>0))return false;
+  var st=statsData[G.mode||'klondike'];
+  return !!(st&&st.currentStreak>0);
+}
+/* Two-step confirmation for actions that silently abandon a deal and reset a streak.
+   Returns true when it is OK to proceed; otherwise warns and arms a 4s confirm window. */
+var abandonArm={key:'',t:0};
+function abandonGuard(key,what){
+  if(!streakAtRisk())return true;
+  if(abandonArm.key===key){clearTimeout(abandonArm.t);abandonArm.key='';return true;}
+  clearTimeout(abandonArm.t);abandonArm.key=key;
+  var m=G.mode||'klondike';
+  say('Warning: '+what+' abandons this deal and resets your '+statsData[m].currentStreak+'-win '+MODE_NAMES[m]+' streak. Do it again to confirm.',true);
+  abandonArm.t=setTimeout(function(){abandonArm.key='';},4000);
+  return false;
 }
 
 /* ---------- Web Audio API Synthesizer ---------- */
@@ -1354,7 +1374,7 @@ function startDeal(populateFn){
 function newGame(){
   breakStreakIfAbandoned();
   clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(dealCoverT);clearTimeout(settleT);cancelAnimationFrame(dealRaf);board.classList.remove('dealing');if(dealCover)dealCover.hidden=true;
-  autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;drag=null;autoPrompted=false;lostShown=false;
+  cancelDrag();autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;autoPrompted=false;lostShown=false;
   if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}else{pickRandomCustomTheme();}syncModeUI();
   clearTimeout(winT);stopFx();
   $('#win').hidden=true;$('#loseModal').hidden=true;$('#auto').hidden=true;
@@ -1454,93 +1474,83 @@ function promptAutoComplete(){
   autoPrompted=true;
   setTimeout(function(){if(!autoRun&&!won)autoFinish();},240);
 }
-function klondikeReachableWaste(){
-  var seen={},out=[],stk=G.stock.slice(),wst=G.waste.slice();
-  if(wst.length)out.push(wst[wst.length-1]);
-  if(drawMode===1){
-    stk.forEach(function(id){out.push(id);});
-    wst.forEach(function(id){if(out.indexOf(id)<0)out.push(id);});
-    return out;
+/* Definitive "is any progress still possible?" search for Klondike and Yukon.
+   Progress = turning a face-down card up, or raising the total foundation count above
+   its starting value. Every other move (shuffling runs, drawing, recycling, pulling a
+   card back from a foundation) is treated as neutral and explored exhaustively with a
+   visited set, so repeated states cannot loop. Any winning line must begin with a
+   progress event, so if no reachable state offers one the position is truly stuck.
+   Returns 'progress', 'stuck', or 'unknown' (state cap hit; callers must not claim a loss). */
+function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
+  var start={tab:tab0.map(function(c){return c.slice();}),fc:fc0.slice(),stock:stock0.slice(),waste:waste0.slice()};
+  var base=fc0[0]+fc0[1]+fc0[2]+fc0[3];
+  var seen=Object.create(null),queue=[start],qi=0;
+  function key(s){
+    return s.tab.map(function(c){return c.join('.');}).join('|')+'#'+s.fc.join('.')+'#'+s.stock.join('.')+'#'+s.waste.join('.');
   }
-  for(var pass=0;pass<4;pass++){
-    while(stk.length){
-      var n=Math.min(3,stk.length);
-      for(var i=0;i<n;i++)wst.push(stk.pop());
-      var top=wst[wst.length-1];
-      if(!seen[top]){seen[top]=1;out.push(top);}
+  function fits(id,col){
+    if(!col.length)return R(id)===13;
+    var top=col[col.length-1];
+    return RED(top)!==RED(id)&&R(top)===R(id)+1;
+  }
+  function add(s){var k=key(s);if(!seen[k]){seen[k]=1;queue.push(s);}}
+  function copy(s){return{tab:s.tab.map(function(c){return c.slice();}),fc:s.fc.slice(),stock:s.stock.slice(),waste:s.waste.slice()};}
+  seen[key(start)]=1;
+  while(qi<queue.length){
+    if(qi>=limit||queue.length>limit*4)return 'unknown';
+    var s=queue[qi++],sum=s.fc[0]+s.fc[1]+s.fc[2]+s.fc[3],t,t2,pos,n,id;
+    if(s.waste.length){
+      id=s.waste[s.waste.length-1];
+      if(s.fc[S(id)]===R(id)-1){
+        if(sum>=base)return 'progress';
+        n=copy(s);n.waste.pop();n.fc[S(id)]++;add(n);
+      }
+      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.waste.pop();n.tab[t].push(id);add(n);}
     }
-    if(!wst.length)break;
-    while(wst.length)stk.push(wst.pop());
-  }
-  return out;
-}
-function klondikeHasMoves(){
-  var wasteCards=klondikeReachableWaste(),i,t,t2,pos,id,col;
-  for(i=0;i<wasteCards.length;i++){
-    id=wasteCards[i];
-    if(canFound(id))return true;
-    for(t=0;t<7;t++)if(canTab(id,t))return true;
-  }
-  var hasEmptyCol=G.tab.some(function(c){return !c.length;});
-  for(t=0;t<7;t++){
-    col=G.tab[t];
-    if(!col.length)continue;
-    if(canFound(col[col.length-1]))return true;
-    for(pos=0;pos<col.length;pos++){
-      id=col[pos];
-      if(!G.up[id])continue;
-      var reveals=pos>0&&!G.up[col[pos-1]];
-      var canFreeToFound=pos>0&&G.up[col[pos-1]]&&canFound(col[pos-1]);
-      for(t2=0;t2<7;t2++){
-        if(t2===t||!canTab(id,t2))continue;
-        if(pos===0&&!G.tab[t2].length)continue;
-        if(reveals||canFreeToFound)return true;
-        if(pos===0&&G.tab[t2].length>0){
-          /* Emptying a column can help if a King with face-down cards or in waste/stock exists */
-          var kingNeedsSpace=G.tab.some(function(c2,idx2){return idx2!==t&&c2.some(function(cid,p2){return G.up[cid]&&R(cid)===13&&p2>0;});});
-          if(kingNeedsSpace||wasteCards.some(function(wid){return R(wid)===13;}))return true;
+    for(t=0;t<s.tab.length;t++){
+      var col=s.tab[t];
+      if(!col.length)continue;
+      id=col[col.length-1];
+      if(s.fc[S(id)]===R(id)-1){
+        if(sum>=base)return 'progress';
+        n=copy(s);n.tab[t].pop();n.fc[S(id)]++;add(n);
+      }
+      for(pos=0;pos<col.length;pos++){
+        id=col[pos];
+        if(!up[id])continue;
+        for(t2=0;t2<s.tab.length;t2++){
+          if(t2===t||!fits(id,s.tab[t2]))continue;
+          if(pos===0&&!s.tab[t2].length)continue;
+          if(pos>0&&!up[col[pos-1]])return 'progress';
+          n=copy(s);
+          var run=n.tab[t].splice(pos);
+          Array.prototype.push.apply(n.tab[t2],run);
+          add(n);
         }
       }
     }
-  }
-  for(var f=0;f<4;f++){
-    var fp=G.found[f];
-    if(!fp.length)continue;
-    var fid=fp[fp.length-1];
-    for(t=0;t<7;t++){
-      if(!canTab(fid,t))continue;
-      if(wasteCards.some(function(wid){return RED(wid)!==RED(fid)&&R(fid)===R(wid)+1;}))return true;
-      for(t2=0;t2<7;t2++){
-        if(t2===t)continue;
-        var c2=G.tab[t2];
-        for(pos=0;pos<c2.length;pos++){
-          var cid=c2[pos];
-          if(G.up[cid]&&RED(cid)!==RED(fid)&&R(fid)===R(cid)+1&&(pos>0?!G.up[c2[pos-1]]||canFound(c2[pos-1]):true))return true;
-        }
+    for(var f=0;f<4;f++){
+      if(s.fc[f]<1)continue;
+      id=f*13+s.fc[f]-1;
+      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.fc[f]--;n.tab[t].push(id);add(n);}
+    }
+    if(draw>0){
+      if(s.stock.length){
+        n=copy(s);
+        for(var d=Math.min(draw,n.stock.length);d>0;d--)n.waste.push(n.stock.pop());
+        add(n);
+      }else if(s.waste.length){
+        n=copy(s);
+        while(n.waste.length)n.stock.push(n.waste.pop());
+        add(n);
       }
     }
   }
-  return false;
+  return 'stuck';
 }
-function yukonHasMoves(){
-  var t,t2,pos,id,col;
-  for(t=0;t<7;t++){
-    col=G.tab[t];
-    if(!col.length)continue;
-    if(canFound(col[col.length-1]))return true;
-    for(pos=0;pos<col.length;pos++){
-      id=col[pos];
-      if(!G.up[id])continue;
-      var reveals=pos>0&&!G.up[col[pos-1]];
-      var parentFits=pos>0&&G.up[col[pos-1]]&&RED(col[pos-1])!==RED(id)&&R(col[pos-1])===R(id)+1;
-      for(t2=0;t2<7;t2++){
-        if(t2===t||!canTab(id,t2))continue;
-        if(pos===0&&!G.tab[t2].length)continue;
-        if(reveals||!parentFits||(pos>0&&canFound(col[pos-1])))return true;
-      }
-    }
-  }
-  return false;
+function progressStatus(){
+  var kl=G.mode==='klondike';
+  return searchProgress(G.tab,G.up,G.found.map(function(p){return p.length;}),kl?G.stock:[],kl?G.waste:[],kl?drawMode:0,30000);
 }
 function afterMove(){
   ui();settle();
@@ -1553,8 +1563,11 @@ function afterMove(){
     promptAutoComplete();
     return;
   }
-  if(G.mode==='klondike'&&!klondikeHasMoves())showLost('No moves left in the stock, waste, or tableau.');
-  else if(G.mode==='yukon'&&!yukonHasMoves())showLost('No legal moves remain on the table.');
+  if(G.mode==='klondike'||G.mode==='yukon'){
+    var ps=progressStatus();
+    if(ps==='stuck')showLost(G.mode==='klondike'?'No further progress is possible from this position, even by drawing or shuffling cards.':'No further progress is possible from this position, even by shuffling cards between columns.');
+    else if(ps==='unknown')say('This position is very tangled; if you are stuck, try Hint or Undo.',true);
+  }
 }
 function undo(){
   if(!hist.length||won||busy)return;
@@ -2586,6 +2599,18 @@ board.addEventListener('pointerdown',function(e){
   drag={id:id,loc:loc,ids:arr.slice(loc.pos),sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
   try{board.setPointerCapture(e.pointerId);}catch(_){}
 });
+/* Abort an in-flight drag cleanly (resize, new deal): drop styles, targets and capture. */
+function cancelDrag(){
+  if(!drag)return;
+  var d=drag;drag=null;
+  clearTimeout(d.decayT);cancelAnimationFrame(d.decayRaf);
+  try{board.releasePointerCapture(d.pid);}catch(_){}
+  clearTargets();
+  d.ids.forEach(function(id){
+    els[id].classList.remove('dragging');
+    POS[id]=null;
+  });
+}
 function applyDragTransform(d){
   var rot=(d.tilt||0).toFixed(2);
   d.ids.forEach(function(id){
@@ -2822,9 +2847,11 @@ function win(){
 /* ---------- controls & modals ---------- */
 $('#new').addEventListener('click',function(){
   SFX.unlock();
-  if(won||!G||G.moves<3){newGame();return;}
+  var risk=streakAtRisk();
+  if(won||!G||(G.moves<3&&!risk)){newGame();return;}
   if(newArmed){newGame();return;}
-  $('#new').textContent='Deal again?';
+  $('#new').textContent=risk?'Reset streak?':'Deal again?';
+  if(risk)say('Warning: a new deal abandons this game and resets your '+statsData[G.mode||'klondike'].currentStreak+'-win streak. Press again to confirm.',true);
   newArmed=setTimeout(function(){newArmed=0;$('#new').textContent='New deal';},3000);
 });
 $('#again').addEventListener('click',newGame);
@@ -3058,12 +3085,14 @@ function syncModeUI(){
 document.querySelectorAll('#suitSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     var n=+b.dataset.suits;if(n===suits)return;
+    if(mode==='spider'&&!abandonGuard('suits'+n,'Changing the number of suits'))return;
     suits=n;setSuitUI();if(mode==='spider')newGame();
   });
 });
 $('#game').addEventListener('change',function(){
   var m={klondike:'klondike',tripeaks:'tri',spider:'spider',golf:'golf',freecell:'free',yukon:'yukon',pyramid:'pyramid'}[this.value]||'klondike';
   if(m===mode)return;
+  if(!abandonGuard('game-'+m,'Switching games')){syncModeUI();this.blur();return;}
   mode=m;prefs.lastMode=m;savePrefs();
   newGame();this.blur();
 });
@@ -3093,8 +3122,17 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='h'||e.key==='H')hint();
 });
 
-var rz=0;
+var rz=0,lastInnerW=window.innerWidth;
 window.addEventListener('resize',function(){
+  var widthChanged=window.innerWidth!==lastInnerW;
+  lastInnerW=window.innerWidth;
+  if(drag&&drag.moved){
+    /* Height-only resizes (mobile toolbars collapsing) must not interrupt a drag; the
+       layout is re-rendered when the drag ends. A real width change invalidates the
+       card geometry, so the drag is cancelled and the cards return home. */
+    if(!widthChanged)return;
+    cancelDrag();
+  }
   cancelAnimationFrame(rz);
   rz=requestAnimationFrame(function(){if(G)render({snap:true});});
 });
@@ -3126,7 +3164,7 @@ function start(data){
       if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}
       else if(typeof data.activeThemeId==='string'&&applyCustomTheme(data.activeThemeId)){}
       else{pickRandomCustomTheme();}
-      hist.length=0;(data.hist||[]).forEach(function(h){hist.push(h);});
+      hist.length=0;(Array.isArray(data.hist)?data.hist:[]).forEach(function(h){if(typeof h==='string')hist.push(h);});
       setDrawUI();render({snap:true});ui();say(DEFAULT_MSG);
       var canA=(G.mode==='free'&&!won&&fcCanAuto())||(G.mode==='yukon'&&!won&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}))||(G.mode==='klondike'&&!won&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}));
       $('#auto').hidden=!canA;
