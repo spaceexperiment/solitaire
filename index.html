@@ -265,52 +265,6 @@ body::before{
   background:rgba(10,24,34,.42);
   color:rgba(196,158,78,.68);
 }
-.board[data-theme="sanctuary"] .card.red{--ink:#c42b45}
-.board[data-theme="sanctuary"] .card.blk{--ink:#183629}
-.board[data-theme="sanctuary"] .face{
-  background:
-    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%233d7a52' stroke-opacity='.18' stroke-width='.8'/%3E%3Cpath d='M14 4V24M4 14H24' stroke='%233d7a52' stroke-opacity='.12' stroke-width='.7'/%3E%3Ccircle cx='14' cy='14' r='2' fill='none' stroke='%23c49a3a' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E") 0 0/28px 28px,
-    linear-gradient(155deg,#fffef8 0%,#eaf3ea 100%);
-  border:1.5px solid #2b543b;
-  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(196,154,58,.26);
-}
-.board[data-theme="sanctuary"] .back{
-  background-image:url("assets/sanctuary/back.jpg");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  border:1.5px solid #234731;
-  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(236,204,118,.58);
-}
-.board[data-theme="sanctuary"] .back .b-art{display:none}
-.board[data-theme="sanctuary"] .slot{
-  border-color:rgba(255,244,206,.65);
-  background:rgba(20,54,42,.26);
-  color:rgba(255,244,206,.85);
-}
-.board[data-theme="tidal"] .card.red{--ink:#d93252}
-.board[data-theme="tidal"] .card.blk{--ink:#0e3d4d}
-.board[data-theme="tidal"] .face{
-  background:
-    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='8.5' fill='none' stroke='%2318889c' stroke-opacity='.18' stroke-width='.8'/%3E%3Cpath d='M14 4V24M4 14H24' stroke='%2318889c' stroke-opacity='.12' stroke-width='.7'/%3E%3Ccircle cx='14' cy='14' r='2' fill='none' stroke='%23d97062' stroke-opacity='.22' stroke-width='.8'/%3E%3C/svg%3E") 0 0/28px 28px,
-    linear-gradient(155deg,#ffffff 0%,#e6f7fa 100%);
-  border:1.5px solid #165e70;
-  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(235,190,118,.28);
-}
-.board[data-theme="tidal"] .back{
-  background-image:url("assets/tidal/back.jpg");
-  background-size:cover;
-  background-position:center;
-  background-repeat:no-repeat;
-  border:1.5px solid #135161;
-  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(248,224,168,.62);
-}
-.board[data-theme="tidal"] .back .b-art{display:none}
-.board[data-theme="tidal"] .slot{
-  border-color:rgba(255,248,228,.7);
-  background:rgba(12,68,84,.24);
-  color:rgba(255,248,228,.88);
-}
 .board[data-theme="scarab"] .card.red{--ink:#b83824}
 .board[data-theme="scarab"] .card.blk{--ink:#1b2838}
 .board[data-theme="scarab"] .face{
@@ -1524,28 +1478,6 @@ var CUSTOM_THEMES=[
     courtsDir:'assets/astrolabe/courts',
     sharedCourts:true,
     back:{c1:'#1c4757',c2:'#0b1e28',ink:'rgba(196,158,78,.9)',pw:16,ph:16,pat:'none',art:''}
-  },
-  {
-    id:'sanctuary',
-    n:'Sunlit Spirit Sanctuary',
-    lit:'#d8f0dc',mid:'#7fb98e',deep:'#2d5c43',ink:'#1b3828',muted:'#466b54',bar:['#f8fbf6','#e3efe3'],
-    tableImg:'assets/sanctuary/table.jpg',
-    tableCover:true,
-    backImg:'assets/sanctuary/back.jpg',
-    courtsDir:'assets/sanctuary/courts',
-    sharedCourts:true,
-    back:{c1:'#4fa874',c2:'#1d4d35',ink:'rgba(236,204,118,.92)',pw:16,ph:16,pat:'none',art:''}
-  },
-  {
-    id:'tidal',
-    n:'Tidal Prism Citadel',
-    lit:'#d8f6fb',mid:'#63c8d9',deep:'#16748c',ink:'#0e3847',muted:'#2c6d80',bar:['#f4fcfe','#dcf2f7'],
-    tableImg:'assets/tidal/table.jpg',
-    tableCover:true,
-    backImg:'assets/tidal/back.jpg',
-    courtsDir:'assets/tidal/courts',
-    sharedCourts:true,
-    back:{c1:'#46bfd1',c2:'#146e82',ink:'rgba(248,224,168,.92)',pw:16,ph:16,pat:'none',art:''}
   },
 
   {
@@ -3740,13 +3672,11 @@ function burstFx(x,y){
   var ctx=prepFxCanvas(),br=board.getBoundingClientRect();
   var cx=br.left+x+L.cw*0.5,cy=br.top+y+L.ch*0.5;
   var tid=activeThemeId;
-  var kind=(tid==='sanctuary'||tid==='kyoto')?'petal':(tid==='celestial'||tid==='astrolabe')?'star':(tid==='tidal')?'ripple':'dust';
+  var kind=(tid==='kyoto')?'petal':(tid==='celestial'||tid==='astrolabe')?'star':'dust';
   var pal={
-    sanctuary:['#f7b7c8','#ffd8e2','#8fd4a4','#fff5d6'],
     kyoto:['#e06a5c','#f4b6a4','#fff3e0','#d9a441'],
     celestial:['#f2cf78','#ffe8a3','#b8d4ff','#ffffff'],
     astrolabe:['#e2b86a','#7cdbe6','#ffe8a8','#a8e8ef'],
-    tidal:['#7ce8f7','#c4f7ff','#f7b2a8','#ffffff'],
     monolith:['#ffd97d','#e2b86a','#fff0c2','#d99b43'],
     scarab:['#ffd97d','#e2b86a','#7ab0ff','#fff0c2']
   }[tid]||['#ffd97d','#e2b86a','#fff0c2'];
@@ -3922,7 +3852,6 @@ function buildSettingsGrids(){
   var tg=$('#themeGrid');
   if(tg){
     var classicIds={kyoto:1,celestial:1};
-    var animeIds={sanctuary:1,tidal:1};
     function renderSwatch(ct){
       var boxBg='radial-gradient(circle at 35% 35%,'+ct.lit+','+ct.mid+' 55%,'+ct.deep+')';
       var cardBg='linear-gradient(160deg,'+ct.back.c1+','+ct.back.c2+')';
@@ -3933,14 +3862,12 @@ function buildSettingsGrids(){
         '</span>'+
         '<span>'+ct.n+'</span></button>';
     }
-    var modernGroup=CUSTOM_THEMES.filter(function(ct){return !classicIds[ct.id]&&!animeIds[ct.id];});
-    var animeGroup=CUSTOM_THEMES.filter(function(ct){return !!animeIds[ct.id];});
+    var modernGroup=CUSTOM_THEMES.filter(function(ct){return !classicIds[ct.id];});
     var classicGroup=CUSTOM_THEMES.filter(function(ct){return !!classicIds[ct.id];});
     var html='<button type="button" class="swatch" data-themeid="random" aria-pressed="false">'+
       '<span class="swatch-box" style="background:linear-gradient(135deg,#e2b86a,#95dad8,#da95ae);display:grid;place-items:center;color:#1f1912;font:800 12px/1 var(--font-ui)">✦</span>'+
       '<span>Random</span></button>';
     html+=modernGroup.map(renderSwatch).join('');
-    html+='<hr class="swatch-sep">'+animeGroup.map(renderSwatch).join('');
     html+='<hr class="swatch-sep">'+classicGroup.map(renderSwatch).join('');
     tg.innerHTML=html;
   }
