@@ -1163,6 +1163,8 @@ return{
   golfFits:golfFits,golfMoves:golfMoves,
   TP:TP,TPCOV:TPCOV,triFree:triFree,triFits:triFits,triMoves:triMoves,triFlip:triFlip,
   PYR:PYR,PYRCOV:PYRCOV,pyrFree:pyrFree,pyrExposedList:pyrExposedList,pyrPairs:pyrPairs,pyrLost:pyrLost,
+  bhFits:function(s,id){if(!s.hole.length)return false;var d=Math.abs(R(id)-R(s.hole[s.hole.length-1]));return d===1||d===12;},
+  bhMoves:function(s){var out=[],f,c;for(f=0;f<17;f++){c=s.fans[f];if(c.length&&this.bhFits(s,c[c.length-1]))out.push(f);}return out;},
   validateState:validateState
 };
 })();
@@ -1736,6 +1738,17 @@ function layoutPyramid(W,avail){
   var pch=Math.round(pcw*1.4);
   L={W:W,gap:pg,cw:pcw,ch:pch,off:Math.floor((W-(7*pcw+6*pg))/2),rowStep:pch*.44};
   setBoardMetrics(pcw,pch,6*L.rowStep+pch+12);
+}
+function layoutBlackHole(W,avail){
+  var bg=Math.max(5,Math.round(W*.014));
+  var bcw=Math.floor((W-bg*5)/6);
+  var bcwH=Math.floor((avail-bg*2.8)/(4.14*1.4));
+  bcw=Math.max(36,Math.min(bcw,Math.max(bcwH,92)));
+  var bch=Math.round(bcw*1.4);
+  var bdu=Math.round(bch*.19);
+  var rowH=bch+2*bdu+Math.round(bg*1.3);
+  L={W:W,gap:bg,cw:bcw,ch:bch,off:Math.floor((W-(6*bcw+5*bg))/2),du:bdu,rowH:rowH};
+  setBoardMetrics(bcw,bch,2*rowH+bch+2*bdu+10);
 }
 /* Klondike and Yukon share one layout */
 function layoutKlondike(W,avail){
@@ -3401,6 +3414,74 @@ function scHint(){
   }
 }
 
+/* ---------- Black Hole ---------- */
+var BH_GRID=[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[0,1],[1,1],[3,1],[4,1],[5,1],[0,2],[1,2],[2,2],[3,2],[4,2],[5,2]];
+function renderBlackHole(){
+  var hx=colX(2),hy=L.rowH+L.du;
+  slots.bhole.style.transform='translate3d('+hx+'px,'+hy+'px,0)';
+  G.hole.forEach(function(id,i){placeCard(id,hx,hy,10+i,false,i<G.hole.length-1);});
+  G.fans.forEach(function(fan,f){
+    var cell=BH_GRID[f],x=colX(cell[0]),y0=cell[1]*L.rowH;
+    fan.forEach(function(id,j){placeCard(id,x,y0+j*L.du,15+j,j<fan.length-1,false);});
+  });
+  stockBadge.hidden=true;
+}
+function dealBlackHole(deck){
+  var sp=deck.indexOf(0);
+  if(sp>=0)deck.splice(sp,1);
+  G={mode:'blackhole',fans:[[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[],[]],hole:[0],up:Array(52).fill(false),score:0,moves:0};
+  G.up[0]=true;
+  lift=new Set([0]);busy=true;
+  startDeal(function(){
+    var n=0,r,f,id,last=0;
+    for(r=0;r<3;r++){
+      for(f=0;f<17;f++){
+        id=deck.pop();G.fans[f].push(id);G.up[id]=true;
+        els[id].style.setProperty('--d',n*12+'ms');
+        lift.add(id);last=id;n++;
+      }
+    }
+    return {delay:(n-1)*12,lastId:last};
+  });
+}
+function bhPlay(f){
+  if(won||busy)return;
+  var c=G.fans[f];if(!c.length)return;
+  var id=c[c.length-1];
+  if(!Rules.bhFits(G,id)){shakeCard(id);return;}
+  snapshot();
+  c.pop();G.hole.push(id);G.up[id]=true;
+  G.score+=10;G.moves++;
+  lift=new Set([id]);SFX.flick();render();bhAfter();
+}
+function bhAfter(){
+  ui();settle();say('');
+  if(G.fans.every(function(c){return !c.length;})){G.score+=100;ui();win();return;}
+  if(!Rules.bhMoves(G).length)showLost('No fan top cards are one rank away from the Black Hole.');
+}
+function bhHint(){
+  var m=Rules.bhMoves(G);
+  if(m.length){
+    var c=G.fans[m[0]],id=c[c.length-1],top=G.hole[G.hole.length-1];
+    say('Play the '+nm(id)+' into the Black Hole (on '+nm(top)+').');
+    flash([els[id],els[top]]);
+  }else{
+    say('No moves left. Undo a few moves or start a new deal.');
+  }
+}
+function pdBlackHole(e){
+  var ce=e.target.closest('.card');
+  if(!ce)return;
+  var id=+ce.dataset.id;
+  for(var f=0;f<17;f++){
+    var c=G.fans[f];
+    if(c.length&&c[c.length-1]===id){bhPlay(f);return;}
+  }
+  for(var f2=0;f2<17;f2++){
+    if(G.fans[f2].indexOf(id)>=0){shakeCard(id);return;}
+  }
+}
+
 /* ---------- dragging ---------- */
 function clearTargets(){document.querySelectorAll('.drop').forEach(function(n){n.classList.remove('drop');});}
 function markTargets(d){var g=gameOf(G);if(g.markTargets)g.markTargets(d);}
@@ -4173,6 +4254,16 @@ defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:
     ['The stock',['Click the stock (or press Spacebar) to deal the 3 reserve cards face up onto the first three columns.']],
     ['Scoring',['+100 per completed King-to-Ace run, +5 for turning a face-down card up.']],
     ['Shortcuts',['Double-click a card to move it to a valid column. Press Spacebar to deal the reserve, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.2);letter-spacing:.05em">HOLE</span>';}}},state:{cards:52,fields:{fans:'piles:17',hole:'pile'}},name:'Black Hole',sel:'blackhole',
+  layout:layoutBlackHole,render:renderBlackHole,deal:function(){dealBlackHole(shuffledDeck(52));},hint:bhHint,
+  pointerDown:pdBlackHole,stockPos:stockPosDefault,
+  winText:'All 51 cards vanished into the Black Hole.',winOrder:function(){return G.hole.slice().reverse();},winStartX:function(){return colX(2);},
+  resumable:function(d){return d.fans.some(function(c){return c.length>0;});},rules:{title:'Black Hole rules',goal:'Move all 51 cards from the 17 fans into the central Black Hole.',sections:[
+    ['The table',['The Ace of Spades starts in the center Black Hole. The remaining 51 cards are dealt face up into 17 fans of 3 cards each.']],
+    ['How to play',['Only the top card of each fan is playable.','Click a playable card that is one rank higher or lower than the top card of the Black Hole. Suits do not matter, and Kings wrap around to Aces.']],
+    ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']],
+    ['Shortcuts',['Press U to undo and H for a hint.']]
   ]}});
 
 loadPrefs();
