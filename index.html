@@ -30,14 +30,14 @@ body{
   padding-right:max(14px,env(safe-area-inset-right,0px));
 }
 body::before{
-  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);will-change:transform;
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:
-    url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E"),
+    url("data:image/png;base64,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"),
     radial-gradient(ellipse 115% 95% at 50% 38%,rgba(0,0,0,.24) 0%,rgba(0,0,0,.38) 58%,rgba(0,0,0,.62) 100%),
     var(--tile),
     radial-gradient(ellipse 120% 90% at 50% 22%,var(--felt-lit) 0%,var(--felt) 42%,var(--felt-deep) 100%);
   background-repeat:repeat,no-repeat,var(--tile-repeat),no-repeat;
-  background-size:160px 160px,100% 100%,var(--tile-size),100% 100%;
+  background-size:128px 128px,100% 100%,var(--tile-size),100% 100%;
   background-position:0 0,0 0,var(--tile-pos),0 0;
 }
 [hidden]{display:none!important}
@@ -133,12 +133,8 @@ body::before{
 .slot .k{font:800 calc(var(--cw)*.42)/1 var(--font-display);opacity:.75}
 
 /* Hide slots per mode */
-.board:not([data-mode="spider"]) .slot.sfound,.board:not([data-mode="spider"]) .slot.stab{display:none}
-.board:not([data-mode="free"]) .slot.fcell,.board:not([data-mode="free"]) .slot.ftab{display:none}
-.board:not([data-mode="klondike"]):not([data-mode="free"]):not([data-mode="yukon"]) .slot.found{display:none}
-.board:not([data-mode="klondike"]):not([data-mode="yukon"]) .slot.tab{display:none}
-.board[data-mode="spider"] .slot.waste,.board[data-mode="free"] .slot.waste,.board[data-mode="free"] .slot.stock,.board[data-mode="yukon"] .slot.waste,.board[data-mode="yukon"] .slot.stock{display:none}
-.board[data-mode="tri"] .slot.stock svg,.board[data-mode="spider"] .slot.stock svg,.board[data-mode="golf"] .slot.stock svg{display:none}
+.slot.off{display:none}
+.board.no-stock-icon .slot.stock svg{display:none}
 
 /* Stock count badge directly on the stock deck */
 .stock-badge{
@@ -178,14 +174,14 @@ body::before{
 .card.buried:not(.dragging){--card-shadow:0 0 0 transparent}
 .card .inner{position:absolute;inset:0;perspective:700px}
 .card.up{cursor:pointer}
-.board[data-mode="klondike"] .card.up,.board[data-mode="spider"] .card.up,.board[data-mode="free"] .card.up,.board[data-mode="yukon"] .card.up{cursor:grab}
-.card.dealing{will-change:transform}
+.board[data-drag] .card.up{cursor:grab}
+.card.dealing,.board.dealing .card{will-change:transform}
 .board.dealing .face,.board.dealing .back{transition:none!important}
 .deal-cover{z-index:700;pointer-events:none;transition:none!important}
 .deal-cover[hidden]{display:none}
 .face,.back{
   position:absolute;inset:0;border-radius:calc(var(--cw)*.07);overflow:hidden;
-  backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:var(--card-shadow);
 }
 .back{transform:rotateY(0deg);transition:transform .36s cubic-bezier(.22,.72,.26,1) var(--fd,0ms)}
@@ -681,6 +677,343 @@ body::before{
 
 
 <script>
+/* RULES-BEGIN: pure game rules. No DOM, no globals; every function takes the game state explicitly. */
+var Rules=(function(){
+'use strict';
+var setSuit=[0,1,2,3,0,1,2,3];
+function setSuitMap(m){setSuit=m;}
+function S(id){return setSuit[Math.floor(id/13)];}
+function R(id){return id%13+1;}
+function RED(id){return S(id)%2===1;}
+function spiderMap(n){return n===4?[0,1,2,3,0,1,2,3]:n===2?[0,1,0,1,0,1,0,1]:[0,0,0,0,0,0,0,0];}
+function len(p){return p.length;}
+
+/* ----- Klondike / Yukon ----- */
+function canFound(s,id){return s.found[S(id)].length===R(id)-1;}
+function canTab(s,id,t){
+  var p=s.tab[t];
+  if(!p.length)return R(id)===13;
+  var top=p[p.length-1];
+  return !!s.up[top]&&RED(top)!==RED(id)&&R(top)===R(id)+1;
+}
+function allTabUp(s){return s.tab.every(function(c){return c.every(function(id){return s.up[id];});});}
+function canAutoFinish(mode,s){
+  if(mode==='klondike')return !s.stock.length&&!s.waste.length&&allTabUp(s);
+  if(mode==='yukon')return allTabUp(s);
+  if(mode==='free')return fcCanAuto(s);
+  return false;
+}
+/* Definitive "is any progress still possible?" search for Klondike and Yukon.
+   Progress = turning a face-down card up, or raising the total foundation count above
+   its starting value. Every other move (shuffling runs, drawing, recycling, pulling a
+   card back from a foundation) is treated as neutral and explored exhaustively with a
+   visited set, so repeated states cannot loop. Any winning line must begin with a
+   progress event, so if no reachable state offers one the position is truly stuck.
+   Returns 'progress', 'stuck', or 'unknown' (state cap hit; callers must not claim a loss). */
+function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
+  var start={tab:tab0.map(function(c){return c.slice();}),fc:fc0.slice(),stock:stock0.slice(),waste:waste0.slice()};
+  var base=fc0[0]+fc0[1]+fc0[2]+fc0[3];
+  var seen=Object.create(null),queue=[start],qi=0;
+  function key(s){
+    return s.tab.map(function(c){return c.join('.');}).join('|')+'#'+s.fc.join('.')+'#'+s.stock.join('.')+'#'+s.waste.join('.');
+  }
+  function fits(id,col){
+    if(!col.length)return R(id)===13;
+    var top=col[col.length-1];
+    return RED(top)!==RED(id)&&R(top)===R(id)+1;
+  }
+  function add(s){var k=key(s);if(!seen[k]){seen[k]=1;queue.push(s);}}
+  function copy(s){return{tab:s.tab.map(function(c){return c.slice();}),fc:s.fc.slice(),stock:s.stock.slice(),waste:s.waste.slice()};}
+  seen[key(start)]=1;
+  while(qi<queue.length){
+    if(qi>=limit||queue.length>limit*4)return 'unknown';
+    var s=queue[qi++],sum=s.fc[0]+s.fc[1]+s.fc[2]+s.fc[3],t,t2,pos,n,id;
+    if(s.waste.length){
+      id=s.waste[s.waste.length-1];
+      if(s.fc[S(id)]===R(id)-1){
+        if(sum>=base)return 'progress';
+        n=copy(s);n.waste.pop();n.fc[S(id)]++;add(n);
+      }
+      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.waste.pop();n.tab[t].push(id);add(n);}
+    }
+    for(t=0;t<s.tab.length;t++){
+      var col=s.tab[t];
+      if(!col.length)continue;
+      id=col[col.length-1];
+      if(s.fc[S(id)]===R(id)-1){
+        if(sum>=base)return 'progress';
+        n=copy(s);n.tab[t].pop();n.fc[S(id)]++;add(n);
+      }
+      for(pos=0;pos<col.length;pos++){
+        id=col[pos];
+        if(!up[id])continue;
+        for(t2=0;t2<s.tab.length;t2++){
+          if(t2===t||!fits(id,s.tab[t2]))continue;
+          if(pos===0&&!s.tab[t2].length)continue;
+          if(pos>0&&!up[col[pos-1]])return 'progress';
+          n=copy(s);
+          var run=n.tab[t].splice(pos);
+          Array.prototype.push.apply(n.tab[t2],run);
+          add(n);
+        }
+      }
+    }
+    for(var f=0;f<4;f++){
+      if(s.fc[f]<1)continue;
+      id=f*13+s.fc[f]-1;
+      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.fc[f]--;n.tab[t].push(id);add(n);}
+    }
+    if(draw>0){
+      if(s.stock.length){
+        n=copy(s);
+        for(var d=Math.min(draw,n.stock.length);d>0;d--)n.waste.push(n.stock.pop());
+        add(n);
+      }else if(s.waste.length){
+        n=copy(s);
+        while(n.waste.length)n.stock.push(n.waste.pop());
+        add(n);
+      }
+    }
+  }
+  return 'stuck';
+}
+function progressStatus(s,mode,draw,limit){
+  var kl=mode==='klondike';
+  return searchProgress(s.tab,s.up,s.found.map(len),kl?s.stock:[],kl?s.waste:[],kl?draw:0,limit||30000);
+}
+
+/* ----- FreeCell ----- */
+function fcRun(s,t,pos){
+  var c=s.tab[t];
+  if(pos<0||pos>=c.length)return false;
+  for(var i=pos;i<c.length-1;i++){
+    if(RED(c[i])===RED(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
+  }
+  return true;
+}
+function fcEmptyCells(s){return s.cells.filter(function(v){return v<0;}).length;}
+function fcLimit(s,toEmpty){
+  var ec=s.tab.filter(function(c){return !c.length;}).length-(toEmpty?1:0);
+  return (fcEmptyCells(s)+1)*Math.pow(2,Math.max(0,ec));
+}
+function fcTabFits(s,id,size,t){
+  var c=s.tab[t];
+  if(!c.length)return size<=fcLimit(s,true);
+  var top=c[c.length-1];
+  return RED(top)!==RED(id)&&R(top)===R(id)+1&&size<=fcLimit(s,false);
+}
+function fcFoundFits(s,id){return s.found[S(id)].length===R(id)-1;}
+function fcCanAuto(s){
+  if(s.stock.length)return false;
+  var tab=s.tab.map(function(c){return c.slice();}),cells=s.cells.slice();
+  var f=s.found.map(function(p){return p.length;}),moved=true,i,t;
+  while(moved){
+    moved=false;
+    for(i=0;i<4;i++){var v=cells[i];if(v>=0&&f[S(v)]===R(v)-1){f[S(v)]++;cells[i]=-1;moved=true;}}
+    for(t=0;t<8;t++){var c=tab[t];if(c.length){var id=c[c.length-1];if(f[S(id)]===R(id)-1){f[S(id)]++;c.pop();moved=true;}}}
+  }
+  return f.every(function(n){return n===13;});
+}
+function fcMoves(s){
+  var out=[],t,t2,pos,id,n,loc;
+  s.cells.forEach(function(cid,ci){
+    if(cid<0)return;
+    var cl={pile:'cell',idx:ci,pos:0};
+    if(fcFoundFits(s,cid))out.push({loc:cl,tgt:{pile:'found',idx:S(cid)},id:cid,pr:1});
+    for(var d=0;d<8;d++){
+      if(fcTabFits(s,cid,1,d))out.push({loc:cl,tgt:{pile:'tab',idx:d},id:cid,pr:s.tab[d].length?2:5});
+    }
+  });
+  for(t=0;t<8;t++){
+    var c=s.tab[t];
+    for(pos=0;pos<c.length;pos++){
+      if(!fcRun(s,t,pos))continue;
+      id=c[pos];n=c.length-pos;loc={pile:'tab',idx:t,pos:pos};
+      if(n===1&&fcFoundFits(s,id))out.push({loc:loc,tgt:{pile:'found',idx:S(id)},id:id,pr:1});
+      for(t2=0;t2<8;t2++){
+        if(t2===t||!fcTabFits(s,id,n,t2))continue;
+        var empty=!s.tab[t2].length;
+        if(empty&&pos===0)continue;
+        out.push({loc:loc,tgt:{pile:'tab',idx:t2},id:id,pr:empty?4:3});
+      }
+    }
+  }
+  return out;
+}
+
+/* ----- Spider ----- */
+function spiderRun(s,t,pos){
+  var c=s.tab[t];
+  if(pos<0||pos>=c.length||!s.up[c[pos]])return false;
+  for(var i=pos;i<c.length-1;i++){
+    if(S(c[i])!==S(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
+  }
+  return true;
+}
+function spiderFits(s,id,t){
+  var c=s.tab[t];
+  return !c.length||R(c[c.length-1])===R(id)+1;
+}
+/* Removes every completed K..A same-suit run from the tableau (mutates s); returns the removed ids. */
+function spiderCollect(s){
+  var got=[];
+  for(var t=0;t<10;t++){
+    var c=s.tab[t];
+    if(c.length<13)continue;
+    var base=c.length-13,ok=true,i;
+    for(i=0;i<13;i++){
+      var id=c[base+i];
+      if(!s.up[id]||R(id)!==13-i||S(id)!==S(c[base])){ok=false;break;}
+    }
+    if(!ok)continue;
+    var run=c.splice(base,13);
+    s.done.push(run);s.score+=100;
+    if(c.length&&!s.up[c[c.length-1]])s.up[c[c.length-1]]=true;
+    got=got.concat(run);
+  }
+  return got;
+}
+function spiderCanDeal(s){return s.stock.length>0&&s.tab.every(function(c){return c.length>0;});}
+function spiderCandidates(s){
+  var out=[];
+  for(var t=0;t<10;t++){
+    var c=s.tab[t];
+    for(var pos=0;pos<c.length;pos++){
+      if(!spiderRun(s,t,pos))continue;
+      var id=c[pos];
+      for(var t2=0;t2<10;t2++){
+        if(t2===t||!spiderFits(s,id,t2))continue;
+        var dst=s.tab[t2];
+        if(!dst.length&&pos===0)continue;
+        var sc=0;
+        if(pos>0&&!s.up[c[pos-1]])sc+=3;
+        if(dst.length){sc+=1;if(S(dst[dst.length-1])===S(id))sc+=2;}
+        if(pos>0&&s.up[c[pos-1]]&&S(c[pos-1])===S(id)&&R(c[pos-1])===R(id)+1)sc-=3;
+        out.push({t:t,pos:pos,t2:t2,id:id,sc:sc});
+      }
+    }
+  }
+  return out;
+}
+
+/* ----- Golf ----- */
+function golfFits(s,id){
+  return s.waste.length>0&&Math.abs(R(id)-R(s.waste[s.waste.length-1]))===1;
+}
+function golfMoves(s){
+  var out=[];
+  for(var t=0;t<7;t++){var c=s.tab[t];if(c.length&&golfFits(s,c[c.length-1]))out.push(t);}
+  return out;
+}
+
+/* ----- Tri-Peaks ----- */
+var TP=[];
+[[1.5,4.5,7.5],[1,2,4,5,7,8],[.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5],[0,1,2,3,4,5,6,7,8,9]].forEach(function(xs,r){
+  xs.forEach(function(x){TP.push({r:r,x:x});});
+});
+var TPCOV=TP.map(function(a){
+  var c=[];TP.forEach(function(b,j){if(b.r===a.r+1&&Math.abs(b.x-a.x)===.5)c.push(j);});return c;
+});
+function triFree(s,i){return s.t[i]>=0&&TPCOV[i].every(function(j){return s.t[j]<0;});}
+function triFits(s,id){
+  if(!s.waste.length)return false;
+  var d=Math.abs(R(id)-R(s.waste[s.waste.length-1]));
+  return d===1||d===12;
+}
+function triMoves(s){
+  var out=[];
+  for(var i=0;i<28;i++)if(triFree(s,i)&&s.up[s.t[i]]&&triFits(s,s.t[i]))out.push(i);
+  return out;
+}
+function triFlip(s){
+  for(var i=0;i<28;i++)if(triFree(s,i)&&!s.up[s.t[i]])s.up[s.t[i]]=true;
+}
+
+/* ----- Pyramid ----- */
+var PYR=[];
+for(var pr=0;pr<7;pr++){
+  for(var pc=0;pc<=pr;pc++){
+    PYR.push({r:pr,x:3-pr*0.5+pc});
+  }
+}
+var PYRCOV=PYR.map(function(a){
+  if(a.r===6)return[];
+  var c=[];
+  PYR.forEach(function(b,j){if(b.r===a.r+1&&(b.x===a.x-0.5||b.x===a.x+0.5))c.push(j);});
+  return c;
+});
+function pyrFree(s,i){return s.p[i]>=0&&PYRCOV[i].every(function(j){return s.p[j]<0;});}
+function pyrExposedList(s){
+  var out=[];
+  for(var i=0;i<28;i++)if(pyrFree(s,i))out.push({src:'pyr',idx:i,id:s.p[i]});
+  if(s.waste.length)out.push({src:'waste',idx:s.waste.length-1,id:s.waste[s.waste.length-1]});
+  return out;
+}
+function pyrPairs(s){
+  var exp=pyrExposedList(s),pairs=[];
+  for(var i=0;i<exp.length;i++){
+    if(R(exp[i].id)===13){pairs.push([exp[i]]);continue;}
+    for(var j=i+1;j<exp.length;j++){
+      if(R(exp[i].id)+R(exp[j].id)===13)pairs.push([exp[i],exp[j]]);
+    }
+  }
+  return pairs;
+}
+/* Lost = nothing left to draw or recycle and no removable card or pair is exposed. */
+function pyrLost(s){
+  return !s.stock.length&&((s.recycles||0)>=2||!s.waste.length)&&!pyrPairs(s).length;
+}
+
+/* ----- Saved-state validation ----- */
+/* A game describes the shape of its saved state declaratively, e.g.
+     {cards:52, fields:{stock:'pile', found:'piles:4', cells:'pile?:4', done:'runs:13'}}
+   field types:  pile        an array of card ids           pile:N   ...of exactly N
+                 pile?:N     N slots where -1 means empty   piles:N  N piles of ids
+                 runs:N      any number of piles of exactly N ids
+   Every card id must appear exactly once across all fields, so a corrupt or hand-edited save is rejected
+   instead of crashing the renderer. Returns null when sound, otherwise a reason string. */
+function validateState(spec,d){
+  if(!spec||!spec.fields)return 'no state spec for this game';
+  if(!d||typeof d!=='object')return 'state is not an object';
+  var N=spec.cards||52,seen={},count=0,key;
+  function card(v,hole){
+    if(typeof v!=='number'||v!==Math.floor(v))return false;
+    if(v===-1&&hole)return true;
+    if(v<0||v>=N||seen[v])return false;
+    seen[v]=1;count++;return true;
+  }
+  function pile(a,hole,n){
+    if(!Array.isArray(a)||(n!==undefined&&a.length!==n))return false;
+    for(var i=0;i<a.length;i++)if(!card(a[i],hole))return false;
+    return true;
+  }
+  for(key in spec.fields){
+    var m=/^(pile|piles|runs)(\?)?(?::(\d+))?$/.exec(spec.fields[key]),v=d[key],good,i;
+    if(!m)return 'bad spec for '+key;
+    var kind=m[1],hole=!!m[2],n=m[3]===undefined?undefined:+m[3];
+    if(kind==='pile')good=pile(v,hole,n);
+    else if(kind==='piles'){good=Array.isArray(v)&&v.length===n;for(i=0;good&&i<v.length;i++)good=pile(v[i],hole);}
+    else{good=Array.isArray(v);for(i=0;good&&i<v.length;i++)good=pile(v[i],false,n);}
+    if(!good)return 'malformed '+key;
+  }
+  if(count!==N)return 'expected '+N+' cards, found '+count;
+  if(!Array.isArray(d.up)||d.up.length!==N)return 'bad face-up table';
+  if(typeof d.score!=='number'||typeof d.moves!=='number'||!isFinite(d.score)||!isFinite(d.moves))return 'bad score or moves';
+  return null;
+}
+
+return{
+  setSuitMap:setSuitMap,S:S,R:R,RED:RED,spiderMap:spiderMap,
+  canFound:canFound,canTab:canTab,allTabUp:allTabUp,canAutoFinish:canAutoFinish,searchProgress:searchProgress,progressStatus:progressStatus,
+  fcRun:fcRun,fcEmptyCells:fcEmptyCells,fcLimit:fcLimit,fcTabFits:fcTabFits,fcFoundFits:fcFoundFits,fcCanAuto:fcCanAuto,fcMoves:fcMoves,
+  spiderRun:spiderRun,spiderFits:spiderFits,spiderCollect:spiderCollect,spiderCanDeal:spiderCanDeal,spiderCandidates:spiderCandidates,
+  golfFits:golfFits,golfMoves:golfMoves,
+  TP:TP,TPCOV:TPCOV,triFree:triFree,triFits:triFits,triMoves:triMoves,triFlip:triFlip,
+  PYR:PYR,PYRCOV:PYRCOV,pyrFree:pyrFree,pyrExposedList:pyrExposedList,pyrPairs:pyrPairs,pyrLost:pyrLost,
+  validateState:validateState
+};
+})();
+/* RULES-END */
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s);};
@@ -688,13 +1021,9 @@ var RANKS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 var RNAME=['Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'];
 var SNAME=['spades','hearts','clubs','diamonds'];
 var SGLY=['♠','♥','♣','♦'];
-var MODE_NAMES={klondike:'Klondike',tri:'Tri-Peaks',spider:'Spider',golf:'Golf',free:'FreeCell',yukon:'Yukon',pyramid:'Pyramid'};
-var MODE_KEYS=['klondike','tri','spider','golf','free','yukon','pyramid'];
+var GAMES={},MODE_NAMES={},MODE_KEYS=[]; /* populated by defGame() below, in display order */
 
-var setSuit=[0,1,2,3,0,1,2,3];
-var S=function(id){return setSuit[Math.floor(id/13)];};
-var R=function(id){return id%13+1;};
-var RED=function(id){return S(id)%2===1;};
+var S=Rules.S,R=Rules.R,RED=Rules.RED;
 var nm=function(id){return RANKS[R(id)-1]+SGLY[S(id)];};
 var DEFAULT_MSG='';
 
@@ -707,10 +1036,48 @@ var lastTap={id:-1,t:0},hintTimer=0,newArmed=0,settleT=0,dealT1=0,dealT2=0,dealC
 var pyrSel=null; /* selected card info for Pyramid */
 var autoPrompted=false,lostShown=false;
 
+/* ---------- State-bound adapters: the pure rule engine (Rules, above) bound to the live game state G ---------- */
+var TP=Rules.TP,PYR=Rules.PYR;
+function spiderMap(n){return Rules.spiderMap(n);}
+function canFound(id){return Rules.canFound(G,id);}
+function canTab(id,t){return Rules.canTab(G,id,t);}
+function progressStatus(){return Rules.progressStatus(G,G.mode,drawMode,30000);}
+function autoReady(){return !!G&&!won&&Rules.canAutoFinish(G.mode||'klondike',G);}
+function fcRun(t,pos){return Rules.fcRun(G,t,pos);}
+function fcEmptyCells(){return Rules.fcEmptyCells(G);}
+function fcLimit(toEmpty){return Rules.fcLimit(G,toEmpty);}
+function fcTabFits(id,size,t){return Rules.fcTabFits(G,id,size,t);}
+function fcFoundFits(id){return Rules.fcFoundFits(G,id);}
+function fcCanAuto(){return Rules.fcCanAuto(G);}
+function fcMoves(){return Rules.fcMoves(G);}
+function spiderRun(t,pos){return Rules.spiderRun(G,t,pos);}
+function spiderFits(id,t){return Rules.spiderFits(G,id,t);}
+function spiderCollect(){var got=Rules.spiderCollect(G);if(got.length)SFX.flick();return got;}
+function spiderCanDeal(){return Rules.spiderCanDeal(G);}
+function spiderCandidates(){return Rules.spiderCandidates(G);}
+function golfFits(id){return Rules.golfFits(G,id);}
+function golfMoves(){return Rules.golfMoves(G);}
+function triFree(i){return Rules.triFree(G,i);}
+function triFits(id){return Rules.triFits(G,id);}
+function triMoves(){return Rules.triMoves(G);}
+function triFlip(){Rules.triFlip(G);}
+function pyrFree(i){return Rules.pyrFree(G,i);}
+function pyrExposedList(){return Rules.pyrExposedList(G);}
+function pyrPairs(){return Rules.pyrPairs(G);}
+
+/* ---------- Diagnostics ----------
+   Failures that are safe to ignore at runtime (storage blocked, focus refused, pointer capture lost) are
+   still reported when debugging is on: add ?debug to the URL or run localStorage.gb_debug=1. */
+var DEBUG=/[?&]debug\b/.test(location.search);
+try{if(!DEBUG&&localStorage.getItem('gb_debug'))DEBUG=true;}catch(err){dbg('ignored',err);}
+function dbg(what,err){if(DEBUG&&window.console)console.warn('[solitaire] '+what,err||'');}
+
 /* ---------- Persistent Settings & Stats (localStorage) ---------- */
 var LS_PREFS='gb_solitaire_prefs_v1';
 var LS_STATS='gb_solitaire_stats_v1';
 var LS_DEAL='gb_solitaire_deal_v1';
+/* Bump SAVE_VERSION whenever the shape of a saved deal changes and add a step to migrateSave(). */
+var SAVE_VERSION=2;
 /* Only the most recent snapshots are persisted: the in-memory undo stack can hold
    300 full-state JSON strings (large for Spider), which is too heavy to re-serialize
    on every move and can exceed the localStorage quota. */
@@ -720,16 +1087,26 @@ function saveDeal(){
   var sizes=[PERSIST_HIST,12,0],i;
   for(i=0;i<sizes.length;i++){
     try{
-      localStorage.setItem(LS_DEAL,JSON.stringify({G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:sizes[i]?hist.slice(-sizes[i]):[]}));
+      localStorage.setItem(LS_DEAL,JSON.stringify({v:SAVE_VERSION,G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:sizes[i]?hist.slice(-sizes[i]):[]}));
       return;
-    }catch(_){}
+    }catch(err){dbg('saveDeal quota fallback',err);}
   }
 }
 function clearDeal(){
-  try{localStorage.removeItem(LS_DEAL);}catch(_){}
+  try{localStorage.removeItem(LS_DEAL);}catch(err){dbg('clearDeal',err);}
 }
 function loadDeal(){
-  try{var raw=localStorage.getItem(LS_DEAL);return raw?JSON.parse(raw):null;}catch(_){return null;}
+  try{var raw=localStorage.getItem(LS_DEAL);return raw?JSON.parse(raw):null;}catch(err){dbg('loadDeal',err);return null;}
+}
+/* Upgrades an older save to the current shape, or returns null when it cannot be trusted.
+   v1 (no version field) differs only in lacking the tag, so it is accepted as-is and re-tagged on the next save.
+   Saves from a NEWER build are refused rather than guessed at. */
+function migrateSave(data){
+  if(!data||typeof data!=='object'||!data.G)return null;
+  var v=typeof data.v==='number'?data.v:1;
+  if(v>SAVE_VERSION){dbg('save is from a newer version ('+v+'); ignoring');return null;}
+  if(v<2){data.v=2;}
+  return data;
 }
 var prefs={
   volume:75,
@@ -750,10 +1127,10 @@ function loadPrefs(){
       if(typeof p.themeId==='string')prefs.themeId=p.themeId;
       if(MODE_NAMES[p.lastMode])prefs.lastMode=p.lastMode;
     }
-  }catch(_){}
+  }catch(err){dbg('ignored',err);}
 }
 function savePrefs(){
-  try{localStorage.setItem(LS_PREFS,JSON.stringify(prefs));}catch(_){}
+  try{localStorage.setItem(LS_PREFS,JSON.stringify(prefs));}catch(err){dbg('savePrefs',err);}
 }
 var statsData={};
 function defaultModeStats(){return{bestScore:null,fewestMoves:null,currentStreak:0,bestStreak:0,wins:0};}
@@ -777,10 +1154,10 @@ function loadStats(){
         }
       });
     }
-  }catch(_){}
+  }catch(err){dbg('ignored',err);}
 }
 function saveStats(){
-  try{localStorage.setItem(LS_STATS,JSON.stringify(statsData));}catch(_){}
+  try{localStorage.setItem(LS_STATS,JSON.stringify(statsData));}catch(err){dbg('saveStats',err);}
 }
 function recordWinStats(m,score,moves){
   var st=statsData[m]||(statsData[m]=defaultModeStats());
@@ -853,7 +1230,7 @@ var SFX=(function(){
         }
       }
       return ctx;
-    }catch(_){return null;}
+    }catch(err){dbg('ignored',err);return null;}
   }
   function softNoise(dur,filterType,freq,freqEnd,q,gainVal){
     var c=ensure();if(!c)return;
@@ -1043,7 +1420,7 @@ function applyCustomTheme(id){
     preloadThemeImg(ct.courtsDir+'/k.jpg');
   }
   if(els.length){
-    for(var id=0;id<104;id++){
+    for(var id=0;id<els.length;id++){
       var r=R(id);
       if(r>=11){
         var img=els[id].querySelector('.art image');
@@ -1106,29 +1483,69 @@ function backHTML(){
 function mkSlot(kind,i,html){
   var d=document.createElement('div');
   d.className='slot '+kind;d.dataset.kind=kind;d.dataset.i=i;d.innerHTML=html||'';
-  board.appendChild(d);return d;
+  board.insertBefore(d,stockBadge||null); /* keep slots beneath the stock badge and every card */
+  return d;
+}
+/* Cards are created on demand: the single-deck games need 52; Spider's second deck is built the first
+   time Spider is played, so every other game carries half the DOM and SVG. New cards are inserted before
+   the deal cover so stacking order is unchanged. */
+function buildCards(from,to){
+  var frag=document.createDocumentFragment();
+  for(var id=from;id<to;id++){
+    var e=document.createElement('div');
+    e.className='card '+(RED(id)?'red':'blk')+(R(id)>=11?' court':'');e.dataset.id=id;
+    e.innerHTML='<div class="inner">'+faceHTML(id)+backHTML()+'</div>';
+    frag.appendChild(e);els[id]=e;
+  }
+  board.insertBefore(frag,dealCover||null);
+}
+function ensureCards(n){
+  if(els.length>=n)return;
+  var from=els.length;
+  buildCards(from,n);
+  for(var id=from;id<n;id++){els[id]._gone=true;els[id].classList.add('gone');}
+}
+/* Board slots (the dashed drop targets) come from this table; a game lists the kinds it uses in
+   `slots:[...]` and they are created the first time that game is shown. A game that needs a brand-new
+   kind passes `slotKinds:{name:{n:count,html:function(i){...}}}` to defGame. n:1 stores a single element in
+   slots[name]; any larger n stores an array. */
+var SLOT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>';
+var SLOT_KINDS={
+  stock:{n:1,html:function(){return SLOT_ICON;}},
+  waste:{n:1},
+  found:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},
+  tab:{n:7,html:function(){return '<span class="k">K</span>';}},
+  sfound:{n:8},stab:{n:10},fcell:{n:4},ftab:{n:8}
+};
+var chromeFor='';
+function ensureSlots(g){
+  (g.slots||[]).forEach(function(kind){
+    if(slots[kind])return;
+    var k=SLOT_KINDS[kind];if(!k){dbg('unknown slot kind '+kind);return;}
+    if(k.n===1)slots[kind]=mkSlot(kind,0,k.html?k.html(0):'');
+    else{slots[kind]=[];for(var i=0;i<k.n;i++)slots[kind].push(mkSlot(kind,i,k.html?k.html(i):''));}
+  });
+}
+/* Shows only the slot kinds this game uses and applies its board-level flags. Cached per game. */
+function applyGameChrome(g){
+  if(chromeFor===g.key)return;
+  chromeFor=g.key;
+  var on=g.slots||[];
+  Object.keys(SLOT_KINDS).forEach(function(kind){
+    var el=slots[kind];if(!el)return;
+    var off=on.indexOf(kind)<0;
+    (Array.isArray(el)?el:[el]).forEach(function(n){n.classList.toggle('off',off);});
+  });
+  board.classList.toggle('no-stock-icon',g.stockIcon===false);
+  if(g.draggable)board.dataset.drag='1';else delete board.dataset.drag;
 }
 function build(){
-  slots.stock=mkSlot('stock',0,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg>');
-  slots.waste=mkSlot('waste',0);
-  slots.found=[0,1,2,3].map(function(f){return mkSlot('found',f,'<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>');});
-  slots.tab=[0,1,2,3,4,5,6].map(function(t){return mkSlot('tab',t,'<span class="k">K</span>');});
-  slots.sfound=[0,1,2,3,4,5,6,7].map(function(f){return mkSlot('sfound',f,'');});
-  slots.stab=[0,1,2,3,4,5,6,7,8,9].map(function(t){return mkSlot('stab',t,'');});
-  slots.fcell=[0,1,2,3].map(function(c){return mkSlot('fcell',c,'');});
-  slots.ftab=[0,1,2,3,4,5,6,7].map(function(t){return mkSlot('ftab',t,'');});
-
   stockBadge=document.createElement('div');
   stockBadge.className='stock-badge';
   stockBadge.hidden=true;
   board.appendChild(stockBadge);
 
-  for(var id=0;id<104;id++){
-    var e=document.createElement('div');
-    e.className='card '+(RED(id)?'red':'blk')+(R(id)>=11?' court':'');e.dataset.id=id;
-    e.innerHTML='<div class="inner">'+faceHTML(id)+backHTML()+'</div>';
-    board.appendChild(e);els[id]=e;
-  }
+  buildCards(0,52);
   dealCover=document.createElement('div');
   dealCover.className='card deal-cover';
   dealCover.innerHTML='<div class="inner">'+backHTML()+'</div>';
@@ -1144,61 +1561,53 @@ function setBoardMetrics(cw,ch,bh){
   if(_mCh!==ch){_mCh=ch;board.style.setProperty('--ch',ch+'px');}
   if(_mBh!==bh){_mBh=bh;board.style.height=bh+'px';}
 }
-function metrics(){
-  var W=board.clientWidth||320;
-  var pageY=board.getBoundingClientRect().top+window.scrollY;
-  var avail=window.innerHeight-pageY-10;
-  if(G&&G.mode==='golf'){
-    var gg=Math.max(5,Math.round(W*.013));
-    var gcw=Math.floor((W-gg*6)/7);
-    var gcwH=Math.floor((avail-gg*2.4)/(3.1*1.4));
-    gcw=Math.max(34,Math.min(gcw,Math.max(gcwH,100)));
-    var gch=Math.round(gcw*1.4);
-    L={W:W,gap:gg,cw:gcw,ch:gch,tabY:gch+Math.round(gg*2.4),off:Math.floor((W-(7*gcw+6*gg))/2),du:gch*.27};
-    setBoardMetrics(gcw,gch,L.tabY+gch+4*L.du+10);
-    return;
-  }
-  if(G&&G.mode==='free'){
-    var fg=Math.max(4,Math.round(W*.01));
-    var fcw=Math.floor((W-fg*7)/8);
-    var fcwH=Math.floor((avail-fg*2.4)/(5.4*1.4));
-    fcw=Math.max(30,Math.min(fcw,Math.max(fcwH,70)));
-    var fch=Math.round(fcw*1.4);
-    L={W:W,gap:fg,cw:fcw,ch:fch,tabY:fch+Math.round(fg*2.4),off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.27,allowed:fch*3.4};
-    setBoardMetrics(fcw,fch,L.tabY+L.allowed+fch+8);
-    return;
-  }
-  if(G&&G.mode==='spider'){
-    var sg=Math.max(4,Math.round(W*.009));
-    var scw=Math.floor((W-sg*9)/10);
-    var scwH=Math.floor((avail-sg*3)/(5.3*1.4));
-    scw=Math.max(26,Math.min(scw,Math.max(scwH,60)));
-    var sch=Math.round(scw*1.4);
-    L={W:W,gap:sg,cw:scw,ch:sch,tabY:sch+Math.round(sg*2.4),off:Math.floor((W-(10*scw+9*sg))/2),du:sch*.26,dd:sch*.1,allowed:sch*3.3};
-    setBoardMetrics(scw,sch,L.tabY+L.allowed+sch+8);
-    return;
-  }
-  if(G&&G.mode==='tri'){
-    var tg=Math.max(4,Math.round(W*.009));
-    var tcw=Math.floor((W-tg*9)/10);
-    var tcwH=Math.floor((avail-tg*2.5)/(3.5*1.4));
-    tcw=Math.max(26,Math.min(tcw,Math.max(tcwH,64)));
-    var tch=Math.round(tcw*1.4);
-    L={W:W,gap:tg,cw:tcw,ch:tch,off:Math.floor((W-(10*tcw+9*tg))/2),deckY:Math.round(tch*2.5+tg*2.5)};
-    setBoardMetrics(tcw,tch,L.deckY+tch+8);
-    return;
-  }
-  if(G&&G.mode==='pyramid'){
-    var pg=Math.max(5,Math.round(W*.013));
-    var pcw=Math.floor((W-pg*6)/7);
-    var pcwH=Math.floor((avail-pg*2)/(3.85*1.4));
-    pcw=Math.max(34,Math.min(pcw,Math.max(pcwH,96)));
-    var pch=Math.round(pcw*1.4);
-    L={W:W,gap:pg,cw:pcw,ch:pch,off:Math.floor((W-(7*pcw+6*pg))/2),rowStep:pch*.44};
-    setBoardMetrics(pcw,pch,6*L.rowStep+pch+12);
-    return;
-  }
-  /* Klondike & Yukon */
+function layoutGolf(W,avail){
+  var gg=Math.max(5,Math.round(W*.013));
+  var gcw=Math.floor((W-gg*6)/7);
+  var gcwH=Math.floor((avail-gg*2.4)/(3.1*1.4));
+  gcw=Math.max(34,Math.min(gcw,Math.max(gcwH,100)));
+  var gch=Math.round(gcw*1.4);
+  L={W:W,gap:gg,cw:gcw,ch:gch,tabY:gch+Math.round(gg*2.4),off:Math.floor((W-(7*gcw+6*gg))/2),du:gch*.27};
+  setBoardMetrics(gcw,gch,L.tabY+gch+4*L.du+10);
+}
+function layoutFree(W,avail){
+  var fg=Math.max(4,Math.round(W*.01));
+  var fcw=Math.floor((W-fg*7)/8);
+  var fcwH=Math.floor((avail-fg*2.4)/(5.4*1.4));
+  fcw=Math.max(30,Math.min(fcw,Math.max(fcwH,70)));
+  var fch=Math.round(fcw*1.4);
+  L={W:W,gap:fg,cw:fcw,ch:fch,tabY:fch+Math.round(fg*2.4),off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.27,allowed:fch*3.4};
+  setBoardMetrics(fcw,fch,L.tabY+L.allowed+fch+8);
+}
+function layoutSpider(W,avail){
+  var sg=Math.max(4,Math.round(W*.009));
+  var scw=Math.floor((W-sg*9)/10);
+  var scwH=Math.floor((avail-sg*3)/(5.3*1.4));
+  scw=Math.max(26,Math.min(scw,Math.max(scwH,60)));
+  var sch=Math.round(scw*1.4);
+  L={W:W,gap:sg,cw:scw,ch:sch,tabY:sch+Math.round(sg*2.4),off:Math.floor((W-(10*scw+9*sg))/2),du:sch*.26,dd:sch*.1,allowed:sch*3.3};
+  setBoardMetrics(scw,sch,L.tabY+L.allowed+sch+8);
+}
+function layoutTri(W,avail){
+  var tg=Math.max(4,Math.round(W*.009));
+  var tcw=Math.floor((W-tg*9)/10);
+  var tcwH=Math.floor((avail-tg*2.5)/(3.5*1.4));
+  tcw=Math.max(26,Math.min(tcw,Math.max(tcwH,64)));
+  var tch=Math.round(tcw*1.4);
+  L={W:W,gap:tg,cw:tcw,ch:tch,off:Math.floor((W-(10*tcw+9*tg))/2),deckY:Math.round(tch*2.5+tg*2.5)};
+  setBoardMetrics(tcw,tch,L.deckY+tch+8);
+}
+function layoutPyramid(W,avail){
+  var pg=Math.max(5,Math.round(W*.013));
+  var pcw=Math.floor((W-pg*6)/7);
+  var pcwH=Math.floor((avail-pg*2)/(3.85*1.4));
+  pcw=Math.max(34,Math.min(pcw,Math.max(pcwH,96)));
+  var pch=Math.round(pcw*1.4);
+  L={W:W,gap:pg,cw:pcw,ch:pch,off:Math.floor((W-(7*pcw+6*pg))/2),rowStep:pch*.44};
+  setBoardMetrics(pcw,pch,6*L.rowStep+pch+12);
+}
+/* Klondike and Yukon share one layout */
+function layoutKlondike(W,avail){
   var gap=Math.max(5,Math.round(W*.013));
   var cw=Math.floor((W-gap*6)/7);
   var cwH=Math.floor((avail-gap*2.4)/(4.9*1.4));
@@ -1207,13 +1616,21 @@ function metrics(){
   L={W:W,gap:gap,cw:cw,ch:ch,tabY:ch+Math.round(gap*2.4),off:Math.floor((W-(7*cw+6*gap))/2),du:ch*.27,dd:ch*.115,allowed:ch*3.3};
   setBoardMetrics(cw,ch,L.tabY+L.allowed+ch+8);
 }
+function gameOf(g){return GAMES[(g&&g.mode)||'klondike'];}
+function metrics(){
+  var W=board.clientWidth||320;
+  var pageY=board.getBoundingClientRect().top+window.scrollY;
+  var avail=window.innerHeight-pageY-10;
+  gameOf(G).layout(W,avail);
+}
 
 function updateStockBadge(x,y){
-  if(!G||G.mode==='free'||G.mode==='yukon'){stockBadge.hidden=true;return;}
+  var gm=G&&gameOf(G);
+  if(!gm||!gm.hasStock){stockBadge.hidden=true;return;}
   stockBadge.hidden=false;
   var n=G.stock.length;
   stockBadge.textContent=n;
-  var hasPen=(G.mode==='klondike'&&n===0&&G.waste.length>0)||(G.mode==='pyramid'&&n===0&&G.waste.length>0&&(G.recycles||0)<2)||(G.mode==='spider'&&n>0);
+  var hasPen=!!(gm.penalty&&gm.penalty());
   stockBadge.classList.toggle('penalty',hasPen);
   var bx=x+L.cw*0.5,by=y+L.ch-L.cw*0.16;
   stockBadge.style.transform='translate3d('+bx+'px,'+by+'px,0) translate(-50%,-50%)';
@@ -1253,16 +1670,19 @@ function render(opt){
   opt=opt||{};
   metrics();
   board.dataset.mode=G.mode||'klondike';
-  for(var gi=52;gi<104;gi++){
-    var hide=G.mode!=='spider';
-    if(els[gi]._gone!==hide){els[gi]._gone=hide;els[gi].classList.toggle('gone',hide);}
+  var gm0=gameOf(G),nCards=gm0.cards||52;
+  ensureSlots(gm0);applyGameChrome(gm0);
+  for(var gi=52;gi<els.length;gi++){
+    var hide2=gi>=nCards;
+    if(els[gi]._gone!==hide2){els[gi]._gone=hide2;els[gi].classList.toggle('gone',hide2);}
   }
   if(opt.snap)board.classList.add('snap');
-  if(G.mode&&G.mode!=='klondike'){
-    ({tri:renderTri,spider:renderSpider,golf:renderGolf,free:renderFree,yukon:renderYukon,pyramid:renderPyramid})[G.mode]();
-    if(opt.snap){requestAnimationFrame(function(){requestAnimationFrame(function(){board.classList.remove('snap');});});}
-    return;
+  gameOf(G).render();
+  if(opt.snap){
+    requestAnimationFrame(function(){requestAnimationFrame(function(){board.classList.remove('snap');});});
   }
+}
+function renderKlondike(){
   var cw=L.cw;
   function slotAt(el,x,y){el.style.transform='translate3d('+x+'px,'+y+'px,0)';}
   G.stock.forEach(function(id,i){placeCard(id,colX(0),0,10+i,false,i<G.stock.length-1);});
@@ -1283,9 +1703,6 @@ function render(opt){
   for(var f=0;f<4;f++)slotAt(slots.found[f],colX(3+f),0);
   for(var t=0;t<7;t++)slotAt(slots.tab[t],colX(t),L.tabY);
   updateStockBadge(colX(0),0);
-  if(opt.snap){
-    requestAnimationFrame(function(){requestAnimationFrame(function(){board.classList.remove('snap');});});
-  }
 }
 function settle(){
   clearTimeout(settleT);
@@ -1304,13 +1721,6 @@ function locate(id){
 function pileArr(l){
   return l.pile==='stock'?G.stock:l.pile==='waste'?G.waste:l.pile==='found'?G.found[l.idx]:G.tab[l.idx];
 }
-function canFound(id){return G.found[S(id)].length===R(id)-1;}
-function canTab(id,t){
-  var p=G.tab[t];
-  if(!p.length)return R(id)===13;
-  var top=p[p.length-1];
-  return !!G.up[top]&&RED(top)!==RED(id)&&R(top)===R(id)+1;
-}
 function say(m,isWarn){
   var el=$('#msg');
   el.textContent=m;
@@ -1325,15 +1735,12 @@ function showPenaltyPop(x,y,text){
   board.appendChild(p);
   setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},1200);
 }
-function stockCoords(){
-  if(G.mode==='tri')return{x:colX(3.75),y:L.deckY};
-  if(G.mode==='golf')return{x:colX(2.4),y:0};
-  return{x:colX(0),y:0};
-}
+function stockPosDefault(){return{x:colX(0),y:0};}
+function stockCoords(){return gameOf(G).stockPos();}
 function ui(){
   $('#score').textContent=G.score;
   $('#moves').textContent=G.moves;
-  var triOn=G.mode==='tri'||G.mode==='golf';
+  var triOn=!!gameOf(G).streak;
   $('#streakStat').hidden=!triOn;
   if(triOn)$('#streak').textContent=G.streak||0;
   $('#undo').disabled=!hist.length||won||busy;
@@ -1379,24 +1786,27 @@ function newGame(){
   clearTimeout(winT);stopFx();
   $('#win').hidden=true;$('#loseModal').hidden=true;$('#auto').hidden=true;
   clearTimeout(newArmed);newArmed=0;$('#new').textContent='New deal';
-  setFaces(mode==='spider'?spiderMap(suits):[0,1,2,3,0,1,2,3]);
+  var g0=GAMES[mode];
+  ensureCards(g0.cards||52);
+  setFaces(g0.suitMap?g0.suitMap(suits):DEFAULT_SUITS);
   POS.length=0;
-  for(var ci=0;ci<104;ci++){
+  for(var ci=0;ci<els.length;ci++){
     var ce=els[ci];
     ce.classList.remove('gone','selected','dragging','drop','hint','shake','blocked');
     ce._blk=false;
     ce.style.removeProperty('--d');ce.style.removeProperty('--fd');
     ce._gone=false;ce._sel=false;ce._up=undefined;ce._z=undefined;
   }
-  if(mode==='spider'){dealSpider();return;}
+  gameOf({mode:mode}).deal();
+}
+function shuffledDeck(n){
   var deck=[],i,j,tmp;
-  for(i=0;i<52;i++)deck.push(i);
-  for(i=51;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
-  if(mode==='tri'){dealTri(deck);return;}
-  if(mode==='golf'){dealGolf(deck);return;}
-  if(mode==='free'){dealFree(deck);return;}
-  if(mode==='yukon'){dealYukon(deck);return;}
-  if(mode==='pyramid'){dealPyramid(deck);return;}
+  for(i=0;i<n;i++)deck.push(i);
+  for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
+  return deck;
+}
+function dealKlondike(){
+  var deck=shuffledDeck(52);
   G={mode:'klondike',stock:deck,waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],up:Array(52).fill(false),score:0,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
@@ -1411,7 +1821,6 @@ function newGame(){
     return {delay:(n-1)*16,lastId:last};
   });
 }
-
 function drawStock(){
   if(won||busy)return;
   if(!G.stock.length){
@@ -1435,12 +1844,8 @@ function drawStock(){
 }
 function drawFromActiveStock(){
   if(!G||won||busy)return;
-  if(G.mode==='tri'){triDraw();return;}
-  if(G.mode==='spider'){spiderDeal();return;}
-  if(G.mode==='golf'){golfDraw();return;}
-  if(G.mode==='pyramid'){pyrDraw();return;}
-  if(G.mode==='free'||G.mode==='yukon'){say('This game has no stockpile.');return;}
-  drawStock();
+  var g=gameOf(G);
+  if(g.draw)g.draw();else say('This game has no stockpile.');
 }
 function moveRun(loc,to){
   snapshot();
@@ -1467,7 +1872,7 @@ function showLost(msg){
   $('#ltext').textContent=text;
   $('#loseUndo').disabled=!hist.length;
   $('#loseModal').hidden=false;
-  try{$('#loseUndo').disabled?$('#loseNew').focus({preventScroll:true}):$('#loseUndo').focus({preventScroll:true});}catch(_){}
+  try{$('#loseUndo').disabled?$('#loseNew').focus({preventScroll:true}):$('#loseUndo').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
 function promptAutoComplete(){
   if(!prefs.autoPrompt||autoPrompted||autoRun||won)return;
@@ -1481,107 +1886,39 @@ function promptAutoComplete(){
    visited set, so repeated states cannot loop. Any winning line must begin with a
    progress event, so if no reachable state offers one the position is truly stuck.
    Returns 'progress', 'stuck', or 'unknown' (state cap hit; callers must not claim a loss). */
-function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
-  var start={tab:tab0.map(function(c){return c.slice();}),fc:fc0.slice(),stock:stock0.slice(),waste:waste0.slice()};
-  var base=fc0[0]+fc0[1]+fc0[2]+fc0[3];
-  var seen=Object.create(null),queue=[start],qi=0;
-  function key(s){
-    return s.tab.map(function(c){return c.join('.');}).join('|')+'#'+s.fc.join('.')+'#'+s.stock.join('.')+'#'+s.waste.join('.');
-  }
-  function fits(id,col){
-    if(!col.length)return R(id)===13;
-    var top=col[col.length-1];
-    return RED(top)!==RED(id)&&R(top)===R(id)+1;
-  }
-  function add(s){var k=key(s);if(!seen[k]){seen[k]=1;queue.push(s);}}
-  function copy(s){return{tab:s.tab.map(function(c){return c.slice();}),fc:s.fc.slice(),stock:s.stock.slice(),waste:s.waste.slice()};}
-  seen[key(start)]=1;
-  while(qi<queue.length){
-    if(qi>=limit||queue.length>limit*4)return 'unknown';
-    var s=queue[qi++],sum=s.fc[0]+s.fc[1]+s.fc[2]+s.fc[3],t,t2,pos,n,id;
-    if(s.waste.length){
-      id=s.waste[s.waste.length-1];
-      if(s.fc[S(id)]===R(id)-1){
-        if(sum>=base)return 'progress';
-        n=copy(s);n.waste.pop();n.fc[S(id)]++;add(n);
-      }
-      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.waste.pop();n.tab[t].push(id);add(n);}
-    }
-    for(t=0;t<s.tab.length;t++){
-      var col=s.tab[t];
-      if(!col.length)continue;
-      id=col[col.length-1];
-      if(s.fc[S(id)]===R(id)-1){
-        if(sum>=base)return 'progress';
-        n=copy(s);n.tab[t].pop();n.fc[S(id)]++;add(n);
-      }
-      for(pos=0;pos<col.length;pos++){
-        id=col[pos];
-        if(!up[id])continue;
-        for(t2=0;t2<s.tab.length;t2++){
-          if(t2===t||!fits(id,s.tab[t2]))continue;
-          if(pos===0&&!s.tab[t2].length)continue;
-          if(pos>0&&!up[col[pos-1]])return 'progress';
-          n=copy(s);
-          var run=n.tab[t].splice(pos);
-          Array.prototype.push.apply(n.tab[t2],run);
-          add(n);
-        }
-      }
-    }
-    for(var f=0;f<4;f++){
-      if(s.fc[f]<1)continue;
-      id=f*13+s.fc[f]-1;
-      for(t=0;t<s.tab.length;t++)if(fits(id,s.tab[t])){n=copy(s);n.fc[f]--;n.tab[t].push(id);add(n);}
-    }
-    if(draw>0){
-      if(s.stock.length){
-        n=copy(s);
-        for(var d=Math.min(draw,n.stock.length);d>0;d--)n.waste.push(n.stock.pop());
-        add(n);
-      }else if(s.waste.length){
-        n=copy(s);
-        while(n.waste.length)n.stock.push(n.waste.pop());
-        add(n);
-      }
-    }
-  }
-  return 'stuck';
-}
-function progressStatus(){
-  var kl=G.mode==='klondike';
-  return searchProgress(G.tab,G.up,G.found.map(function(p){return p.length;}),kl?G.stock:[],kl?G.waste:[],kl?drawMode:0,30000);
+/* Builds a game's stuckCheck: declares a loss only when the exhaustive search proves no progress is possible. */
+function stuckCheckFor(msg){
+  return function(){
+    var ps=progressStatus();
+    if(ps==='stuck')showLost(msg);
+    else if(ps==='unknown')say('This position is very tangled; if you are stuck, try Hint or Undo.',true);
+  };
 }
 function afterMove(){
   ui();settle();
   if(G.found.every(function(p){return p.length===13;})){$('#auto').hidden=true;win();return;}
-  var canAuto=G.mode==='klondike'&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});});
-  if(G.mode==='yukon')canAuto=G.tab.every(function(c){return c.every(function(id){return G.up[id];});});
+  var canAuto=autoReady();
   $('#auto').hidden=!canAuto;
   if(canAuto){
     say('Every card is face up. Auto-finish will play it out.');
     promptAutoComplete();
     return;
   }
-  if(G.mode==='klondike'||G.mode==='yukon'){
-    var ps=progressStatus();
-    if(ps==='stuck')showLost(G.mode==='klondike'?'No further progress is possible from this position, even by drawing or shuffling cards.':'No further progress is possible from this position, even by shuffling cards between columns.');
-    else if(ps==='unknown')say('This position is very tangled; if you are stuck, try Hint or Undo.',true);
-  }
+  var gm=gameOf(G);
+  if(gm.stuckCheck)gm.stuckCheck();
 }
 function undo(){
   if(!hist.length||won||busy)return;
   autoRun=false;pyrSel=null;lostShown=false;autoPrompted=false;
   $('#loseModal').hidden=true;
   G=JSON.parse(hist.pop());lift=new Set();SFX.flick();render();ui();
-  var canA=(G.mode==='free'&&!won&&fcCanAuto())||(G.mode==='yukon'&&!won&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}))||(G.mode==='klondike'&&!won&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}));
-  $('#auto').hidden=!canA;say('');
+  $('#auto').hidden=!autoReady();say('');
 }
 function autoMove(id){
-  if(G.mode==='spider')return spiderAuto(id);
-  if(G.mode==='free')return freeAuto(id);
-  if(G.mode==='yukon')return yukonAuto(id);
-  if(G.mode==='golf'||G.mode==='pyramid')return false;
+  var g=gameOf(G);
+  return g.auto?g.auto(id):false;
+}
+function klondikeAuto(id){
   var loc=locate(id);if(!loc||!G.up[id])return false;
   var arr=pileArr(loc);
   if((loc.pile==='waste'||loc.pile==='found')&&loc.pos!==arr.length-1)return false;
@@ -1600,7 +1937,10 @@ function autoMove(id){
   return false;
 }
 function autoFinish(){
-  if(G.mode==='free'){freeAutoFinish();return;}
+  var g=gameOf(G);
+  if(g.autoFinish)g.autoFinish();
+}
+function tableauAutoFinish(){
   if(autoRun||won)return;
   autoRun=true;
   (function step(){
@@ -1624,12 +1964,9 @@ function flash(list){
 }
 function hint(){
   if(won||busy)return;
-  if(G.mode==='tri'){triHint();return;}
-  if(G.mode==='spider'){spiderHint();return;}
-  if(G.mode==='golf'){golfHint();return;}
-  if(G.mode==='free'){freeHint();return;}
-  if(G.mode==='yukon'){yukonHint();return;}
-  if(G.mode==='pyramid'){pyrHint();return;}
+  gameOf(G).hint();
+}
+function klondikeHint(){
   var best=null;
   function consider(prio,loc,to){if(!best||prio<best.prio)best={prio:prio,loc:loc,to:to};}
   var srcs=[];
@@ -1758,19 +2095,6 @@ function yukonHint(){
 }
 
 /* ---------- Pyramid ---------- */
-var PYR=[];
-for(var pr=0;pr<7;pr++){
-  for(var pc=0;pc<=pr;pc++){
-    PYR.push({r:pr,x:3-pr*0.5+pc});
-  }
-}
-var PYRCOV=PYR.map(function(a,idx){
-  if(a.r===6)return[];
-  var c=[];
-  PYR.forEach(function(b,j){if(b.r===a.r+1&&(b.x===a.x-0.5||b.x===a.x+0.5))c.push(j);});
-  return c;
-});
-function pyrFree(i){return G.p[i]>=0&&PYRCOV[i].every(function(j){return G.p[j]<0;});}
 function renderPyramid(){
   G.stock.forEach(function(id,i){placeCard(id,colX(0),0,10+i,false,i<G.stock.length-1);});
   G.waste.forEach(function(id,i){placeCard(id,colX(1),0,10+i,false,i<G.waste.length-1);});
@@ -1818,12 +2142,6 @@ function pyrDraw(){
   snapshot();
   var id=G.stock.pop();G.up[id]=true;G.waste.push(id);
   G.moves++;lift=new Set([id]);SFX.flip();say('');render();pyrAfter();
-}
-function pyrExposedList(){
-  var out=[];
-  for(var i=0;i<28;i++)if(pyrFree(i))out.push({src:'pyr',idx:i,id:G.p[i]});
-  if(G.waste.length)out.push({src:'waste',idx:G.waste.length-1,id:G.waste[G.waste.length-1]});
-  return out;
 }
 function pyrRemove(items){
   snapshot();
@@ -1875,22 +2193,10 @@ function pyrClickCard(id){
     pyrSel=null;shakeCard(id);render();
   }
 }
-function pyrPairs(){
-  var exp=pyrExposedList(),pairs=[];
-  for(var i=0;i<exp.length;i++){
-    if(R(exp[i].id)===13){pairs.push([exp[i]]);continue;}
-    for(var j=i+1;j<exp.length;j++){
-      if(R(exp[i].id)+R(exp[j].id)===13)pairs.push([exp[i],exp[j]]);
-    }
-  }
-  return pairs;
-}
 function pyrAfter(){
   ui();settle();
   if(G.p.every(function(v){return v<0;})){G.score+=100;ui();win();return;}
-  if(!G.stock.length&&((G.recycles||0)>=2||!G.waste.length)&&!pyrPairs().length){
-    showLost('No pairs left to remove.');
-  }
+  if(Rules.pyrLost(G))showLost('No pairs left to remove.');
 }
 function pyrHint(){
   var pairs=pyrPairs();
@@ -1912,27 +2218,6 @@ function pyrHint(){
 }
 
 /* ---------- Tri-Peaks ---------- */
-var TP=[];
-[[1.5,4.5,7.5],[1,2,4,5,7,8],[.5,1.5,2.5,3.5,4.5,5.5,6.5,7.5,8.5],[0,1,2,3,4,5,6,7,8,9]].forEach(function(xs,r){
-  xs.forEach(function(x){TP.push({r:r,x:x});});
-});
-var TPCOV=TP.map(function(a){
-  var c=[];TP.forEach(function(b,j){if(b.r===a.r+1&&Math.abs(b.x-a.x)===.5)c.push(j);});return c;
-});
-function triFree(i){return G.t[i]>=0&&TPCOV[i].every(function(j){return G.t[j]<0;});}
-function triFits(id){
-  if(!G.waste.length)return false;
-  var d=Math.abs(R(id)-R(G.waste[G.waste.length-1]));
-  return d===1||d===12;
-}
-function triMoves(){
-  var out=[];
-  for(var i=0;i<28;i++)if(triFree(i)&&G.up[G.t[i]]&&triFits(G.t[i]))out.push(i);
-  return out;
-}
-function triFlip(){
-  for(var i=0;i<28;i++)if(triFree(i)&&!G.up[G.t[i]])G.up[G.t[i]]=true;
-}
 function renderTri(){
   var ch=L.ch;
   G.stock.forEach(function(id,i){placeCard(id,colX(3.75),L.deckY,10+i,false,i<G.stock.length-1);});
@@ -2001,16 +2286,15 @@ function triHint(){
 }
 
 /* ---------- Spider ---------- */
-var suits=1,faceKey='0,1,2,3,0,1,2,3';
-function spiderMap(n){return n===4?[0,1,2,3,0,1,2,3]:n===2?[0,1,0,1,0,1,0,1]:[0,0,0,0,0,0,0,0];}
+var suits=1,DEFAULT_SUITS=[0,1,2,3,0,1,2,3],faceKey=DEFAULT_SUITS.join(',');
 function setFaces(map){
   var k=map.join(',');
   if(k===faceKey)return;
-  faceKey=k;setSuit=map;
-  for(var id=0;id<104;id++){
-    var e=els[id];
+  faceKey=k;Rules.setSuitMap(map);
+  for(var id=0;id<els.length;id++){
+    var e=els[id],f=e.querySelector('.face');
     e.classList.toggle('red',RED(id));e.classList.toggle('blk',!RED(id));
-    e.innerHTML='<div class="inner">'+faceHTML(id)+backHTML()+'</div>';
+    if(f){var t=document.createElement('div');t.innerHTML=faceHTML(id);f.replaceWith(t.firstChild);}
     e._up=undefined;
   }
 }
@@ -2018,59 +2302,6 @@ function shakeCard(id){
   SFX.error();
   var e=els[id];e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake');
   setTimeout(function(){e.classList.remove('shake');},360);
-}
-function spiderRun(t,pos){
-  var c=G.tab[t];
-  if(pos<0||pos>=c.length||!G.up[c[pos]])return false;
-  for(var i=pos;i<c.length-1;i++){
-    if(S(c[i])!==S(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
-  }
-  return true;
-}
-function spiderFits(id,t){
-  var c=G.tab[t];
-  return !c.length||R(c[c.length-1])===R(id)+1;
-}
-function spiderCollect(){
-  var got=[];
-  for(var t=0;t<10;t++){
-    var c=G.tab[t];
-    if(c.length<13)continue;
-    var base=c.length-13,ok=true,i;
-    for(i=0;i<13;i++){
-      var id=c[base+i];
-      if(!G.up[id]||R(id)!==13-i||S(id)!==S(c[base])){ok=false;break;}
-    }
-    if(!ok)continue;
-    var run=c.splice(base,13);
-    G.done.push(run);G.score+=100;
-    if(c.length&&!G.up[c[c.length-1]])G.up[c[c.length-1]]=true;
-    got=got.concat(run);
-  }
-  if(got.length)SFX.flick();
-  return got;
-}
-function spiderCanDeal(){return G.stock.length>0&&G.tab.every(function(c){return c.length>0;});}
-function spiderCandidates(){
-  var out=[];
-  for(var t=0;t<10;t++){
-    var c=G.tab[t];
-    for(var pos=0;pos<c.length;pos++){
-      if(!spiderRun(t,pos))continue;
-      var id=c[pos];
-      for(var t2=0;t2<10;t2++){
-        if(t2===t||!spiderFits(id,t2))continue;
-        var dst=G.tab[t2];
-        if(!dst.length&&pos===0)continue;
-        var sc=0;
-        if(pos>0&&!G.up[c[pos-1]])sc+=3;
-        if(dst.length){sc+=1;if(S(dst[dst.length-1])===S(id))sc+=2;}
-        if(pos>0&&G.up[c[pos-1]]&&S(c[pos-1])===S(id)&&R(c[pos-1])===R(id)+1)sc-=3;
-        out.push({t:t,pos:pos,t2:t2,id:id,sc:sc});
-      }
-    }
-  }
-  return out;
 }
 function renderSpider(){
   var cw=L.cw;
@@ -2092,9 +2323,7 @@ function renderSpider(){
   updateStockBadge(colX(0),0);
 }
 function dealSpider(){
-  var deck=[],i,j,tmp;
-  for(i=0;i<104;i++)deck.push(i);
-  for(i=103;i>0;i--){j=Math.floor(Math.random()*(i+1));tmp=deck[i];deck[i]=deck[j];deck[j]=tmp;}
+  var deck=shuffledDeck(104);
   G={mode:'spider',suits:suits,tab:[[],[],[],[],[],[],[],[],[],[]],stock:deck,done:[],up:Array(104).fill(false),score:500,moves:0};
   lift=new Set();busy=true;
   startDeal(function(){
@@ -2190,14 +2419,6 @@ function pickSpider(d){
 }
 
 /* ---------- Golf ---------- */
-function golfFits(id){
-  return G.waste.length>0&&Math.abs(R(id)-R(G.waste[G.waste.length-1]))===1;
-}
-function golfMoves(){
-  var out=[];
-  for(var t=0;t<7;t++){var c=G.tab[t];if(c.length&&golfFits(c[c.length-1]))out.push(t);}
-  return out;
-}
 function renderGolf(){
   G.stock.forEach(function(id,i){placeCard(id,colX(2.4),0,10+i,false,i<G.stock.length-1);});
   G.waste.forEach(function(id,i){placeCard(id,colX(3.6),0,10+i,false,i<G.waste.length-1);});
@@ -2261,37 +2482,6 @@ function golfHint(){
 }
 
 /* ---------- FreeCell ---------- */
-function fcRun(t,pos){
-  var c=G.tab[t];
-  if(pos<0||pos>=c.length)return false;
-  for(var i=pos;i<c.length-1;i++){
-    if(RED(c[i])===RED(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
-  }
-  return true;
-}
-function fcEmptyCells(){return G.cells.filter(function(v){return v<0;}).length;}
-function fcLimit(toEmpty){
-  var ec=G.tab.filter(function(c){return !c.length;}).length-(toEmpty?1:0);
-  return (fcEmptyCells()+1)*Math.pow(2,Math.max(0,ec));
-}
-function fcTabFits(id,size,t){
-  var c=G.tab[t];
-  if(!c.length)return size<=fcLimit(true);
-  var top=c[c.length-1];
-  return RED(top)!==RED(id)&&R(top)===R(id)+1&&size<=fcLimit(false);
-}
-function fcFoundFits(id){return G.found[S(id)].length===R(id)-1;}
-function fcCanAuto(){
-  if(G.stock.length)return false;
-  var tab=G.tab.map(function(c){return c.slice();}),cells=G.cells.slice();
-  var f=G.found.map(function(p){return p.length;}),moved=true,i,t;
-  while(moved){
-    moved=false;
-    for(i=0;i<4;i++){var v=cells[i];if(v>=0&&f[S(v)]===R(v)-1){f[S(v)]++;cells[i]=-1;moved=true;}}
-    for(t=0;t<8;t++){var c=tab[t];if(c.length){var id=c[c.length-1];if(f[S(id)]===R(id)-1){f[S(id)]++;c.pop();moved=true;}}}
-  }
-  return f.every(function(n){return n===13;});
-}
 function renderFree(){
   G.stock.forEach(function(id,i){placeCard(id,colX(3.5),0,10+i,false,i<G.stock.length-1);});
   G.cells.forEach(function(id,c){if(id>=0)placeCard(id,colX(c),0,10);});
@@ -2345,32 +2535,6 @@ function freeAfter(){
   $('#auto').hidden=!can;
   if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
   if(fcEmptyCells()===0&&!fcMoves().length)showLost('No free cells or legal moves remain.');
-}
-function fcMoves(){
-  var out=[],t,t2,pos,id,n,loc;
-  G.cells.forEach(function(cid,ci){
-    if(cid<0)return;
-    var cl={pile:'cell',idx:ci,pos:0};
-    if(fcFoundFits(cid))out.push({loc:cl,tgt:{pile:'found',idx:S(cid)},id:cid,pr:1});
-    for(var d=0;d<8;d++){
-      if(fcTabFits(cid,1,d))out.push({loc:cl,tgt:{pile:'tab',idx:d},id:cid,pr:G.tab[d].length?2:5});
-    }
-  });
-  for(t=0;t<8;t++){
-    var c=G.tab[t];
-    for(pos=0;pos<c.length;pos++){
-      if(!fcRun(t,pos))continue;
-      id=c[pos];n=c.length-pos;loc={pile:'tab',idx:t,pos:pos};
-      if(n===1&&fcFoundFits(id))out.push({loc:loc,tgt:{pile:'found',idx:S(id)},id:id,pr:1});
-      for(t2=0;t2<8;t2++){
-        if(t2===t||!fcTabFits(id,n,t2))continue;
-        var empty=!G.tab[t2].length;
-        if(empty&&pos===0)continue;
-        out.push({loc:loc,tgt:{pile:'tab',idx:t2},id:id,pr:empty?4:3});
-      }
-    }
-  }
-  return out;
 }
 function freeHint(){
   var m=fcMoves().sort(function(a,b){return a.pr-b.pr;});
@@ -2470,40 +2634,39 @@ function pickFree(d){
 }
 
 /* ---------- dragging ---------- */
-function markTargets(d){
-  var id=d.ids[0],t;
-  if(G.mode==='free'){
-    var fn=d.ids.length;
-    if(fn===1&&fcFoundFits(id))slots.found[S(id)].classList.add('drop');
-    for(t=0;t<8;t++){
-      if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
-      if(!fcTabFits(id,fn,t))continue;
-      var fc=G.tab[t];
-      if(fc.length)els[fc[fc.length-1]].classList.add('drop');else slots.ftab[t].classList.add('drop');
-    }
-    if(fn===1&&d.loc.pile==='tab')G.cells.forEach(function(v,ci){if(v<0)slots.fcell[ci].classList.add('drop');});
-    return;
+function clearTargets(){document.querySelectorAll('.drop').forEach(function(n){n.classList.remove('drop');});}
+function markTargets(d){var g=gameOf(G);if(g.markTargets)g.markTargets(d);}
+function pickTarget(d){var g=gameOf(G);return g.pickTarget?g.pickTarget(d):null;}
+function markTargetsFree(d){
+  var id=d.ids[0],t,fn=d.ids.length;
+  if(fn===1&&fcFoundFits(id))slots.found[S(id)].classList.add('drop');
+  for(t=0;t<8;t++){
+    if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
+    if(!fcTabFits(id,fn,t))continue;
+    var fc=G.tab[t];
+    if(fc.length)els[fc[fc.length-1]].classList.add('drop');else slots.ftab[t].classList.add('drop');
   }
-  if(G.mode==='spider'){
-    for(t=0;t<10;t++){
-      if(t===d.loc.idx||!spiderFits(id,t))continue;
-      var sc=G.tab[t];
-      if(sc.length)els[sc[sc.length-1]].classList.add('drop');else slots.stab[t].classList.add('drop');
-    }
-    return;
+  if(fn===1&&d.loc.pile==='tab')G.cells.forEach(function(v,ci){if(v<0)slots.fcell[ci].classList.add('drop');});
+}
+function markTargetsSpider(d){
+  var id=d.ids[0];
+  for(var t=0;t<10;t++){
+    if(t===d.loc.idx||!spiderFits(id,t))continue;
+    var sc=G.tab[t];
+    if(sc.length)els[sc[sc.length-1]].classList.add('drop');else slots.stab[t].classList.add('drop');
   }
+}
+function markTargetsKlondike(d){
+  var id=d.ids[0];
   if(d.ids.length===1&&canFound(id))slots.found[S(id)].classList.add('drop');
-  for(t=0;t<7;t++){
+  for(var t=0;t<7;t++){
     if(d.loc.pile==='tab'&&d.loc.idx===t)continue;
     if(!canTab(id,t))continue;
     var col=G.tab[t];
     if(col.length)els[col[col.length-1]].classList.add('drop');else slots.tab[t].classList.add('drop');
   }
 }
-function clearTargets(){document.querySelectorAll('.drop').forEach(function(n){n.classList.remove('drop');});}
-function pickTarget(d){
-  if(G.mode==='spider')return pickSpider(d);
-  if(G.mode==='free')return pickFree(d);
+function pickTargetKlondike(d){
   var cw=L.cw,ch=L.ch,id=d.ids[0];
   var rx=POS[id].x+d.dx,ry=POS[id].y+d.dy;
   var best=null,bestA=cw*ch*.1;
@@ -2522,89 +2685,88 @@ function pickTarget(d){
   }
   return best;
 }
+function beginDrag(e,id,loc,ids){
+  e.preventDefault();
+  drag={id:id,loc:loc,ids:ids,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
+  try{board.setPointerCapture(e.pointerId);}catch(err){dbg('setPointerCapture',err);}
+}
+/* One pointerdown handler per variant (click-only games never start a drag). */
+function pdTri(e){
+  var te=e.target.closest('.card');
+  if(!te){if(e.target.closest('.slot.stock'))triDraw();return;}
+  var tid=+te.dataset.id;
+  if(G.stock.indexOf(tid)>=0){triDraw();return;}
+  var ti=G.t.indexOf(tid);
+  if(ti>=0&&G.up[tid])triPlay(ti);
+}
+function pdPyramid(e){
+  var pe=e.target.closest('.card');
+  if(!pe){if(e.target.closest('.slot.stock'))pyrDraw();return;}
+  var pid=+pe.dataset.id;
+  if(G.stock.indexOf(pid)>=0){pyrDraw();return;}
+  pyrClickCard(pid);
+}
+function pdGolf(e){
+  var ge=e.target.closest('.card');
+  if(!ge){if(e.target.closest('.slot.stock'))golfDraw();return;}
+  var gid=+ge.dataset.id;
+  if(G.stock.indexOf(gid)>=0){golfDraw();return;}
+  for(var gt=0;gt<7;gt++){var gc=G.tab[gt];if(gc.length&&gc[gc.length-1]===gid){golfPlay(gt);return;}}
+  if(G.up[gid]&&G.waste.indexOf(gid)<0)shakeCard(gid);
+}
+function pdFree(e){
+  var fe=e.target.closest('.card');
+  if(!fe)return;
+  var fid=+fe.dataset.id,floc=null,fids=null,fci=G.cells.indexOf(fid),ft,fq;
+  if(fci>=0){floc={pile:'cell',idx:fci,pos:0};fids=[fid];}
+  else{
+    for(ft=0;ft<8&&!floc;ft++){
+      fq=G.tab[ft].indexOf(fid);
+      if(fq>=0){
+        if(!fcRun(ft,fq)){shakeCard(fid);return;}
+        floc={pile:'tab',idx:ft,pos:fq};fids=G.tab[ft].slice(fq);
+      }
+    }
+  }
+  if(!floc)return;
+  beginDrag(e,fid,floc,fids);
+}
+function pdSpider(e){
+  var se=e.target.closest('.card');
+  if(!se){if(e.target.closest('.slot.stock'))spiderDeal();return;}
+  var sid=+se.dataset.id;
+  if(G.stock.indexOf(sid)>=0){spiderDeal();return;}
+  var scol=-1,spos=-1,st,sq;
+  for(st=0;st<10&&scol<0;st++){sq=G.tab[st].indexOf(sid);if(sq>=0){scol=st;spos=sq;}}
+  if(scol<0||!G.up[sid])return;
+  if(!spiderRun(scol,spos)){shakeCard(sid);return;}
+  beginDrag(e,sid,{pile:'tab',idx:scol,pos:spos},G.tab[scol].slice(spos));
+}
+/* Klondike and Yukon */
+function pdKlondike(e){
+  var g=gameOf(G);
+  var ce=e.target.closest('.card');
+  if(!ce){if(e.target.closest('.slot.stock')&&g.draw)g.draw();return;}
+  var id=+ce.dataset.id,loc=locate(id);
+  if(!loc)return;
+  if(loc.pile==='stock'){if(g.draw)g.draw();return;}
+  if(!G.up[id])return;
+  var arr=pileArr(loc);
+  if((loc.pile==='waste'||loc.pile==='found')&&loc.pos!==arr.length-1)return;
+  beginDrag(e,id,loc,arr.slice(loc.pos));
+}
 board.addEventListener('pointerdown',function(e){
   SFX.unlock();
   if(!G||busy||won||celebrating)return;
   if(e.pointerType==='mouse'&&e.button!==0)return;
-  if(G.mode==='tri'){
-    var te=e.target.closest('.card');
-    if(!te){if(e.target.closest('.slot.stock'))triDraw();return;}
-    var tid=+te.dataset.id;
-    if(G.stock.indexOf(tid)>=0){triDraw();return;}
-    var ti=G.t.indexOf(tid);
-    if(ti>=0&&G.up[tid])triPlay(ti);
-    return;
-  }
-  if(G.mode==='pyramid'){
-    var pe=e.target.closest('.card');
-    if(!pe){if(e.target.closest('.slot.stock'))pyrDraw();return;}
-    var pid=+pe.dataset.id;
-    if(G.stock.indexOf(pid)>=0){pyrDraw();return;}
-    pyrClickCard(pid);
-    return;
-  }
-  if(G.mode==='golf'){
-    var ge=e.target.closest('.card');
-    if(!ge){if(e.target.closest('.slot.stock'))golfDraw();return;}
-    var gid=+ge.dataset.id;
-    if(G.stock.indexOf(gid)>=0){golfDraw();return;}
-    for(var gt=0;gt<7;gt++){var gc=G.tab[gt];if(gc.length&&gc[gc.length-1]===gid){golfPlay(gt);return;}}
-    if(G.up[gid]&&G.waste.indexOf(gid)<0)shakeCard(gid);
-    return;
-  }
-  if(G.mode==='free'){
-    var fe=e.target.closest('.card');
-    if(!fe)return;
-    var fid=+fe.dataset.id,floc=null,fids=null,fci=G.cells.indexOf(fid),ft,fq;
-    if(fci>=0){floc={pile:'cell',idx:fci,pos:0};fids=[fid];}
-    else{
-      for(ft=0;ft<8&&!floc;ft++){
-        fq=G.tab[ft].indexOf(fid);
-        if(fq>=0){
-          if(!fcRun(ft,fq)){shakeCard(fid);return;}
-          floc={pile:'tab',idx:ft,pos:fq};fids=G.tab[ft].slice(fq);
-        }
-      }
-    }
-    if(!floc)return;
-    e.preventDefault();
-    drag={id:fid,loc:floc,ids:fids,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
-    try{board.setPointerCapture(e.pointerId);}catch(_){}
-    return;
-  }
-  if(G.mode==='spider'){
-    var se=e.target.closest('.card');
-    if(!se){if(e.target.closest('.slot.stock'))spiderDeal();return;}
-    var sid=+se.dataset.id;
-    if(G.stock.indexOf(sid)>=0){spiderDeal();return;}
-    var scol=-1,spos=-1,st,sq;
-    for(st=0;st<10&&scol<0;st++){sq=G.tab[st].indexOf(sid);if(sq>=0){scol=st;spos=sq;}}
-    if(scol<0||!G.up[sid])return;
-    if(!spiderRun(scol,spos)){shakeCard(sid);return;}
-    e.preventDefault();
-    drag={id:sid,loc:{pile:'tab',idx:scol,pos:spos},ids:G.tab[scol].slice(spos),sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
-    try{board.setPointerCapture(e.pointerId);}catch(_){}
-    return;
-  }
-  /* Klondike & Yukon */
-  var ce=e.target.closest('.card');
-  if(!ce){if(e.target.closest('.slot.stock')&&G.mode==='klondike')drawStock();return;}
-  var id=+ce.dataset.id,loc=locate(id);
-  if(!loc)return;
-  if(loc.pile==='stock'&&G.mode==='klondike'){drawStock();return;}
-  if(!G.up[id])return;
-  var arr=pileArr(loc);
-  if((loc.pile==='waste'||loc.pile==='found')&&loc.pos!==arr.length-1)return;
-  e.preventDefault();
-  drag={id:id,loc:loc,ids:arr.slice(loc.pos),sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
-  try{board.setPointerCapture(e.pointerId);}catch(_){}
+  gameOf(G).pointerDown(e);
 });
 /* Abort an in-flight drag cleanly (resize, new deal): drop styles, targets and capture. */
 function cancelDrag(){
   if(!drag)return;
   var d=drag;drag=null;
   clearTimeout(d.decayT);cancelAnimationFrame(d.decayRaf);
-  try{board.releasePointerCapture(d.pid);}catch(_){}
+  try{board.releasePointerCapture(d.pid);}catch(err){dbg('releasePointerCapture',err);}
   clearTargets();
   d.ids.forEach(function(id){
     els[id].classList.remove('dragging');
@@ -2654,7 +2816,7 @@ function endDrag(e){
   if(!drag||e.pointerId!==drag.pid)return;
   clearTimeout(drag.decayT);cancelAnimationFrame(drag.decayRaf);
   var d=drag;drag=null;
-  try{board.releasePointerCapture(e.pointerId);}catch(_){}
+  try{board.releasePointerCapture(e.pointerId);}catch(err){dbg('releasePointerCapture',err);}
   clearTargets();
   if(!d.moved){
     if(prefs.singleClick){lastTap={id:-1,t:0};autoMove(d.id);return;}
@@ -2668,7 +2830,7 @@ function endDrag(e){
     els[id].classList.remove('dragging');
     POS[id]=null; /* force transform reset if returning */
   });
-  if(tgt){if(G.mode==='spider')spiderMove(d.loc,tgt);else if(G.mode==='free')fcMove(d.loc,tgt);else moveRun(d.loc,tgt);}
+  if(tgt)gameOf(G).drop(d.loc,tgt);
   else{lift=new Set(d.ids);render();settle();}
 }
 board.addEventListener('pointerup',endDrag);
@@ -2780,6 +2942,11 @@ function stopFx(){
   var cv=$('#fx');cv.style.display='none';
   var ctx=cv.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
 }
+function defaultWinOrder(){
+  var order=[],r,s;
+  for(r=13;r>=1;r--)for(s=0;s<4;s++)order.push(s*13+r-1);
+  return order;
+}
 function win(){
   won=true;autoRun=false;clearDeal();ui();
   $('#auto').hidden=true;
@@ -2793,34 +2960,16 @@ function win(){
     hs.hidden=true;
   }
   $('#w-score').textContent=G.score;$('#w-moves').textContent=G.moves;
-  var wmsg={
-    tri:'All three peaks are cleared.',
-    spider:'All eight runs are complete.',
-    golf:'The whole tableau is cleared.',
-    pyramid:'The entire pyramid is cleared.',
-    yukon:'All four suits are stacked from ace to king.'
-  };
-  $('#wtext').textContent=wmsg[G.mode]||'All four suits are stacked from ace to king.';
+  var gm=gameOf(G);
+  $('#wtext').textContent=gm.winText;
   say('Cleared in '+G.moves+' moves.');
   celebrating=true;
   var cv=$('#fx'),ctx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.floor(innerWidth*dpr);cv.height=Math.floor(innerHeight*dpr);
   cv.style.display='block';ctx.setTransform(dpr,0,0,dpr,0,0);
   var br=board.getBoundingClientRect(),cw=L.cw,ch=L.ch;
-  var order=[],r,s;
-  if(G.mode==='spider'){
-    for(r=13;r>=1;r--)G.done.forEach(function(run){order.push(run[13-r]);});
-  }else{
-    for(r=13;r>=1;r--)for(s=0;s<4;s++)order.push(s*13+r-1);
-  }
-  function startX(id){
-    if(G.mode==='tri')return colX(1.5+3*(S(id)%3));
-    if(G.mode==='pyramid')return colX(3);
-    if(G.mode==='free')return colX(4+S(id));
-    if(G.mode==='golf')return colX(3.6);
-    if(G.mode==='spider'){for(var j=0;j<G.done.length;j++)if(G.done[j].indexOf(id)>=0)return colX(2+j);return colX(2);}
-    return colX(3+S(id));
-  }
+  var order=gm.winOrder?gm.winOrder():defaultWinOrder();
+  function startX(id){return gm.winStartX(id);}
   var next=0,last=0,ps=[];
   winT=setTimeout(function(){$('#win').hidden=false;},2200);
   function frame(t){
@@ -2881,64 +3030,18 @@ $('#fullscreenBtn').addEventListener('click',function(){
 document.addEventListener('fullscreenchange',syncFullscreenIcon);
 document.addEventListener('webkitfullscreenchange',syncFullscreenIcon);
 
-var RULES={
-  klondike:{title:'Klondike rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
-    ['The table',['Seven columns hold 1 to 7 cards. Only the top card of each column starts face up.','Cards you have not played sit in the stock, top left.']],
-    ['Moving cards',['Build columns downward in alternating colors, for example a red 6 on a black 7.','Drag the top card of a run to move the whole run together.','Only a King, or a run that starts with a King, can go into an empty column.','Foundations start with an Ace and go up in the same suit. You can also move a foundation card back to a column.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over 1 or 3 cards, depending on the Draw setting.','When the stock runs out, recycling the waste pile costs -100 pts (Draw 1) or -20 pts (Draw 3).']],
-    ['Scoring',['+10 for a card to a foundation, +5 for a waste card to a column, +5 for turning a card face up.','-15 for taking a card back from a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press Spacebar to draw, U to undo, and H for a hint.']]
-  ]},
-  yukon:{title:'Yukon rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
-    ['The table',['All 52 cards are dealt into seven columns with no stock or waste pile.','The first column has 1 face-up card; columns 2 through 7 have 1 to 6 face-down cards topped by 5 face-up cards each.']],
-    ['Moving cards',['Build columns downward in alternating colors (e.g. red 6 on black 7).','Unlike Klondike, you can grab ANY face-up card and move it together with all cards on top of it, even if they are not in sequence.','Only a King (and the cards above it) can move into an empty column.']],
-    ['Scoring',['+10 for each card sent to a foundation, +5 for revealing a face-down card, -15 for pulling a card back from a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press U to undo and H for a hint. Auto-finish appears once every card is face up.']]
-  ]},
-  pyramid:{title:'Pyramid rules',goal:'Clear all 28 cards from the 7-row pyramid by pairing cards that add up to 13.',sections:[
-    ['How to play',['Only uncovered cards in the pyramid and the top card of the waste pile are available.','Kings (13) are removed with a single click.','Click two available cards whose ranks sum to 13 (Q+A, J+2, 10+3, 9+4, 8+5, 7+6) to remove both.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn a card onto the waste pile.','You may recycle the waste pile up to 2 times, at a -25 pt penalty per recycle.']],
-    ['Scoring',['+10 per card removed, +50 bonus for clearing a full row, +100 for clearing the pyramid.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
-  ]},
-  golf:{title:'Golf rules',goal:'Clear all 35 cards from the seven columns.',sections:[
-    ['How to play',['Only the bottom card of each column is available.','Click an available card that is one rank higher or lower than the top card of the waste pile. Suits do not matter.','Kings and Aces do not connect.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over a new waste card. The stock holds 16 cards and cannot be recycled.']],
-    ['Scoring',['Each card in a row without drawing is worth 5, 10, 15, and so on. Clearing a column earns +50.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
-  ]},
-  free:{title:'FreeCell rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
-    ['The table',['Eight columns hold all 52 cards face up. Four free cells sit top left; four foundations sit top right.']],
-    ['Moving cards',['Build columns downward in alternating colors. Any card can go into an empty column.','You can drag an ordered run as one move up to (empty free cells + 1) × 2^(empty columns) cards.']],
-    ['Scoring',['+10 for every card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
-  ]},
-  spider:{title:'Spider rules',goal:'Build eight complete runs from King down to Ace, each in a single suit.',sections:[
-    ['The table',['Two decks (104 cards). Ten columns hold 54 cards; 50 remain in the stock.']],
-    ['Moving cards',['Place a card or suited run onto a card one rank higher regardless of suit. Only same-suit descending runs can be dragged together.']],
-    ['The stock',['Click the stock (or press Spacebar) to deal 10 cards onto the columns (-1 pt penalty). Every column must have at least one card first.']],
-    ['Scoring',['Start with 500 points, -1 per move or deal, +100 per completed run.']],
-    ['Shortcuts',['Double-click a card to move it to the best column. Press Spacebar to deal, U to undo, and H for a hint.']]
-  ]},
-  tri:{title:'Tri-Peaks rules',goal:'Clear all 28 cards from the three overlapping peaks.',sections:[
-    ['How to play',['Click any uncovered card one rank higher or lower than the waste pile. Kings and Aces wrap around.']],
-    ['The stock',['Click the stock (or press Spacebar) to draw a new card. Stock cannot be recycled.']],
-    ['Scoring',['Streak points: 5, 10, 15... per consecutive play. Clearing a peak earns +100.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
-  ]}
-};
 
 function anyModalOpen(){return !$('#rulesModal').hidden||!$('#statsModal').hidden||!$('#settingsModal').hidden||!$('#loseModal').hidden;}
 function closeAllModals(){$('#rulesModal').hidden=true;$('#statsModal').hidden=true;$('#settingsModal').hidden=true;$('#loseModal').hidden=true;}
 
 function showRules(){
   closeAllModals();
-  var r=RULES[mode],html='<h3>Goal</h3><p>'+r.goal+'</p>';
+  var r=GAMES[mode].rules,html='<h3>Goal</h3><p>'+r.goal+'</p>';
   r.sections.forEach(function(s){html+='<h3>'+s[0]+'</h3><ul>'+s[1].map(function(t){return '<li>'+t+'</li>';}).join('')+'</ul>';});
   $('#rtitle').textContent=r.title;$('#rbody').innerHTML=html;
   $('#rulesModal').hidden=false;
   var pn=$('#rulesModal .panel');pn.scrollTop=0;
-  try{$('#rclose').focus({preventScroll:true});}catch(_){}
+  try{$('#rclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
 function hideRules(){$('#rulesModal').hidden=true;$('#rules').focus();}
 $('#rules').addEventListener('click',function(){if(!$('#rulesModal').hidden)hideRules();else showRules();});
@@ -2961,7 +3064,7 @@ function showStats(){
   clearTimeout(resetArmed);resetArmed=0;$('#sreset').textContent='Reset stats';
   renderStatsModal();
   $('#statsModal').hidden=false;
-  try{$('#sclose').focus({preventScroll:true});}catch(_){}
+  try{$('#sclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
 function hideStats(){$('#statsModal').hidden=true;$('#statsBtn').focus();}
 $('#statsBtn').addEventListener('click',function(){if(!$('#statsModal').hidden)hideStats();else showStats();});
@@ -3024,7 +3127,7 @@ function showSettings(){
   closeAllModals();
   syncSettingsUI();
   $('#settingsModal').hidden=false;
-  try{$('#setclose').focus({preventScroll:true});}catch(_){}
+  try{$('#setclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
 function hideSettings(){$('#settingsModal').hidden=true;$('#settingsBtn').focus();}
 $('#settingsBtn').addEventListener('click',function(){if(!$('#settingsModal').hidden)hideSettings();else showSettings();});
@@ -3075,22 +3178,36 @@ function setSuitUI(){
   document.querySelectorAll('#suitSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.suits===suits));});
 }
 function syncModeUI(){
-  var map={klondike:'klondike',tri:'tripeaks',spider:'spider',golf:'golf',free:'freecell',yukon:'yukon',pyramid:'pyramid'};
-  $('#game').value=map[mode]||'klondike';
-  $('#drawSeg').hidden=mode!=='klondike';
-  $('#suitSeg').hidden=mode!=='spider';
+  var g=GAMES[mode]||GAMES.klondike;
+  $('#game').value=g.sel;
+  $('#drawSeg').hidden=!g.drawOption;
+  $('#suitSeg').hidden=!g.suitOption;
   setSuitUI();
   board.dataset.mode=mode;
+}
+function buildGameSelect(){
+  var sel=$('#game');
+  sel.innerHTML='';
+  MODE_KEYS.forEach(function(k){
+    var o=document.createElement('option');
+    o.value=GAMES[k].sel;o.textContent=GAMES[k].name;
+    sel.appendChild(o);
+  });
+}
+function modeFromSelect(v){
+  for(var i=0;i<MODE_KEYS.length;i++)if(GAMES[MODE_KEYS[i]].sel===v)return MODE_KEYS[i];
+  return 'klondike';
 }
 document.querySelectorAll('#suitSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     var n=+b.dataset.suits;if(n===suits)return;
-    if(mode==='spider'&&!abandonGuard('suits'+n,'Changing the number of suits'))return;
-    suits=n;setSuitUI();if(mode==='spider')newGame();
+    var sp=!!GAMES[mode].suitOption;
+    if(sp&&!abandonGuard('suits'+n,'Changing the number of suits'))return;
+    suits=n;setSuitUI();if(sp)newGame();
   });
 });
 $('#game').addEventListener('change',function(){
-  var m={klondike:'klondike',tripeaks:'tri',spider:'spider',golf:'golf',freecell:'free',yukon:'yukon',pyramid:'pyramid'}[this.value]||'klondike';
+  var m=modeFromSelect(this.value);
   if(m===mode)return;
   if(!abandonGuard('game-'+m,'Switching games')){syncModeUI();this.blur();return;}
   mode=m;prefs.lastMode=m;savePrefs();
@@ -3139,43 +3256,149 @@ window.addEventListener('resize',function(){
 if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){if(G&&!busy)render({snap:true});});}
 
 /* ---------- boot ---------- */
+/* ---------- Game registry ----------
+   TO ADD A GAME: write its pure rules in the Rules module, its deal/render/hint/input functions beside the
+   others, then add ONE defGame({...}) call below. Nothing else needs editing: the menu, Stats table, rules
+   dialog, save validation, slot layout, card count and win screen all read from the entry.
+   Every variant plugs into the shell through this one interface; the shell never branches on a mode name.
+     key/name/sel   identity, display name, <select> value
+     rules            {title,goal,sections:[[heading,[bullets]]]} shown in the Rules dialog
+     state            save-file shape for Rules.validateState (see its comment)
+     slots            board slot kinds used (see SLOT_KINDS); slotKinds registers new ones
+     cards            how many cards are in play (default 52; Spider uses 104)
+     suitMap(n)       maps decks to suits for the Suits option (Spider)
+     draggable        cards can be picked up (grab cursor)   stockIcon:false hides the recycle icon
+     stuckCheck()     optional loss detection run after every move
+     layout(W,avail)  computes card metrics        render()   places every card
+     deal()           starts a new deal            draw()     stock click / Space (null = no stock)
+     hint()           highlights a good move       auto(id)   double-click / single-click move
+     autoFinish()     plays out a won position     pointerDown(e)   input handler
+     markTargets/pickTarget/drop   drag support (click-only games omit them)
+     hasStock/penalty/stockPos     stock badge and penalty pop position
+     streak, drawOption, suitOption   header widgets this variant uses
+     winText/winStartX/winOrder    victory banner and card cascade
+     resumable(d)     is a saved state still an unfinished deal worth restoring */
+function defGame(def){
+  if(def.slotKinds)for(var k in def.slotKinds)SLOT_KINDS[k]=def.slotKinds[k];
+  GAMES[def.key]=def;MODE_NAMES[def.key]=def.name;if(MODE_KEYS.indexOf(def.key)<0)MODE_KEYS.push(def.key);
+  if(!statsData[def.key])statsData[def.key]=defaultModeStats();
+}
+var STD_WIN='All four suits are stacked from ace to king.';
+function full13(p){return p.length===13;}
+function foundWinX(id){return colX(3+S(id));}
+defGame({key:'klondike',slots:['stock','waste','found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by drawing or shuffling cards.'),name:'Klondike',sel:'klondike',drawOption:true,hasStock:true,
+  layout:layoutKlondike,render:renderKlondike,deal:dealKlondike,draw:drawStock,hint:klondikeHint,auto:klondikeAuto,autoFinish:tableauAutoFinish,
+  pointerDown:pdKlondike,markTargets:markTargetsKlondike,pickTarget:pickTargetKlondike,drop:moveRun,
+  stockPos:stockPosDefault,penalty:function(){return !G.stock.length&&G.waste.length>0;},
+  winText:STD_WIN,winStartX:foundWinX,resumable:function(d){return !d.found.every(full13);},rules:{title:'Klondike rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['Seven columns hold 1 to 7 cards. Only the top card of each column starts face up.','Cards you have not played sit in the stock, top left.']],
+    ['Moving cards',['Build columns downward in alternating colors, for example a red 6 on a black 7.','Drag the top card of a run to move the whole run together.','Only a King, or a run that starts with a King, can go into an empty column.','Foundations start with an Ace and go up in the same suit. You can also move a foundation card back to a column.']],
+    ['The stock',['Click the stock (or press Spacebar) to turn over 1 or 3 cards, depending on the Draw setting.','When the stock runs out, recycling the waste pile costs -100 pts (Draw 1) or -20 pts (Draw 3).']],
+    ['Scoring',['+10 for a card to a foundation, +5 for a waste card to a column, +5 for turning a card face up.','-15 for taking a card back from a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press Spacebar to draw, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{t:'pile?:28',stock:'pile',waste:'pile'}},name:'Tri-Peaks',sel:'tripeaks',hasStock:true,streak:true,
+  layout:layoutTri,render:renderTri,deal:function(){dealTri(shuffledDeck(52));},draw:triDraw,hint:triHint,
+  pointerDown:pdTri,stockPos:function(){return{x:colX(3.75),y:L.deckY};},
+  winText:'All three peaks are cleared.',winStartX:function(id){return colX(1.5+3*(S(id)%3));},
+  resumable:function(d){return d.t.some(function(v){return v>=0;});},rules:{title:'Tri-Peaks rules',goal:'Clear all 28 cards from the three overlapping peaks.',sections:[
+    ['How to play',['Click any uncovered card one rank higher or lower than the waste pile. Kings and Aces wrap around.']],
+    ['The stock',['Click the stock (or press Spacebar) to draw a new card. Stock cannot be recycled.']],
+    ['Scoring',['Streak points: 5, 10, 15... per consecutive play. Clearing a peak earns +100.']],
+    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:true,cards:104,suitMap:spiderMap,state:{cards:104,fields:{tab:'piles:10',stock:'pile',done:'runs:13'}},name:'Spider',sel:'spider',suitOption:true,hasStock:true,
+  layout:layoutSpider,render:renderSpider,deal:dealSpider,draw:spiderDeal,hint:spiderHint,auto:spiderAuto,
+  pointerDown:pdSpider,markTargets:markTargetsSpider,pickTarget:pickSpider,drop:spiderMove,
+  stockPos:stockPosDefault,penalty:function(){return G.stock.length>0;},
+  winText:'All eight runs are complete.',
+  winOrder:function(){var o=[];for(var r=13;r>=1;r--)G.done.forEach(function(run){o.push(run[13-r]);});return o;},
+  winStartX:function(id){for(var j=0;j<G.done.length;j++)if(G.done[j].indexOf(id)>=0)return colX(2+j);return colX(2);},
+  resumable:function(d){return d.done.length<8;},rules:{title:'Spider rules',goal:'Build eight complete runs from King down to Ace, each in a single suit.',sections:[
+    ['The table',['Two decks (104 cards). Ten columns hold 54 cards; 50 remain in the stock.']],
+    ['Moving cards',['Place a card or suited run onto a card one rank higher regardless of suit. Only same-suit descending runs can be dragged together.']],
+    ['The stock',['Click the stock (or press Spacebar) to deal 10 cards onto the columns (-1 pt penalty). Every column must have at least one card first.']],
+    ['Scoring',['Start with 500 points, -1 per move or deal, +100 per completed run.']],
+    ['Shortcuts',['Double-click a card to move it to the best column. Press Spacebar to deal, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{tab:'piles:7',stock:'pile',waste:'pile'}},name:'Golf',sel:'golf',hasStock:true,streak:true,
+  layout:layoutGolf,render:renderGolf,deal:function(){dealGolf(shuffledDeck(52));},draw:golfDraw,hint:golfHint,
+  pointerDown:pdGolf,stockPos:function(){return{x:colX(2.4),y:0};},
+  winText:'The whole tableau is cleared.',winStartX:function(){return colX(3.6);},
+  resumable:function(d){return d.tab.some(function(c){return c.length>0;});},rules:{title:'Golf rules',goal:'Clear all 35 cards from the seven columns.',sections:[
+    ['How to play',['Only the bottom card of each column is available.','Click an available card that is one rank higher or lower than the top card of the waste pile. Suits do not matter.','Kings and Aces do not connect.']],
+    ['The stock',['Click the stock (or press Spacebar) to turn over a new waste card. The stock holds 16 cards and cannot be recycled.']],
+    ['Scoring',['Each card in a row without drawing is worth 5, 10, 15, and so on. Clearing a column earns +50.']],
+    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+  ]}});
+defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:'FreeCell',sel:'freecell',
+  layout:layoutFree,render:renderFree,deal:function(){dealFree(shuffledDeck(52));},hint:freeHint,auto:freeAuto,autoFinish:freeAutoFinish,
+  pointerDown:pdFree,markTargets:markTargetsFree,pickTarget:pickFree,drop:fcMove,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(4+S(id));},
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'FreeCell rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['Eight columns hold all 52 cards face up. Four free cells sit top left; four foundations sit top right.']],
+    ['Moving cards',['Build columns downward in alternating colors. Any card can go into an empty column.','You can drag an ordered run as one move up to (empty free cells + 1) × 2^(empty columns) cards.']],
+    ['Scoring',['+10 for every card sent to a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+  ]}});
+defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by shuffling cards between columns.'),name:'Yukon',sel:'yukon',
+  layout:layoutKlondike,render:renderYukon,deal:function(){dealYukon(shuffledDeck(52));},hint:yukonHint,auto:yukonAuto,autoFinish:tableauAutoFinish,
+  pointerDown:pdKlondike,markTargets:markTargetsKlondike,pickTarget:pickTargetKlondike,drop:moveRun,
+  stockPos:stockPosDefault,winText:STD_WIN,winStartX:foundWinX,
+  resumable:function(d){return !d.found.every(full13);},rules:{title:'Yukon rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
+    ['The table',['All 52 cards are dealt into seven columns with no stock or waste pile.','The first column has 1 face-up card; columns 2 through 7 have 1 to 6 face-down cards topped by 5 face-up cards each.']],
+    ['Moving cards',['Build columns downward in alternating colors (e.g. red 6 on black 7).','Unlike Klondike, you can grab ANY face-up card and move it together with all cards on top of it, even if they are not in sequence.','Only a King (and the cards above it) can move into an empty column.']],
+    ['Scoring',['+10 for each card sent to a foundation, +5 for revealing a face-down card, -15 for pulling a card back from a foundation.']],
+    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press U to undo and H for a hint. Auto-finish appears once every card is face up.']]
+  ]}});
+defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:28',stock:'pile',waste:'pile',removed:'pile'}},name:'Pyramid',sel:'pyramid',hasStock:true,
+  layout:layoutPyramid,render:renderPyramid,deal:function(){dealPyramid(shuffledDeck(52));},draw:pyrDraw,hint:pyrHint,
+  pointerDown:pdPyramid,stockPos:stockPosDefault,
+  penalty:function(){return !G.stock.length&&G.waste.length>0&&(G.recycles||0)<2;},
+  winText:'The entire pyramid is cleared.',winStartX:function(){return colX(3);},
+  resumable:function(d){return d.p.some(function(v){return v>=0;});},rules:{title:'Pyramid rules',goal:'Clear all 28 cards from the 7-row pyramid by pairing cards that add up to 13.',sections:[
+    ['How to play',['Only uncovered cards in the pyramid and the top card of the waste pile are available.','Kings (13) are removed with a single click.','Click two available cards whose ranks sum to 13 (Q+A, J+2, 10+3, 9+4, 8+5, 7+6) to remove both.']],
+    ['The stock',['Click the stock (or press Spacebar) to turn a card onto the waste pile.','You may recycle the waste pile up to 2 times, at a -25 pt penalty per recycle.']],
+    ['Scoring',['+10 per card removed, +50 bonus for clearing a full row, +100 for clearing the pyramid.']],
+    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+  ]}});
+
 loadPrefs();
 loadStats();
 build();
+buildGameSelect();
 buildSettingsGrids();
 
 function start(data){
   try{
-    var d=data&&data.G;
-    var okK=d&&(!d.mode||d.mode==='klondike')&&d.up&&d.found&&!d.found.every(function(p){return p.length===13;});
-    var okT=d&&d.mode==='tri'&&d.t&&d.t.some(function(v){return v>=0;});
-    var okS=d&&d.mode==='spider'&&d.tab&&d.done&&d.done.length<8;
-    var okG=d&&d.mode==='golf'&&d.tab&&d.tab.some(function(c){return c.length>0;});
-    var okF=d&&d.mode==='free'&&d.cells&&d.found&&!d.found.every(function(p){return p.length===13;});
-    var okY=d&&d.mode==='yukon'&&d.tab&&d.found&&!d.found.every(function(p){return p.length===13;});
-    var okP=d&&d.mode==='pyramid'&&d.p&&d.p.some(function(v){return v>=0;});
-    if(okK||okT||okS||okG||okF||okY||okP){
-      mode=d.mode||'klondike';
-      prefs.lastMode=mode;savePrefs();
-      if(okS){suits=d.suits||1;setFaces(spiderMap(suits));}
-      syncModeUI();
-      G=data.G;drawMode=data.drawMode||1;
-      pyrSel=(okP&&data.pyrSel&&typeof data.pyrSel.id==='number')?data.pyrSel:null;
-      if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}
-      else if(typeof data.activeThemeId==='string'&&applyCustomTheme(data.activeThemeId)){}
-      else{pickRandomCustomTheme();}
-      hist.length=0;(Array.isArray(data.hist)?data.hist:[]).forEach(function(h){if(typeof h==='string')hist.push(h);});
-      setDrawUI();render({snap:true});ui();say(DEFAULT_MSG);
-      var canA=(G.mode==='free'&&!won&&fcCanAuto())||(G.mode==='yukon'&&!won&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}))||(G.mode==='klondike'&&!won&&!G.stock.length&&!G.waste.length&&G.tab.every(function(c){return c.every(function(id){return G.up[id];});}));
-      $('#auto').hidden=!canA;
-      return;
+    var sv=migrateSave(data),d=sv&&sv.G,key=d&&(d.mode||'klondike'),g=key&&GAMES[key];
+    if(g){
+      var why=Rules.validateState(g.state,d);
+      if(why){dbg('saved deal rejected: '+why);clearDeal();}
+      else if(g.resumable(d)){
+        mode=key;
+        prefs.lastMode=mode;savePrefs();
+        ensureCards(g.cards||52);
+        if(g.suitOption)suits=d.suits||1;
+        setFaces(g.suitMap?g.suitMap(suits):DEFAULT_SUITS);
+        syncModeUI();
+        G=d;drawMode=sv.drawMode===3?3:1;
+        pyrSel=(key==='pyramid'&&sv.pyrSel&&typeof sv.pyrSel.id==='number')?sv.pyrSel:null;
+        if(prefs.themeId&&prefs.themeId!=='random'&&applyCustomTheme(prefs.themeId)){}
+        else if(typeof sv.activeThemeId==='string'&&applyCustomTheme(sv.activeThemeId)){}
+        else{pickRandomCustomTheme();}
+        hist.length=0;(Array.isArray(sv.hist)?sv.hist:[]).forEach(function(h){if(typeof h==='string')hist.push(h);});
+        setDrawUI();render({snap:true});ui();say(DEFAULT_MSG);
+        $('#auto').hidden=!autoReady();
+        return;
+      }
     }
-  }catch(_){}
+  }catch(err){dbg('start',err);}
   mode=prefs.lastMode||'klondike';
   newGame();
 }
 var hot=window.claude&&window.claude.hot;
-try{if(hot&&hot.snapshot)hot.snapshot(function(){return{G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist.slice(-60)};});}catch(_){}
+try{if(hot&&hot.snapshot)hot.snapshot(function(){return{G:G,drawMode:drawMode,activeThemeId:activeThemeId,pyrSel:pyrSel,hist:hist.slice(-60)};});}catch(err){dbg('ignored',err);}
 if(hot&&hot.ready)hot.ready(function(data){start(data||loadDeal());});else start((hot&&hot.data)||loadDeal());
 window.addEventListener('pagehide',function(){if(G&&!busy&&!won)saveDeal();});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&G&&!busy&&!won)saveDeal();});
