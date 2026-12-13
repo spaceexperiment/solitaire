@@ -20,7 +20,8 @@ const hook = `window.__t={
   getLost:function(){return lostShown;},setLost:function(v){lostShown=v;},
   getMode:function(){return mode;},setMode:function(m){mode=m;},
   setWon:function(v){won=v;},setBusy:function(v){busy=v;},
-  els:els,POS:POS,afterMove:afterMove,setDrawMode:function(n){drawMode=n;}
+  els:els,POS:POS,afterMove:afterMove,setDrawMode:function(n){drawMode=n;},
+  hint:hint,flash:flash,clearHint:clearHint,resetHint:resetHint,render:render
 };\n})();\n</script>`;
 const i = html.lastIndexOf('})();\n</script>');
 html = html.slice(0, i) + hook + html.slice(i + '})();\n</script>'.length);
@@ -163,6 +164,25 @@ setTimeout(() => {
   ok(T.getDrag() !== null, 'height-only resize keeps drag alive');
   w.innerWidth = w.innerWidth + 100; w.dispatchEvent(new w.Event('resize'));
   ok(T.getDrag() === null, 'width resize cancels drag');
+
+  /* ---- hint cycling & directional arrow ---- */
+  T.setMode('klondike'); T.setWon(false); T.setBusy(false); T.resetHint();
+  T.setG({ mode: 'klondike', stock: [], waste: [], found: [[], [], [], []], tab: [[id(0, 1)], [id(1, 1)], [], [], [], [], []], up: Array(52).fill(true), score: 0, moves: 0 });
+  T.render({ snap: true });
+  T.hint();
+  const c1 = w.document.querySelector('.card.hint') && w.document.querySelector('.card.hint').dataset.id;
+  const arrow = w.document.getElementById('hintArrow');
+  ok(w.document.getElementById('msg').textContent === '', 'hint displays arrow/glow without text');
+  ok(!!arrow && arrow.classList.contains('on'), 'flash draws #hintArrow with .on for distinct source and target');
+  ok(/M\d/.test(arrow.querySelector('.hint-line').getAttribute('d') || ''), '#hintArrow path has SVG curve coordinates');
+  T.hint();
+  const c2 = w.document.querySelector('.card.hint') && w.document.querySelector('.card.hint').dataset.id;
+  ok(c1 !== c2, 'second hint click displays a different hint when multiple moves exist');
+  T.hint();
+  const c3 = w.document.querySelector('.card.hint') && w.document.querySelector('.card.hint').dataset.id;
+  ok(c3 === c1, 'third hint click wraps back to the first hint');
+  T.clearHint();
+  ok(!arrow.classList.contains('on') && w.document.querySelectorAll('.hint').length === 0, 'clearHint removes .hint and #hintArrow.on');
 
   console.log(`\n${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
