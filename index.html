@@ -53,15 +53,17 @@ body::before{
 .brand{min-width:0;display:flex;align-items:center}
 .game-picker{
   position:relative;display:inline-flex;align-items:center;gap:9px;
-  padding:4px 10px 4px 11px;border-radius:12px;
+  padding:4px 12px 4px 11px;border-radius:12px;cursor:pointer;
   background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(226,184,106,.22));
   border:1.5px solid rgba(110,78,24,.38);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(0,0,0,.08);
   transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
+  font:800 clamp(1.02rem,2.1vw,1.25rem)/1.2 var(--font-display);letter-spacing:.01em;color:var(--brass-deep);
 }
 .game-picker:hover{
   border-color:rgba(110,78,24,.65);
   background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(226,184,106,.34));
+  color:var(--text);
 }
 .game-picker-badge{
   width:24px;height:28px;border-radius:5px;flex:0 0 auto;
@@ -71,6 +73,7 @@ body::before{
   display:grid;place-items:center;color:var(--ink-red);font-size:13px;line-height:1;
 }
 .game-picker-badge svg{width:13px;height:13px;fill:currentColor;display:block}
+.game-picker-caret{width:11px;height:8px;flex:0 0 auto;margin-left:2px;opacity:.85}
 .action-sep{width:1px;height:22px;background:rgba(0,0,0,.22);margin:0 2px;flex:0 0 auto}
 .stats{display:flex;gap:18px}
 .stat{display:flex;flex-direction:column;min-width:3.1rem}
@@ -89,17 +92,7 @@ body::before{
 .btn.primary:hover:not(:disabled){background:linear-gradient(180deg,#f6d691,#d2aa63)}
 .btn.icon-btn{padding:.46rem .62rem;min-width:36px}
 .btn.icon-btn svg{width:16px;height:16px;display:block}
-.btn:focus,.btn:focus-visible,.seg button:focus,.seg button:focus-visible,#game:focus,#game:focus-visible,.swatch:focus,.swatch:focus-visible,.back-opt:focus,.back-opt:focus-visible{outline:none}
-#game{
-  font:800 clamp(1.02rem,2.1vw,1.25rem)/1.2 var(--font-display);letter-spacing:.01em;color:var(--brass-deep);
-  background-color:transparent;border:0;border-radius:8px;
-  padding:.28rem 1.75rem .28rem .15rem;min-height:32px;cursor:pointer;
-  -webkit-appearance:none;appearance:none;
-  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' fill='none' stroke='%236e4e18' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right .35rem center;background-size:11px 8px;
-}
-#game:hover{color:var(--text)}
-#game option{background:#f7f2e8;color:#1f1912;font:700 .95rem var(--font-ui)}
+.btn:focus,.btn:focus-visible,.seg button:focus,.seg button:focus-visible,.game-picker:focus,.game-picker:focus-visible,.game-opt:focus,.game-opt:focus-visible,.swatch:focus,.swatch:focus-visible,.back-opt:focus,.back-opt:focus-visible{outline:none}
 .seg{display:inline-flex;border:1px solid rgba(0,0,0,.22);border-radius:9px;overflow:hidden}
 .seg button{font:700 .76rem var(--font-ui);letter-spacing:.03em;color:var(--text);background:transparent;border:0;padding:.46rem .74rem;min-height:34px;cursor:pointer}
 .seg button+button{border-left:1px solid rgba(0,0,0,.18)}
@@ -367,14 +360,14 @@ body::before{
 .stats-actions{display:flex;gap:10px;margin-top:1.15rem}
 .stats-actions .btn{flex:1}
 
-/* Sepia UI for Rules, Stats & Settings popups */
-#rulesModal .panel,#statsModal .panel,#settingsModal .panel{
+/* Sepia UI for Games, Rules, Stats & Settings popups */
+#gamesModal .panel,#rulesModal .panel,#statsModal .panel,#settingsModal .panel{
   background:linear-gradient(180deg,#f3e5c8 0%,#e5cfa6 100%);
   border:1.5px solid #8a6b3e;color:#000000;color-scheme:light;
 }
-#rulesModal h2,#statsModal h2,#settingsModal h2,
-#rulesModal h3,#statsModal h3,#settingsModal h3,
-#rulesModal p,#statsModal p,#rulesModal ul,#statsModal ul,
+#gamesModal h2,#rulesModal h2,#statsModal h2,#settingsModal h2,
+#gamesModal h3,#rulesModal h3,#statsModal h3,#settingsModal h3,
+#gamesModal p,#rulesModal p,#statsModal p,#rulesModal ul,#statsModal ul,
 #rulesModal li,#statsModal li,#rulesModal li::marker,
 #statsModal .stats-table th,#statsModal .stats-table td,#statsModal .stats-table td:first-child,
 #settingsModal .setting-label,#settingsModal .setting-sub,#settingsModal .vol-val{
@@ -397,16 +390,27 @@ body::before{
   border-color:#000000;box-shadow:0 0 0 1px #000000;background:rgba(224,184,107,.45);
 }
 #settingsModal .swatch-box{border-color:rgba(0,0,0,.25)}
-#rulesModal .btn,#statsModal .btn,#settingsModal .btn{
+#gamesModal .btn,#rulesModal .btn,#statsModal .btn,#settingsModal .btn{
   color:#000000;border-color:rgba(0,0,0,.35);background:rgba(0,0,0,.07);
 }
-#rulesModal .btn:hover:not(:disabled),#statsModal .btn:hover:not(:disabled),#settingsModal .btn:hover:not(:disabled){background:rgba(0,0,0,.15)}
-#rulesModal .btn.primary,#statsModal .btn.primary,#settingsModal .btn.primary{
+#gamesModal .btn:hover:not(:disabled),#rulesModal .btn:hover:not(:disabled),#statsModal .btn:hover:not(:disabled),#settingsModal .btn:hover:not(:disabled){background:rgba(0,0,0,.15)}
+#gamesModal .btn.primary,#rulesModal .btn.primary,#statsModal .btn.primary,#settingsModal .btn.primary{
   background:linear-gradient(180deg,#e0b86b,#c19442);color:#000000;border-color:#8a6b3e;
 }
-#rulesModal .btn.primary:hover:not(:disabled),#statsModal .btn.primary:hover:not(:disabled),#settingsModal .btn.primary:hover:not(:disabled){
+#gamesModal .btn.primary:hover:not(:disabled),#rulesModal .btn.primary:hover:not(:disabled),#statsModal .btn.primary:hover:not(:disabled),#settingsModal .btn.primary:hover:not(:disabled){
   background:linear-gradient(180deg,#eac67f,#cca04e);
 }
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.game-family{grid-column:1/-1;font:700 .66rem/1.2 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:#6e4e18;margin:2px 0 0}
+.game-sep{grid-column:1/-1;border:none;border-top:1px solid rgba(110,76,40,.32);margin:4px 0;width:100%}
+.game-opt{
+  border:1.5px solid rgba(0,0,0,.28);border-radius:10px;padding:10px 12px;cursor:pointer;
+  background:rgba(0,0,0,.07);color:#000000;text-align:center;
+  font:700 .9rem/1.2 var(--font-display);transition:border-color .15s,background .15s,transform .12s;
+}
+.game-opt:hover{border-color:#000000;transform:translateY(-1px)}
+.game-opt[aria-pressed="true"]{border-color:#000000;box-shadow:0 0 0 1px #000000;background:rgba(224,184,107,.5)}
+.games-warn{margin:0 0 10px;padding:7px 11px;border-radius:8px;background:rgba(255,232,194,.92);border:1px solid rgba(195,110,20,.55);color:#7a2e00;font:700 .8rem/1.35 var(--font-ui)}
 
 /* Volume slider & prompt modals */
 .vol-wrap{display:flex;align-items:center;gap:10px;min-width:155px}
@@ -475,22 +479,11 @@ body::before{
 <div class="app">
   <header class="bar">
     <div class="brand">
-      <div class="game-picker">
+      <button type="button" class="game-picker" id="gameBtn" aria-label="Choose game" aria-haspopup="dialog">
         <span class="game-picker-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s0"/></svg></span>
-        <select id="game" aria-label="Game type">
-          <option value="klondike">Klondike</option>
-          <option value="tripeaks">Tri-Peaks</option>
-          <option value="spider">Spider</option>
-          <option value="golf">Golf</option>
-          <option value="freecell">FreeCell</option>
-          <option value="yukon">Yukon</option>
-          <option value="pyramid">Pyramid</option>
-          <option value="bakers">Baker's Game</option>
-          <option value="canfield">Canfield</option>
-          <option value="fortythieves">Forty Thieves</option>
-          <option value="scorpion">Scorpion</option>
-        </select>
-      </div>
+        <span id="gameName">Klondike</span>
+        <svg class="game-picker-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
     </div>
     <div class="stats" aria-label="Game statistics">
       <div class="stat"><span>Score</span><b id="score">0</b></div>
@@ -536,6 +529,15 @@ body::before{
 </div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="modal" id="gamesModal" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="gtitle">
+    <h2 id="gtitle">Choose Game</h2>
+    <p id="gamesWarn" class="games-warn" hidden></p>
+    <div class="game-grid" id="gamesGrid"></div>
+    <button class="btn primary close-btn" id="gclose" type="button">Close</button>
+  </div>
+</div>
 
 <div class="modal" id="rulesModal" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="rtitle">
@@ -3878,8 +3880,8 @@ document.addEventListener('fullscreenchange',syncFullscreenIcon);
 document.addEventListener('webkitfullscreenchange',syncFullscreenIcon);
 
 
-function anyModalOpen(){return !$('#rulesModal').hidden||!$('#statsModal').hidden||!$('#settingsModal').hidden||!$('#loseModal').hidden;}
-function closeAllModals(){$('#rulesModal').hidden=true;$('#statsModal').hidden=true;$('#settingsModal').hidden=true;$('#loseModal').hidden=true;}
+function anyModalOpen(){return !$('#gamesModal').hidden||!$('#rulesModal').hidden||!$('#statsModal').hidden||!$('#settingsModal').hidden||!$('#loseModal').hidden;}
+function closeAllModals(){$('#gamesModal').hidden=true;$('#rulesModal').hidden=true;$('#statsModal').hidden=true;$('#settingsModal').hidden=true;$('#loseModal').hidden=true;}
 
 function showRules(){
   closeAllModals();
@@ -4021,27 +4023,67 @@ $('#themeGrid').addEventListener('click',function(e){
 function setSuitUI(){
   document.querySelectorAll('#suitSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.suits===suits));});
 }
+var GAME_FAMILIES=[
+  {label:'Klondike & Builders',keys:['klondike','yukon','canfield','forty']},
+  {label:'FreeCell',keys:['free','bakers']},
+  {label:'Spider',keys:['spider','scorpion']},
+  {label:'Golf & Pairing',keys:['tri','golf','blackhole','pyramid']}
+];
 function syncModeUI(){
   var g=GAMES[mode]||GAMES.klondike;
-  $('#game').value=g.sel;
+  $('#gameName').textContent=g.name;
   $('#drawSeg').hidden=!g.drawOption;
   $('#suitSeg').hidden=!g.suitOption;
   setSuitUI();
   board.dataset.mode=mode;
-}
-function buildGameSelect(){
-  var sel=$('#game');
-  sel.innerHTML='';
-  MODE_KEYS.forEach(function(k){
-    var o=document.createElement('option');
-    o.value=GAMES[k].sel;o.textContent=GAMES[k].name;
-    sel.appendChild(o);
+  document.querySelectorAll('#gamesGrid .game-opt').forEach(function(b){
+    b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
   });
 }
-function modeFromSelect(v){
-  for(var i=0;i<MODE_KEYS.length;i++)if(GAMES[MODE_KEYS[i]].sel===v)return MODE_KEYS[i];
-  return 'klondike';
+function buildGameSelect(){
+  var grid=$('#gamesGrid');if(!grid)return;
+  var seen={},groups=[];
+  GAME_FAMILIES.forEach(function(fam){
+    var ks=fam.keys.filter(function(k){if(GAMES[k]){seen[k]=1;return true;}return false;});
+    if(ks.length)groups.push({label:fam.label,keys:ks});
+  });
+  var extra=MODE_KEYS.filter(function(k){return !seen[k];});
+  if(extra.length)groups.push({label:'Other',keys:extra});
+  var html='';
+  groups.forEach(function(grp,idx){
+    if(idx>0)html+='<hr class="game-sep">';
+    html+='<div class="game-family">'+grp.label+'</div>';
+    html+=grp.keys.map(function(k){
+      return '<button type="button" class="game-opt" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'">'+GAMES[k].name+'</button>';
+    }).join('');
+  });
+  grid.innerHTML=html;
 }
+function showGames(){
+  closeAllModals();
+  $('#gamesWarn').hidden=true;$('#gamesWarn').textContent='';
+  syncModeUI();
+  $('#gamesModal').hidden=false;
+  try{$('#gclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
+}
+function hideGames(){$('#gamesModal').hidden=true;$('#gameBtn').focus();}
+$('#gameBtn').addEventListener('click',function(){if(!$('#gamesModal').hidden)hideGames();else showGames();});
+$('#gclose').addEventListener('click',hideGames);
+$('#gamesModal').addEventListener('click',function(e){if(e.target===this)hideGames();});
+$('#gamesGrid').addEventListener('click',function(e){
+  var btn=e.target.closest('.game-opt');if(!btn)return;
+  var m=btn.dataset.mode;
+  if(!m||!GAMES[m])return;
+  if(m===mode){hideGames();return;}
+  if(!abandonGuard('game-'+m,'Switching games')){
+    $('#gamesWarn').textContent=$('#msg').textContent;
+    $('#gamesWarn').hidden=false;
+    return;
+  }
+  $('#gamesModal').hidden=true;
+  mode=m;prefs.lastMode=m;savePrefs();
+  newGame();
+});
 document.querySelectorAll('#suitSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     var n=+b.dataset.suits;if(n===suits)return;
@@ -4049,13 +4091,6 @@ document.querySelectorAll('#suitSeg button').forEach(function(b){
     if(sp&&!abandonGuard('suits'+n,'Changing the number of suits'))return;
     suits=n;setSuitUI();if(sp)newGame();
   });
-});
-$('#game').addEventListener('change',function(){
-  var m=modeFromSelect(this.value);
-  if(m===mode)return;
-  if(!abandonGuard('game-'+m,'Switching games')){syncModeUI();this.blur();return;}
-  mode=m;prefs.lastMode=m;savePrefs();
-  newGame();this.blur();
 });
 function setDrawUI(){
   document.querySelectorAll('#drawSeg button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.draw===drawMode));});
