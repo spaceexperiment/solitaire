@@ -20,6 +20,7 @@
 }
 *{box-sizing:border-box;scrollbar-width:none;-ms-overflow-style:none}
 *::-webkit-scrollbar{display:none;width:0;height:0}
+html,body{overscroll-behavior-y:contain}
 body{
   margin:0;
   background-color:var(--felt-deep);
@@ -357,9 +358,9 @@ body::before{
 }
 .win .tally{display:flex;justify-content:center;gap:22px;margin-bottom:1.1rem}
 
-.modal{position:fixed;inset:0;z-index:7000;display:grid;place-items:center;padding:16px;background:rgba(10,6,3,.65);overflow-y:auto}
+.modal{position:fixed;inset:0;z-index:7000;display:grid;place-items:center;padding:16px;background:rgba(10,6,3,.65);overflow-y:auto;-webkit-overflow-scrolling:touch}
 .modal .panel{
-  width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto;padding:22px 22px 18px;border-radius:18px;
+  width:100%;max-width:560px;max-height:calc(100dvh - 32px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 22px 18px;border-radius:18px;
   background:linear-gradient(180deg,var(--walnut-2),var(--walnut));border:1px solid rgba(226,184,106,.5);
   box-shadow:0 24px 60px rgba(0,0,0,.6);text-align:left;
 }
@@ -474,12 +475,41 @@ body::before{
 .back-mini{width:38px;height:52px;border-radius:5px;border:1px solid #000;position:relative;overflow:hidden}
 .back-mini svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-#fx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4000;display:none}
+#fx{position:fixed;inset:0;width:100vw;height:100dvh;pointer-events:none;z-index:4000;display:none}
+
+.board.compact-cards .card .idx.br,
+.board.compact-cards .card:not(.court) .art{display:none}
+.board.compact-cards .card .idx{left:10%;top:6%;width:auto}
+.board.compact-cards .card .idx b{font-size:3.1em}
+.board.compact-cards .card .idx svg{width:1.75em;height:1.75em}
 
 @media (max-width:560px){
-  .stats{gap:14px}
+  body{
+    padding-top:max(8px,env(safe-area-inset-top,0px));
+    padding-bottom:max(14px,env(safe-area-inset-bottom,0px));
+    padding-left:max(8px,env(safe-area-inset-left,0px));
+    padding-right:max(8px,env(safe-area-inset-right,0px));
+  }
+  .bar{padding:8px 10px;gap:7px 10px;border-radius:12px}
+  .game-picker{padding:4px 9px;gap:7px}
+  .game-picker-badge{width:20px;height:24px;font-size:11px}
+  .stats{gap:10px}
+  .stat{min-width:2.5rem}
+  .stat b{font-size:1.12rem}
+  .actions{width:100%;gap:5px}
+  .action-sep{display:none}
+  .btn{padding:.36rem .56rem;font-size:.72rem;min-height:36px}
+  .btn.icon-btn{padding:.36rem .5rem;min-width:36px}
+  .seg button{padding:.36rem .54rem;font-size:.7rem;min-height:34px}
+  .status{margin:6px 2px 4px;min-height:1.8rem}
   .idx b{font-size:2.8em}
   .back-grid{grid-template-columns:repeat(2,1fr)}
+  .modal{align-items:end;padding:0}
+  .modal .panel{
+    max-width:100%;max-height:88dvh;border-radius:18px 18px 0 0;
+    padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));
+  }
+  .game-opt,.modal .btn{min-height:44px}
 }
 </style>
 </head><body>
@@ -1309,6 +1339,7 @@ var prefs={
   lastMode:'klondike'
 };
 function loadPrefs(){
+  var hasSingleClick=false;
   try{
     var raw=localStorage.getItem(LS_PREFS);
     if(raw){
@@ -1316,11 +1347,12 @@ function loadPrefs(){
       if(typeof p.volume==='number'&&p.volume>=0&&p.volume<=100)prefs.volume=Math.round(p.volume);
       else if(typeof p.audio==='boolean')prefs.volume=p.audio?75:0;
       if(typeof p.autoPrompt==='boolean')prefs.autoPrompt=p.autoPrompt;
-      if(typeof p.singleClick==='boolean')prefs.singleClick=p.singleClick;
+      if(typeof p.singleClick==='boolean'){prefs.singleClick=p.singleClick;hasSingleClick=true;}
       if(typeof p.themeId==='string')prefs.themeId=p.themeId;
       if(MODE_NAMES[p.lastMode])prefs.lastMode=p.lastMode;
     }
   }catch(err){dbg('ignored',err);}
+  if(!hasSingleClick&&window.matchMedia&&window.matchMedia('(pointer: coarse)').matches)prefs.singleClick=true;
 }
 function savePrefs(){
   try{localStorage.setItem(LS_PREFS,JSON.stringify(prefs));}catch(err){dbg('savePrefs',err);}
@@ -1728,7 +1760,7 @@ function build(){
 function colX(c){return L.off+c*(L.cw+L.gap);}
 var _mCw=0,_mCh=0,_mBh=0;
 function setBoardMetrics(cw,ch,bh){
-  if(_mCw!==cw){_mCw=cw;board.style.setProperty('--cw',cw+'px');}
+  if(_mCw!==cw){_mCw=cw;board.style.setProperty('--cw',cw+'px');board.classList.toggle('compact-cards',cw<44);}
   if(_mCh!==ch){_mCh=ch;board.style.setProperty('--ch',ch+'px');}
   if(_mBh!==bh){_mBh=bh;board.style.height=bh+'px';}
 }
@@ -4377,7 +4409,7 @@ function pickTargetKlondike(d){
 }
 function beginDrag(e,id,loc,ids){
   e.preventDefault();
-  drag={id:id,loc:loc,ids:ids,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,pid:e.pointerId};
+  drag={id:id,loc:loc,ids:ids,sx:e.clientX,sy:e.clientY,dx:0,dy:0,moved:false,isTouch:e.pointerType==='touch',pid:e.pointerId};
   try{board.setPointerCapture(e.pointerId);}catch(err){dbg('setPointerCapture',err);}
 }
 /* One pointerdown handler per variant (click-only games never start a drag). */
@@ -4474,7 +4506,7 @@ board.addEventListener('pointermove',function(e){
   var dx=e.clientX-drag.sx,dy=e.clientY-drag.sy;
   var now=performance.now();
   if(!drag.moved){
-    if(Math.hypot(dx,dy)<5)return;
+    if(Math.hypot(dx,dy)<(drag.isTouch?9:5))return;
     drag.moved=true;
     drag.lx=e.clientX;drag.lt=now;drag.tilt=0;
     drag.ids.forEach(function(id,i){els[id].classList.add('dragging');els[id].style.zIndex=2000+i;els[id]._z=2000+i;});
@@ -4485,7 +4517,7 @@ board.addEventListener('pointermove',function(e){
   var targetTilt=Math.max(-6.5,Math.min(6.5,vx*4.5));
   drag.tilt=(drag.tilt||0)*0.62+targetTilt*0.38;
   drag.lx=e.clientX;drag.lt=now;
-  drag.dx=dx;drag.dy=dy;
+  drag.dx=dx;drag.dy=dy-(drag.isTouch?20:0);
   applyDragTransform(drag);
   clearTimeout(drag.decayT);
   cancelAnimationFrame(drag.decayRaf);
