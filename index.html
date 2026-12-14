@@ -423,10 +423,12 @@ body::before{
 .game-family{grid-column:1/-1;font:700 .66rem/1.2 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:#6e4e18;margin:2px 0 0}
 .game-sep{grid-column:1/-1;border:none;border-top:1px solid rgba(110,76,40,.32);margin:4px 0;width:100%}
 .game-opt{
-  border:1.5px solid rgba(0,0,0,.28);border-radius:10px;padding:10px 12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  border:1.5px solid rgba(0,0,0,.28);border-radius:10px;padding:9px 10px;cursor:pointer;
   background:rgba(0,0,0,.07);color:#000000;text-align:center;
   font:700 .9rem/1.2 var(--font-display);transition:border-color .15s,background .15s,transform .12s;
 }
+.game-diff{font:600 .66rem/1.2 var(--font-ui);color:rgba(0,0,0,.64);letter-spacing:.01em}
 .game-opt:hover{border-color:#000000;transform:translateY(-1px)}
 .game-opt[aria-pressed="true"]{border-color:#000000;box-shadow:0 0 0 1px #000000;background:rgba(224,184,107,.5)}
 .games-warn{margin:0 0 10px;padding:7px 11px;border-radius:8px;background:rgba(255,232,194,.92);border:1px solid rgba(195,110,20,.55);color:#7a2e00;font:700 .8rem/1.35 var(--font-ui)}
@@ -4943,7 +4945,8 @@ function buildGameSelect(){
     if(idx>0)html+='<hr class="game-sep">';
     html+='<div class="game-family">'+grp.label+'</div>';
     html+=grp.keys.map(function(k){
-      return '<button type="button" class="game-opt" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'">'+GAMES[k].name+'</button>';
+      var g=GAMES[k],diff=g.difficulty?'<span class="game-diff">'+g.difficulty+'</span>':'';
+      return '<button type="button" class="game-opt" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'"><span class="game-title">'+g.name+'</span>'+diff+'</button>';
     }).join('');
   });
   grid.innerHTML=html;
@@ -5054,7 +5057,7 @@ function defGame(def){
 var STD_WIN='All four suits are stacked from ace to king.';
 function full13(p){return p.length===13;}
 function foundWinX(id){return colX(3+S(id));}
-defGame({key:'klondike',slots:['stock','waste','found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by drawing or shuffling cards.'),name:'Klondike',sel:'klondike',drawOption:true,hasStock:true,
+defGame({key:'klondike',slots:['stock','waste','found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by drawing or shuffling cards.'),name:'Klondike',difficulty:'Medium / Hard',sel:'klondike',drawOption:true,hasStock:true,
   layout:layoutKlondike,render:renderKlondike,deal:dealKlondike,draw:drawStock,hint:klondikeHint,auto:klondikeAuto,autoFinish:tableauAutoFinish,
   pointerDown:pdKlondike,markTargets:markTargetsKlondike,pickTarget:pickTargetKlondike,drop:moveRun,
   stockPos:stockPosDefault,penalty:function(){return !G.stock.length&&G.waste.length>0;},
@@ -5065,7 +5068,7 @@ defGame({key:'klondike',slots:['stock','waste','found','tab'],draggable:true,sta
     ['Scoring',['+10 for a card to a foundation, +5 for a waste card to a column, +5 for turning a card face up.','-15 for taking a card back from a foundation.']],
     ['Shortcuts',['Double-click a card to send it to the best place for it.','Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{t:'pile?:28',stock:'pile',waste:'pile'}},name:'Tri-Peaks',sel:'tripeaks',hasStock:true,streak:true,
+defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{t:'pile?:28',stock:'pile',waste:'pile'}},name:'Tri-Peaks',difficulty:'Easy',sel:'tripeaks',hasStock:true,streak:true,
   layout:layoutTri,render:renderTri,deal:function(){dealTri(shuffledDeck(52));},draw:triDraw,hint:triHint,
   pointerDown:pdTri,stockPos:function(){return{x:colX(3.75),y:L.deckY};},
   winText:'All three peaks are cleared.',winStartX:function(id){return colX(1.5+3*(S(id)%3));},
@@ -5075,7 +5078,7 @@ defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,field
     ['Scoring',['Streak points: 5, 10, 15... per consecutive play. Clearing a peak earns +100.']],
     ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:true,cards:104,suitMap:spiderMap,state:{cards:104,fields:{tab:'piles:10',stock:'pile',done:'runs:13'}},name:'Spider',sel:'spider',suitOption:true,hasStock:true,
+defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:true,cards:104,suitMap:spiderMap,state:{cards:104,fields:{tab:'piles:10',stock:'pile',done:'runs:13'}},name:'Spider',difficulty:'Easy / Medium / Hard',sel:'spider',suitOption:true,hasStock:true,
   layout:layoutSpider,render:renderSpider,deal:dealSpider,draw:spiderDeal,hint:spiderHint,auto:spiderAuto,
   pointerDown:pdSpider,markTargets:markTargetsSpider,pickTarget:pickSpider,drop:spiderMove,
   stockPos:stockPosDefault,penalty:function(){return G.stock.length>0;},
@@ -5089,7 +5092,7 @@ defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:
     ['Scoring',['Start with 500 points, -1 per move or deal, +100 per completed run.']],
     ['Shortcuts',['Double-click a card to move it to the best column. Press Spacebar to deal, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{tab:'piles:7',stock:'pile',waste:'pile'}},name:'Golf',sel:'golf',hasStock:true,streak:true,
+defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{tab:'piles:7',stock:'pile',waste:'pile'}},name:'Golf',difficulty:'Hard',sel:'golf',hasStock:true,streak:true,
   layout:layoutGolf,render:renderGolf,deal:function(){dealGolf(shuffledDeck(52));},draw:golfDraw,hint:golfHint,
   pointerDown:pdGolf,stockPos:function(){return{x:colX(2.4),y:0};},
   winText:'The whole tableau is cleared.',winStartX:function(){return colX(3.6);},
@@ -5099,7 +5102,7 @@ defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fiel
     ['Scoring',['Each card in a row without drawing is worth 5, 10, 15, and so on. Clearing a column earns +50.']],
     ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:'FreeCell',sel:'freecell',
+defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:'FreeCell',difficulty:'Easy',sel:'freecell',
   layout:layoutFree,render:renderFree,deal:function(){dealFree(shuffledDeck(52));},hint:freeHint,auto:freeAuto,autoFinish:freeAutoFinish,
   pointerDown:pdFree,markTargets:markTargetsFree,pickTarget:pickFree,drop:fcMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(4+S(id));},
@@ -5109,7 +5112,7 @@ defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:5
     ['Scoring',['+10 for every card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by shuffling cards between columns.'),name:'Yukon',sel:'yukon',
+defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by shuffling cards between columns.'),name:'Yukon',difficulty:'Medium',sel:'yukon',
   layout:layoutKlondike,render:renderYukon,deal:function(){dealYukon(shuffledDeck(52));},hint:yukonHint,auto:yukonAuto,autoFinish:tableauAutoFinish,
   pointerDown:pdKlondike,markTargets:markTargetsKlondike,pickTarget:pickTargetKlondike,drop:moveRun,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:foundWinX,
@@ -5119,7 +5122,7 @@ defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields
     ['Scoring',['+10 for each card sent to a foundation, +5 for revealing a face-down card, -15 for pulling a card back from a foundation.']],
     ['Shortcuts',['Double-click a card to send it to the best place for it.','Press U to undo and H for a hint. Auto-finish appears once every card is face up.']]
   ]}});
-defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:28',stock:'pile',waste:'pile',removed:'pile'}},name:'Pyramid',sel:'pyramid',hasStock:true,
+defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:28',stock:'pile',waste:'pile',removed:'pile'}},name:'Pyramid',difficulty:'Hard',sel:'pyramid',hasStock:true,
   layout:layoutPyramid,render:renderPyramid,deal:function(){dealPyramid(shuffledDeck(52));},draw:pyrDraw,hint:pyrHint,
   pointerDown:pdPyramid,stockPos:stockPosDefault,
   penalty:function(){return !G.stock.length&&G.waste.length>0&&(G.recycles||0)<2;},
@@ -5130,7 +5133,7 @@ defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:
     ['Scoring',['+10 per card removed, +50 bonus for clearing a full row, +100 for clearing the pyramid.']],
     ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'bakers',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:"Baker's Game",sel:'bakers',
+defGame({key:'bakers',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:"Baker's Game",difficulty:'Medium',sel:'bakers',
   layout:layoutFree,render:renderFree,deal:function(){dealBakers(shuffledDeck(52));},hint:bakersHint,auto:bakersAuto,autoFinish:freeAutoFinish,
   pointerDown:pdBakers,markTargets:markTargetsBakers,pickTarget:pickBakers,drop:fcMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(4+S(id));},
@@ -5140,7 +5143,7 @@ defGame({key:'bakers',slots:['found','fcell','ftab'],draggable:true,state:{cards
     ['Scoring',['+10 for every card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'canfield',slots:['stock','waste','cfound','reserve','cftab'],slotKinds:{cfound:{n:4},reserve:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.22);letter-spacing:.04em">RES</span>';}},cftab:{n:4}},draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',reserve:'pile',tab:'piles:4'}},name:'Canfield',sel:'canfield',drawOption:true,hasStock:true,
+defGame({key:'canfield',slots:['stock','waste','cfound','reserve','cftab'],slotKinds:{cfound:{n:4},reserve:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.22);letter-spacing:.04em">RES</span>';}},cftab:{n:4}},draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',reserve:'pile',tab:'piles:4'}},name:'Canfield',difficulty:'Medium / Hard',sel:'canfield',drawOption:true,hasStock:true,
   layout:layoutKlondike,render:renderCanfield,deal:function(){dealCanfield(shuffledDeck(52));},draw:cfDraw,hint:cfHint,auto:cfAuto,autoFinish:cfAutoFinish,
   pointerDown:pdCanfield,markTargets:markTargetsCanfield,pickTarget:pickTargetCanfield,drop:cfMove,
   stockPos:stockPosDefault,winText:'All four foundations are complete.',
@@ -5153,7 +5156,7 @@ defGame({key:'canfield',slots:['stock','waste','cfound','reserve','cftab'],slotK
     ['Scoring',['+10 per card to a foundation, +5 from waste or reserve to a column, -15 from a foundation back to a column.']],
     ['Shortcuts',['Double-click a card to send it to the best place. Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,draggable:true,cards:104,state:{cards:104,fields:{stock:'pile',waste:'pile',found:'piles:8',tab:'piles:10'}},name:'Forty Thieves',sel:'fortythieves',hasStock:true,
+defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,draggable:true,cards:104,state:{cards:104,fields:{stock:'pile',waste:'pile',found:'piles:8',tab:'piles:10'}},name:'Forty Thieves',difficulty:'Hard',sel:'fortythieves',hasStock:true,
   layout:layoutSpider,render:renderForty,deal:dealForty,draw:ftDraw,hint:ftHint,auto:ftAuto,autoFinish:ftAutoFinish,
   pointerDown:pdForty,markTargets:markTargetsForty,pickTarget:pickTargetForty,drop:ftMove,
   stockPos:stockPosDefault,winText:'All eight foundations are stacked from ace to king.',
@@ -5166,7 +5169,7 @@ defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,dra
     ['Scoring',['+10 per card to a foundation, +5 from waste to a column, -15 from a foundation back to a column.']],
     ['Shortcuts',['Double-click a card to send it to the best place. Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:true,state:{cards:52,fields:{stock:'pile',tab:'piles:7',done:'runs:13'}},name:'Scorpion',sel:'scorpion',hasStock:true,
+defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:true,state:{cards:52,fields:{stock:'pile',tab:'piles:7',done:'runs:13'}},name:'Scorpion',difficulty:'Hard',sel:'scorpion',hasStock:true,
   layout:layoutKlondike,render:renderScorpion,deal:function(){dealScorpion(shuffledDeck(52));},draw:scDraw,hint:scHint,auto:scAuto,
   pointerDown:pdScorpion,markTargets:markTargetsScorpion,pickTarget:pickTargetScorpion,drop:scMove,
   stockPos:stockPosDefault,winText:'All four suits are completed from king down to ace.',
@@ -5179,7 +5182,7 @@ defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:
     ['Scoring',['+100 per completed King-to-Ace run, +5 for turning a face-down card up.']],
     ['Shortcuts',['Double-click a card to move it to a valid column. Press Spacebar to deal the reserve, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.2);letter-spacing:.05em">HOLE</span>';}}},state:{cards:52,fields:{fans:'piles:17',hole:'pile'}},name:'Black Hole',sel:'blackhole',
+defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.2);letter-spacing:.05em">HOLE</span>';}}},state:{cards:52,fields:{fans:'piles:17',hole:'pile'}},name:'Black Hole',difficulty:'Medium',sel:'blackhole',
   layout:layoutBlackHole,render:renderBlackHole,deal:function(){dealBlackHole(shuffledDeck(52));},hint:bhHint,
   pointerDown:pdBlackHole,stockPos:stockPosDefault,
   winText:'All 51 cards vanished into the Black Hole.',winOrder:function(){return G.hole.slice().reverse();},winStartX:function(){return colX(2);},
@@ -5189,7 +5192,7 @@ defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){r
     ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']],
     ['Shortcuts',['Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},name:'Russian Solitaire',sel:'russian',
+defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},name:'Russian Solitaire',difficulty:'Hard',sel:'russian',
   layout:layoutKlondike,render:renderYukon,deal:function(){dealRussian(shuffledDeck(52));},hint:rsHint,auto:rsAuto,autoFinish:tableauAutoFinish,
   pointerDown:pdKlondike,markTargets:markTargetsRussian,pickTarget:pickTargetRussian,drop:moveRun,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:foundWinX,
@@ -5199,7 +5202,7 @@ defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fiel
     ['Scoring',['+10 per card to a foundation, +5 for revealing a face-down card, -15 from a foundation back to a column.']],
     ['Shortcuts',['Double-click a card to send it to the best place. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},draggable:true,state:{cards:52,fields:{cells:'pile?:8',found:'piles:4',tab:'piles:8'}},name:'Eight Off',sel:'eightoff',
+defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},draggable:true,state:{cards:52,fields:{cells:'pile?:8',found:'piles:4',tab:'piles:8'}},name:'Eight Off',difficulty:'Medium',sel:'eightoff',
   layout:layoutEightOff,render:renderEightOff,deal:function(){dealEightOff(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
   pointerDown:pdEo,markTargets:markTargetsEo,pickTarget:pickTargetEo,drop:eoMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(2+S(id));},
@@ -5209,7 +5212,7 @@ defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},d
     ['Scoring',['+10 for every card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:10'}},name:'Seahaven Towers',sel:'seahaven',
+defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:10'}},name:'Seahaven Towers',difficulty:'Medium',sel:'seahaven',
   layout:layoutSpider,render:renderSeahaven,deal:function(){dealSeahaven(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
   pointerDown:pdEo,markTargets:markTargetsEo,pickTarget:pickTargetEo,drop:eoMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(6+S(id));},
@@ -5219,7 +5222,7 @@ defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{car
     ['Scoring',['+10 for every card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},bfoundDown:{n:4,html:function(){return '<span class="k">K</span>';}},btab:{n:13}},draggable:true,state:{cards:52,fields:{foundUp:'piles:4',foundDown:'piles:4',tab:'piles:13'}},name:'Bisley',sel:'bisley',
+defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},bfoundDown:{n:4,html:function(){return '<span class="k">K</span>';}},btab:{n:13}},draggable:true,state:{cards:52,fields:{foundUp:'piles:4',foundDown:'piles:4',tab:'piles:13'}},name:'Bisley',difficulty:'Medium',sel:'bisley',
   layout:layoutBisley,render:renderBisley,deal:function(){dealBisley(shuffledDeck(52));},hint:bisHint,auto:bisAuto,
   pointerDown:pdBisley,markTargets:markTargetsBisley,pickTarget:pickTargetBisley,drop:bisMove,
   stockPos:stockPosDefault,winText:'All four suits met in the middle.',winStartX:function(id){return colX(S(id));},
@@ -5229,7 +5232,7 @@ defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp
     ['Scoring',['+10 per card sent to a foundation, +100 bonus for clearing the table.']],
     ['Shortcuts',['Double-click a card to send it to a foundation or column. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:true,state:{cards:52,fields:{found:'piles:4',tab:'piles:8'}},name:'Beleaguered Castle',sel:'castle',
+defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:true,state:{cards:52,fields:{found:'piles:4',tab:'piles:8'}},name:'Beleaguered Castle',difficulty:'Medium',sel:'castle',
   layout:layoutCastle,render:renderCastle,deal:function(){dealCastle(shuffledDeck(52));},hint:casHint,auto:casAuto,autoFinish:casAutoFinish,
   pointerDown:pdCastle,markTargets:markTargetsCastle,pickTarget:pickTargetCastle,drop:casMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(){return L.centerX;},
@@ -5239,7 +5242,7 @@ defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:tr
     ['Scoring',['+10 per card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation or row. Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fields:{found:'piles:4',fans:'piles:18'}},name:'La Belle Lucie',sel:'belle',hasStock:true,stockCount:function(){return G.redeals||0;},
+defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fields:{found:'piles:4',fans:'piles:18'}},name:'La Belle Lucie',difficulty:'Hard',sel:'belle',hasStock:true,stockCount:function(){return G.redeals||0;},
   layout:layoutBelle,render:renderBelle,deal:function(){dealBelle(shuffledDeck(52));},draw:belleRedeal,hint:belleHint,auto:belleAuto,
   pointerDown:pdBelle,markTargets:markTargetsBelle,pickTarget:pickTargetBelle,drop:belleMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(2+S(id));},
@@ -5250,7 +5253,7 @@ defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fiel
     ['Scoring',['+10 per card sent to a foundation.']],
     ['Shortcuts',['Double-click a card to send it to a foundation or fan. Press Spacebar to redeal, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:false,state:{cards:52,fields:{stock:'pile',discard:'pile',tab:'piles:4'}},name:'Aces Up',sel:'acesup',hasStock:true,
+defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:false,state:{cards:52,fields:{stock:'pile',discard:'pile',tab:'piles:4'}},name:'Aces Up',difficulty:'Hard',sel:'acesup',hasStock:true,
   layout:layoutAcesUp,render:renderAcesUp,deal:function(){dealAcesUp(shuffledDeck(52));},draw:auDeal,hint:auHint,
   pointerDown:pdAcesUp,stockPos:stockPosDefault,
   winText:'Only the four Aces remain!',winStartX:function(id){return colX(1+S(id));},
@@ -5260,7 +5263,7 @@ defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:fa
     ['Scoring',['+10 per card discarded, +100 bonus for leaving only the four Aces.']],
     ['Shortcuts',['Press Spacebar to deal, U to undo, and H for a hint.']]
   ]}});
-defGame({key:'montecarlo',slots:['stock','waste'],state:{cards:52,fields:{grid:'pile?:25',stock:'pile',removed:'pile'}},name:'Monte Carlo',sel:'montecarlo',hasStock:true,
+defGame({key:'montecarlo',slots:['stock','waste'],state:{cards:52,fields:{grid:'pile?:25',stock:'pile',removed:'pile'}},name:'Monte Carlo',difficulty:'Hard',sel:'montecarlo',hasStock:true,
   layout:layoutMonteCarlo,render:renderMonteCarlo,deal:function(){dealMonteCarlo(shuffledDeck(52));},draw:mcConsolidate,hint:mcHint,
   pointerDown:pdMonteCarlo,stockPos:stockPosDefault,
   winText:'The entire 5×5 grid is cleared.',winStartX:function(){return colX(0);},
