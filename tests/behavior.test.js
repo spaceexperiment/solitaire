@@ -189,13 +189,12 @@ setTimeout(() => {
   T.setG({ mode: 'klondike', stock: [id(0, 5)], waste: [], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], up: Array(52).fill(false), score: 0, moves: 0 });
   T.render({ snap: true });
   T.hint();
-  ok(!!T.els[id(0, 5)].classList.contains('hint') && arrow.classList.contains('on'), 'non-empty stock hint highlights top stock card and shows #hintArrow');
-  ok(/M[-\d.]+\s+[-\d.]+\s+Q/.test(arrow.querySelector('.hint-line').getAttribute('d') || ''), 'stockpile hint draws pointer curve');
+  ok(!!T.els[id(0, 5)].classList.contains('hint') && !arrow.classList.contains('on'), 'non-empty stock hint highlights top stock card without #hintArrow');
   T.resetHint();
   T.setG({ mode: 'klondike', stock: [], waste: [id(0, 5)], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], up: Array(52).fill(true), score: 0, moves: 0 });
   T.render({ snap: true });
   T.hint();
-  ok(w.document.querySelectorAll('.slot.stock.hint').length === 1 && arrow.classList.contains('on'), 'empty stock recycle hint highlights .slot.stock and shows #hintArrow');
+  ok(w.document.querySelectorAll('.slot.stock.hint').length === 1 && !arrow.classList.contains('on'), 'empty stock recycle hint highlights .slot.stock without #hintArrow');
   T.clearHint();
 
   console.log(`\n${pass} passed, ${fail} failed`);

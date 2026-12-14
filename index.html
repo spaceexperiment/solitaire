@@ -2309,19 +2309,11 @@ function drawHintArrow(fromEl,toEl){
   var d='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
   renderHintPath(d,dist*1.15);
 }
-function drawStockArrow(el){
-  var b=elTop(el);
-  if(!b)return;
-  var sx=b.x+26,sy=b.y-32,cx=b.x+24,cy=b.y-10,ex=b.x+2,ey=b.y+2;
-  var d='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
-  renderHintPath(d,48);
-}
 function flash(list){
   clearHint();
   say('');
   list.forEach(function(n){if(n){void n.offsetWidth;n.classList.add('hint');}});
-  if(list.length&&list[0]===slots.stock)drawStockArrow(list[1]||list[0]);
-  else if(list.length>=2&&list[0]&&list[1]&&list[0]!==list[1])drawHintArrow(list[0],list[1]);
+  if(list.length>=2&&list[0]&&list[1]&&list[0]!==list[1]&&list[0]!==slots.stock)drawHintArrow(list[0],list[1]);
   hintFadeTimer=setTimeout(function(){
     if(hintArrowEl){hintArrowEl.classList.remove('on');hintArrowEl.classList.add('fade');}
   },2250);
