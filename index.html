@@ -159,7 +159,6 @@ body::before{
 .card.gone{display:none}
 .slot{transition:border-color .42s ease,background .42s ease,box-shadow .42s ease}
 .slot.drop{border-color:var(--brass);border-style:solid;background:rgba(226,184,106,.14);box-shadow:0 0 18px rgba(226,184,106,.45)}
-.slot.hint{border-style:solid;animation:slotHintGlow 2.75s ease-in-out forwards}
 
 .card{
   position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);
@@ -303,7 +302,8 @@ body::before{
 .card.dragging .face{box-shadow:0 14px 28px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
 .card.drop .face{box-shadow:0 0 0 2px var(--brass),0 0 16px 3px rgba(226,184,106,.65)}
 .card.selected .face{box-shadow:0 0 0 2.5px #ffe08a,0 0 20px 5px rgba(255,215,110,.85)}
-.card.hint .face{animation:hintGlow 2.75s ease-in-out forwards}
+.board .slot.hint{z-index:5;border-style:solid;animation:slotHintGlow 2.75s ease-in-out forwards}
+.card.hint .face,.card.hint .back{animation:hintGlow 2.75s ease-in-out forwards}
 .card.shake .inner{animation:shake .32s}
 @keyframes hintGlow{
   0%,100%{box-shadow:var(--card-shadow)}
@@ -2242,9 +2242,10 @@ function tableauAutoFinish(){
 }
 
 /* ---------- hints ---------- */
-var hintArrowEl=null;
+var hintArrowEl=null,hintDrawRaf=0;
 function clearHint(){
   clearTimeout(hintTimer);clearTimeout(hintFadeTimer);
+  if(hintDrawRaf&&typeof cancelAnimationFrame==='function'){cancelAnimationFrame(hintDrawRaf);hintDrawRaf=0;}
   document.querySelectorAll('.hint').forEach(function(n){n.classList.remove('hint','hint-fade');});
   if(hintArrowEl){hintArrowEl.classList.remove('on','fade');}
 }
@@ -2262,15 +2263,11 @@ function elTop(el){
     var cid=+el.dataset.id;
     if(POS[cid])return{x:POS[cid].x+w/2,y:POS[cid].y+yOff};
   }
-  var m=/translate3d\(\s*([-\d.]+)px,\s*([-\d.]+)px/.exec(el.style.transform||'');
+  var m=/translate3d\(\s*([-\d.]+)(?:px)?,\s*([-\d.]+)(?:px)?/.exec(el.style.transform||'');
   if(m)return{x:parseFloat(m[1])+w/2,y:parseFloat(m[2])+yOff};
   return null;
 }
-function drawHintArrow(fromEl,toEl){
-  var a=elTop(fromEl),b=elTop(toEl);
-  if(!a||!b)return;
-  var dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
-  if(dist<14)return;
+function renderHintPath(d,fallbackLen){
   if(!hintArrowEl&&document.createElementNS){
     var NS='http://www.w3.org/2000/svg';
     hintArrowEl=document.createElementNS(NS,'svg');
@@ -2280,30 +2277,49 @@ function drawHintArrow(fromEl,toEl){
     board.appendChild(hintArrowEl);
   }
   if(!hintArrowEl)return;
-  var ux=dx/dist,uy=dy/dist,pad=Math.min(8,dist*0.12);
-  var sx=a.x+ux*pad,sy=a.y+uy*pad,ex=b.x-ux*pad,ey=b.y-uy*pad;
-  var liftArc=Math.min(34,Math.max(14,dist*0.16));
-  var cx=(sx+ex)/2+(Math.abs(ux)<0.35?(dx>=0?1:-1)*18:0),cy=Math.min(sy,ey)-liftArc;
-  var d='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
+  if(!hintArrowEl.parentNode)board.appendChild(hintArrowEl);
   var halo=hintArrowEl.querySelector('.hint-halo'),line=hintArrowEl.querySelector('.hint-line');
   halo.setAttribute('d',d);line.setAttribute('d',d);
-  var len=typeof line.getTotalLength==='function'?line.getTotalLength():dist*1.15;
+  var len=typeof line.getTotalLength==='function'?line.getTotalLength():fallbackLen;
+  if(!isFinite(len)||len<=0)len=fallbackLen;
   halo.style.transition='none';line.style.transition='none';
   halo.style.strokeDasharray=len+' '+len;line.style.strokeDasharray=len+' '+len;
   halo.style.strokeDashoffset=String(len);line.style.strokeDashoffset=String(len);
+  void line.getBoundingClientRect();
   hintArrowEl.classList.remove('fade');
   hintArrowEl.classList.add('on');
-  requestAnimationFrame(function(){
+  hintDrawRaf=requestAnimationFrame(function(){
+    hintDrawRaf=0;
     if(!hintArrowEl)return;
     halo.style.transition='';line.style.transition='';
     halo.style.strokeDashoffset='0';line.style.strokeDashoffset='0';
   });
 }
+function drawHintArrow(fromEl,toEl){
+  var a=elTop(fromEl),b=elTop(toEl);
+  if(!a||!b)return;
+  var dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy);
+  if(dist<14)return;
+  var ux=dx/dist,uy=dy/dist,pad=Math.min(8,dist*0.12);
+  var sx=a.x+ux*pad,sy=a.y+uy*pad,ex=b.x-ux*pad,ey=b.y-uy*pad;
+  var liftArc=Math.min(34,Math.max(14,dist*0.16));
+  var cx=(sx+ex)/2+(Math.abs(ux)<0.35?(dx>=0?1:-1)*18:0),cy=Math.min(sy,ey)-liftArc;
+  var d='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
+  renderHintPath(d,dist*1.15);
+}
+function drawStockArrow(el){
+  var b=elTop(el);
+  if(!b)return;
+  var sx=b.x+26,sy=b.y-32,cx=b.x+24,cy=b.y-10,ex=b.x+2,ey=b.y+2;
+  var d='M'+sx.toFixed(1)+' '+sy.toFixed(1)+' Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+ex.toFixed(1)+' '+ey.toFixed(1);
+  renderHintPath(d,48);
+}
 function flash(list){
   clearHint();
   say('');
   list.forEach(function(n){if(n){void n.offsetWidth;n.classList.add('hint');}});
-  if(list.length>=2&&list[0]&&list[1]&&list[0]!==list[1])drawHintArrow(list[0],list[1]);
+  if(list.length&&list[0]===slots.stock)drawStockArrow(list[1]||list[0]);
+  else if(list.length>=2&&list[0]&&list[1]&&list[0]!==list[1])drawHintArrow(list[0],list[1]);
   hintFadeTimer=setTimeout(function(){
     if(hintArrowEl){hintArrowEl.classList.remove('on');hintArrowEl.classList.add('fade');}
   },2250);
