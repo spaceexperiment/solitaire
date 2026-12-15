@@ -286,6 +286,32 @@ body::before{
   background:rgba(48,34,18,.28);
   color:rgba(255,244,214,.86);
 }
+.board[data-theme="wisteria"] .card.red{--ink:#a8283b}
+.board[data-theme="wisteria"] .card.blk{--ink:#1d293b}
+.board[data-theme="wisteria"] .face{
+  background-color:#fcf8ed;
+  background-image:url("assets/wisteria/face.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #526785;
+  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(108,132,174,.24);
+}
+.board[data-theme="wisteria"] .back{
+  background-image:url("assets/wisteria/back.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1.5px solid #3c5070;
+  box-shadow:var(--card-shadow),inset 0 0 0 2.5px rgba(128,154,204,.38);
+}
+.board[data-theme="wisteria"] .back .b-art{display:none}
+.board[data-theme="wisteria"] .slot{
+  border-color:rgba(44,66,98,.36);
+  background:rgba(255,255,255,.32);
+  color:rgba(44,66,98,.68);
+}
+.board[data-theme="wisteria"] .card.court .face{background-color:#fcf8ed}
 
 .board .card.court .face{background-image:none;background-color:#1b1612}
 .card.court .art image{mix-blend-mode:normal}
@@ -1554,6 +1580,18 @@ var CUSTOM_THEMES=[
     courtsDir:'assets/astrolabe/courts',
     sharedCourts:true,
     back:{c1:'#1c4757',c2:'#0b1e28',ink:'rgba(196,158,78,.9)',pw:16,ph:16,pat:'none',art:''}
+  },
+  {
+    id:'wisteria',
+    n:'Wisteria Wall',
+    lit:'#dce5ef',mid:'#b8c8dc',deep:'#899eb9',ink:'#1d2a3d',muted:'#4e627d',bar:['#f4f7fb','#dde6f0'],
+    tableImg:'assets/wisteria/table.jpg',
+    tableCover:true,
+    backImg:'assets/wisteria/back.jpg',
+    faceImg:'assets/wisteria/face.jpg',
+    courtsDir:'assets/wisteria/courts',
+    sharedCourts:true,
+    back:{c1:'#d8e2f0',c2:'#7e94bc',ink:'rgba(60,82,126,.9)',pw:16,ph:16,pat:'none',art:''}
   },
 
   {
@@ -4707,9 +4745,10 @@ function burstFx(x,y){
   var ctx=prepFxCanvas(),br=board.getBoundingClientRect();
   var cx=br.left+x+L.cw*0.5,cy=br.top+y+L.ch*0.5;
   var tid=activeThemeId;
-  var kind=(tid==='kyoto')?'petal':(tid==='celestial'||tid==='astrolabe')?'star':'dust';
+  var kind=(tid==='kyoto'||tid==='wisteria')?'petal':(tid==='celestial'||tid==='astrolabe')?'star':'dust';
   var pal={
     kyoto:['#e06a5c','#f4b6a4','#fff3e0','#d9a441'],
+    wisteria:['#b496e6','#6e8ee6','#eef3fb','#d6c4f2'],
     celestial:['#f2cf78','#ffe8a3','#b8d4ff','#ffffff'],
     astrolabe:['#e2b86a','#7cdbe6','#ffe8a8','#a8e8ef'],
     monolith:['#ffd97d','#e2b86a','#fff0c2','#d99b43'],
