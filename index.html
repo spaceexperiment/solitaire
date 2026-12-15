@@ -180,10 +180,10 @@ body::before{
   backface-visibility:hidden;-webkit-backface-visibility:hidden;
   box-shadow:var(--card-shadow);
 }
-.back{transform:rotateY(0deg);transition:transform .36s cubic-bezier(.22,.72,.26,1) var(--fd,0ms)}
+.back{transform:rotateY(0deg);transition:transform .36s cubic-bezier(.22,.72,.26,1) var(--fd,0ms),box-shadow .38s ease}
 .card.up .back{transform:rotateY(-180deg)}
 .face{
-  transform:rotateY(180deg);transition:transform .36s cubic-bezier(.22,.72,.26,1) var(--fd,0ms),filter .2s ease;color:var(--ink);
+  transform:rotateY(180deg);transition:transform .36s cubic-bezier(.22,.72,.26,1) var(--fd,0ms),filter .2s ease,box-shadow .38s ease;color:var(--ink);
   background:
     url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20'%3E%3Cg fill='none' stroke='%23c4922a' stroke-opacity='.65' stroke-width='.75'%3E%3Cpath d='M0 10L10 0L20 10L10 20Z'/%3E%3Cpath d='M10 5.5L14.5 10L10 14.5L5.5 10Z' stroke-opacity='.85'/%3E%3C/g%3E%3Cg fill='%23c4922a'%3E%3Ccircle cx='10' cy='10' r='1.3' fill-opacity='.85'/%3E%3Ccircle cx='0' cy='0' r='1' fill-opacity='.65'/%3E%3Ccircle cx='20' cy='0' r='1' fill-opacity='.65'/%3E%3Ccircle cx='0' cy='20' r='1' fill-opacity='.65'/%3E%3Ccircle cx='20' cy='20' r='1' fill-opacity='.65'/%3E%3C/g%3E%3C/svg%3E") 0 0/calc(var(--cw)*.17) calc(var(--cw)*.17),
     linear-gradient(155deg,#fffdf3 0%,#f6edd3 100%);
@@ -289,10 +289,18 @@ body::before{
 
 .board .card.court .face{background-image:none;background-color:#1b1612}
 .card.court .art image{mix-blend-mode:normal}
-.card.court .idx{
-  z-index:2;padding:.24em .14em;border-radius:.38em;
-  background:rgba(250,246,236,.92);border:1px solid rgba(46,38,30,.32);
-  box-shadow:0 1px 4px rgba(0,0,0,.48);
+.card.court .idx{z-index:2;filter:drop-shadow(0 1px 2px rgba(0,0,0,.42))}
+.card.court .idx b{
+  paint-order:stroke fill;
+  -webkit-text-stroke:.13em rgba(255,255,255,.94);
+}
+.card.court .idx svg{
+  overflow:visible;
+  paint-order:stroke fill;
+  stroke:rgba(255,255,255,.94);
+  stroke-width:11;
+  stroke-linejoin:round;
+  stroke-linecap:round;
 }
 .card.blocked{cursor:default!important}
 .card.blocked .face{filter:brightness(.74) saturate(.84)}
@@ -302,19 +310,9 @@ body::before{
 .card.dragging .face{box-shadow:0 14px 28px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
 .card.drop .face{box-shadow:0 0 0 2px var(--brass),0 0 16px 3px rgba(226,184,106,.65)}
 .card.selected .face{box-shadow:0 0 0 2.5px #ffe08a,0 0 20px 5px rgba(255,215,110,.85)}
-.board .slot.hint{z-index:5;border-style:solid;animation:slotHintGlow 2.75s ease-in-out forwards}
-.card.hint .face,.card.hint .back{animation:hintGlow 2.75s ease-in-out forwards}
+.board .slot.hint,.board .slot.stock-hint{z-index:5;border-style:solid;border-color:#ffe3a3;background:rgba(226,184,106,.18);box-shadow:0 0 20px rgba(226,184,106,.55)}
+.card.hint .face,.card.hint .back,.card.stock-hint .face,.card.stock-hint .back{box-shadow:0 0 0 3px #ffe3a3,0 0 22px 6px rgba(226,184,106,.9)}
 .card.shake .inner{animation:shake .32s}
-@keyframes hintGlow{
-  0%,100%{box-shadow:var(--card-shadow)}
-  12%,58%{box-shadow:0 0 0 3px #ffe3a3,0 0 22px 6px rgba(226,184,106,.9)}
-  35%,76%{box-shadow:0 0 0 2px var(--brass),0 0 10px 2px rgba(226,184,106,.5)}
-}
-@keyframes slotHintGlow{
-  0%,100%{border-color:rgba(226,184,106,.22);background:transparent;box-shadow:0 0 0 rgba(226,184,106,0)}
-  12%,58%{border-color:#ffe3a3;background:rgba(226,184,106,.18);box-shadow:0 0 20px rgba(226,184,106,.55)}
-  35%,76%{border-color:var(--brass);background:rgba(226,184,106,.11);box-shadow:0 0 12px rgba(226,184,106,.35)}
-}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #hintArrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2500;overflow:visible;opacity:0;transition:opacity .45s ease}
 #hintArrow.on{opacity:1}
@@ -323,10 +321,12 @@ body::before{
 .hint-line{fill:none;stroke:var(--brass,#e2b86a);stroke-width:3.2;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(226,184,106,.75));transition:stroke-dashoffset .48s cubic-bezier(.22,1,.36,1)}
 .hint-head{fill:var(--brass,#e2b86a);stroke:rgba(12,16,22,.82);stroke-width:2;stroke-linejoin:round;paint-order:stroke fill}
 
-.idx{position:absolute;left:6%;top:4%;display:flex;flex-direction:column;align-items:center;width:2.1em;font-family:var(--font-index);font-weight:700;line-height:1;color:var(--ink)}
+.idx{position:absolute;left:2%;top:1.5%;display:flex;flex-direction:row;align-items:flex-start;gap:.12em;width:auto;font-family:var(--font-index);font-weight:700;line-height:1;color:var(--ink)}
+.idx-col{display:flex;flex-direction:column;align-items:center}
 .idx b{font-size:2.6em;font-weight:700;letter-spacing:0}
-.idx svg{width:1.45em;height:1.45em;margin-top:.12em;fill:currentColor}
-.idx.br{left:auto;top:auto;right:6%;bottom:4%;transform:rotate(180deg)}
+.idx svg{width:1.75em;height:1.75em;margin-top:.28em;fill:currentColor}
+.idx svg.idx-h{margin-top:.28em}
+.idx.br{left:auto;top:auto;right:2%;bottom:1.5%;transform:rotate(180deg)}
 .art{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;color:var(--ink)}
 .art image{mix-blend-mode:multiply}
 .gold{fill:#dcb04a;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
@@ -481,9 +481,9 @@ body::before{
 
 .board.compact-cards .card .idx.br,
 .board.compact-cards .card:not(.court) .art{display:none}
-.board.compact-cards .card .idx{left:10%;top:6%;width:auto}
-.board.compact-cards .card .idx b{font-size:3.1em}
-.board.compact-cards .card .idx svg{width:1.75em;height:1.75em}
+.board.compact-cards .card .idx{left:2.5%;top:1.8%;width:auto}
+.board.compact-cards .card .idx b{font-size:2.9em}
+.board.compact-cards .card .idx svg{width:1.8em;height:1.8em}
 
 @media (max-width:560px){
   body{
@@ -504,7 +504,7 @@ body::before{
   .btn.icon-btn{padding:.36rem .5rem;min-width:36px}
   .seg button{padding:.36rem .54rem;font-size:.7rem;min-height:34px}
   .status{margin:6px 2px 4px;min-height:1.8rem}
-  .idx b{font-size:2.8em}
+  .idx b{font-size:2.7em}
   .back-grid{grid-template-columns:repeat(2,1fr)}
   .modal{align-items:end;padding:0}
   .modal .panel{
@@ -521,7 +521,7 @@ body::before{
   <defs>
     <symbol id="s0" viewBox="0 0 100 100"><path d="M50 4C50 4 10 36 10 60c0 14 10 22 21 22 7 0 13-3 16-9-1 10-5 17-13 23h32c-8-6-12-13-13-23 3 6 9 9 16 9 11 0 21-8 21-22C90 36 50 4 50 4z"/></symbol>
     <symbol id="s1" viewBox="0 0 100 100"><path d="M50 93C50 93 8 63 8 35 8 19 20 8 34 8c7 0 13 4 16 10 3-6 9-10 16-10 14 0 26 11 26 27 0 28-42 58-42 58z"/></symbol>
-    <symbol id="s2" viewBox="0 0 100 100"><circle cx="50" cy="29" r="21"/><circle cx="27" cy="63" r="21"/><circle cx="73" cy="63" r="21"/><circle cx="50" cy="55" r="14"/><path d="M50 50C50 72 46 86 37 96h26c-9-10-13-24-13-46z"/></symbol>
+    <symbol id="s2" viewBox="0 0 100 100"><path d="M34.82 43.51A21 21 0 1 1 65.18 43.51A21 21 0 1 1 52.79 68.72A14 14 0 0 1 51.28 68.94C53.10 80.62 56.91 89.23 63.00 96.00H37.00C43.09 89.23 46.90 80.62 48.72 68.94A14 14 0 0 1 47.21 68.72A21 21 0 1 1 34.82 43.51Z"/></symbol>
     <symbol id="s3" viewBox="0 0 100 100"><path d="M50 3C60 22 76 38 90 50 76 62 60 78 50 97 40 78 24 62 10 50 24 38 40 22 50 3z"/></symbol>
     <symbol id="cardBackArt" viewBox="0 0 100 140"></symbol>
     <clipPath id="courtClip"><rect x="23" y="12" width="54" height="116" rx="4"/></clipPath>
@@ -1678,7 +1678,7 @@ function faceArt(id){
 }
 function faceHTML(id){
   var s=S(id),rk=RANKS[R(id)-1];
-  var idx='<b>'+rk+'</b><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+s+'"/></svg>';
+  var idx='<span class="idx-col"><b>'+rk+'</b><svg class="idx-v" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+s+'"/></svg></span><svg class="idx-h" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+s+'"/></svg>';
   return '<div class="face"><div class="idx">'+idx+'</div><div class="idx br">'+idx+'</div>'+
     '<svg class="art" viewBox="0 0 100 140" aria-hidden="true">'+faceArt(id)+'</svg></div>';
 }
@@ -1964,6 +1964,7 @@ function render(opt){
   }
   if(opt.snap)board.classList.add('snap');
   gameOf(G).render();
+  syncStockHint();
   if(opt.snap){
     requestAnimationFrame(function(){requestAnimationFrame(function(){board.classList.remove('snap');});});
   }
@@ -2065,7 +2066,7 @@ function startDeal(populateFn){
   });
 }
 function newGame(){
-  resetHint();
+  resetHint();clearStockHint();
   breakStreakIfAbandoned();
   clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(dealCoverT);clearTimeout(settleT);cancelAnimationFrame(dealRaf);board.classList.remove('dealing');if(dealCover)dealCover.hidden=true;
   cancelDrag();autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;autoPrompted=false;lostShown=false;
@@ -2251,6 +2252,74 @@ function clearHint(){
   document.querySelectorAll('.hint').forEach(function(n){n.classList.remove('hint','hint-fade');});
   if(hintArrowEl){hintArrowEl.classList.remove('on','fade');}
 }
+function clearStockHint(){
+  document.querySelectorAll('.stock-hint').forEach(function(n){n.classList.remove('stock-hint');});
+}
+function stockHasNoMoves(){
+  if(!G||won||busy||!gameOf(G).hasStock)return false;
+  var m=G.mode||'klondike';
+  if(m==='klondike'){
+    if(!G.stock.length&&!G.waste.length)return false;
+    if(G.waste.length){
+      var wid=G.waste[G.waste.length-1];
+      if(canFound(wid))return false;
+      for(var t=0;t<7;t++)if(canTab(wid,t))return false;
+    }
+    for(var c=0;c<7;c++){
+      var col=G.tab[c];
+      for(var p=0;p<col.length;p++){
+        var id=col[p];if(!G.up[id])continue;
+        if(p===col.length-1&&canFound(id))return false;
+        var reveals=p>0&&!G.up[col[p-1]],empties=p===0;
+        if(!reveals&&!empties)continue;
+        for(var t2=0;t2<7;t2++){
+          if(c===t2||(!G.tab[t2].length&&empties))continue;
+          if(canTab(id,t2))return false;
+        }
+      }
+    }
+    return true;
+  }
+  if(m==='tri')return G.stock.length>0&&!triMoves().length;
+  if(m==='golf')return G.stock.length>0&&!golfMoves().length;
+  if(m==='pyramid')return (G.stock.length>0||((G.recycles||0)<2&&G.waste.length>0))&&!pyrPairs().length;
+  if(m==='spider')return spiderCanDeal()&&!spiderCandidates().some(function(x){return x.sc>0;});
+  if(m==='canfield'){
+    if(!G.stock.length&&!G.waste.length)return false;
+    var csrcs=[];
+    if(G.reserve.length)csrcs.push({pile:'reserve',idx:0,pos:G.reserve.length-1});
+    if(G.waste.length)csrcs.push({pile:'waste',idx:0,pos:G.waste.length-1});
+    G.tab.forEach(function(col,t){col.forEach(function(id,pos){if(Rules.cfRun(G,t,pos))csrcs.push({pile:'tab',idx:t,pos:pos});});});
+    for(var si=0;si<csrcs.length;si++){
+      var loc=csrcs[si],arr=cfPileArr(loc),cid=arr[loc.pos],isTop=loc.pos===arr.length-1;
+      if(isTop&&Rules.cfFoundSlot(G,cid)>=0)return false;
+      for(var ct=0;ct<4;ct++){
+        if(loc.pile==='tab'&&loc.idx===ct)continue;
+        if(!Rules.cfCanTab(G,cid,ct))continue;
+        if(loc.pile==='tab'&&loc.pos>0)continue;
+        if(!G.tab[ct].length&&loc.pile==='tab'&&!G.reserve.length)continue;
+        return false;
+      }
+    }
+    return true;
+  }
+  if(m==='forty')return G.stock.length>0&&!Rules.ftMoves(G).length;
+  if(m==='scorpion')return G.stock.length>0&&!Rules.scMoves(G).length;
+  if(m==='belle')return (G.redeals||0)>0&&!Rules.belleMoves(G).length;
+  if(m==='acesup')return G.stock.length>0&&!auHasMoves();
+  if(m==='montecarlo')return (Rules.mcCanCompact(G)||(G.stock.length>0&&G.grid.some(function(v){return v<0;})))&&!Rules.mcPairs(G).length;
+  return false;
+}
+function syncStockHint(){
+  if(!stockHasNoMoves()){clearStockHint();return;}
+  var targets=[];
+  if(slots.stock)targets.push(slots.stock);
+  if(G.stock&&G.stock.length)targets.push(els[G.stock[G.stock.length-1]]);
+  document.querySelectorAll('.stock-hint').forEach(function(n){
+    if(targets.indexOf(n)<0)n.classList.remove('stock-hint');
+  });
+  targets.forEach(function(n){if(n)n.classList.add('stock-hint');});
+}
 function resetHint(){hintIdx=0;clearHint();}
 function pickHint(list){
   if(!list||!list.length)return null;
@@ -2316,8 +2385,8 @@ function flash(list){
   if(list.length>=2&&list[0]&&list[1]&&list[0]!==list[1]&&list[0]!==slots.stock)drawHintArrow(list[0],list[1]);
   hintFadeTimer=setTimeout(function(){
     if(hintArrowEl){hintArrowEl.classList.remove('on');hintArrowEl.classList.add('fade');}
-  },2250);
-  hintTimer=setTimeout(clearHint,2750);
+  },1000);
+  hintTimer=setTimeout(clearHint,5000);
 }
 function hint(){
   if(won||busy)return;
@@ -4680,7 +4749,7 @@ function defaultWinOrder(){
   return order;
 }
 function win(){
-  won=true;autoRun=false;clearDeal();ui();
+  won=true;autoRun=false;clearDeal();clearStockHint();ui();
   $('#auto').hidden=true;
   SFX.win();
   var res=recordWinStats(G.mode||'klondike',G.score,G.moves);
