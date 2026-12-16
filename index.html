@@ -1,6 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Green Baize Solitaire</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#cbb79c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Solitaire">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700;800&family=Manrope:wght@500;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 :root{
@@ -5427,5 +5435,10 @@ if(hot&&hot.ready)hot.ready(function(data){start(data||loadDeal());});else start
 window.addEventListener('pagehide',function(){if(G&&!busy&&!won)saveDeal();});
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&G&&!busy&&!won)saveDeal();});
 })();
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js').catch(function(){});
+  });
+}
 </script>
 </body></html>
