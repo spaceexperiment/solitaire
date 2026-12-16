@@ -530,6 +530,61 @@ body::before{
   #fullscreenBtn{display:none}
 }
 @media (pointer:coarse){#fullscreenBtn{display:none}}
+.main-col{display:contents}
+@media (orientation:landscape) and (max-height:520px){
+  .app{
+    max-width:none;height:100%;
+    display:grid;
+    grid-template-columns:112px minmax(0,1fr);
+    grid-template-rows:minmax(0,1fr);
+    column-gap:8px;
+    overflow:hidden;
+    padding-top:max(5px,env(safe-area-inset-top,0px));
+    padding-bottom:max(5px,env(safe-area-inset-bottom,0px));
+    padding-left:max(6px,env(safe-area-inset-left,0px));
+    padding-right:max(6px,env(safe-area-inset-right,0px));
+  }
+  .bar{
+    flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;
+    gap:5px;padding:6px;border-radius:10px;height:100%;
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .brand{width:100%}
+  .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
+  .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
+  #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stats{width:100%;gap:4px;justify-content:space-between;padding:1px 0}
+  .stat{min-width:0;flex:1;text-align:center}
+  .stat span{font-size:.55rem}
+  .stat b{font-size:.88rem}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
+  .action-sep{display:none}
+  .actions #new,.actions .seg{grid-column:1 / -1;width:100%}
+  .btn{padding:.22rem .26rem;font-size:.64rem;min-height:28px;text-align:center;border-radius:7px}
+  .btn.icon-btn{padding:.22rem;min-width:0;width:100%}
+  .btn.icon-btn svg{width:14px;height:14px}
+  .seg button{flex:1;padding:.2rem .18rem;font-size:.6rem;min-height:26px}
+  .main-col{
+    display:flex;flex-direction:column;min-width:0;height:100%;
+    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .status{min-height:0;margin:0;gap:6px;font-size:.78rem}
+  .status:has(#msg:not(:empty)),.status:has(#auto:not([hidden])){margin-bottom:4px}
+  .board{flex:0 0 auto}
+  .modal{
+    align-items:center;
+    padding:max(10px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  }
+  .modal .panel{
+    max-width:min(720px,100%);max-height:calc(100dvh - 20px);border-radius:16px;
+    padding:14px 16px 12px;
+  }
+  .modal h2{margin:0 0 .55rem;font-size:1.35rem}
+  .modal h3{margin:.75rem 0 .35rem}
+  .modal .close-btn{margin-top:.8rem}
+  .back-grid{grid-template-columns:repeat(5,1fr)}
+  #fullscreenBtn{display:none}
+}
 </style>
 </head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -587,12 +642,14 @@ body::before{
     </div>
   </header>
 
-  <div class="status">
-    <div id="msg" role="status" aria-live="polite"></div>
-    <button class="btn primary" id="auto" type="button" hidden>Auto-finish</button>
-  </div>
+  <div class="main-col">
+    <div class="status">
+      <div id="msg" role="status" aria-live="polite"></div>
+      <button class="btn primary" id="auto" type="button" hidden>Auto-finish</button>
+    </div>
 
-  <main class="board" id="board" aria-label="Solitaire table"></main>
+    <main class="board" id="board" aria-label="Solitaire table"></main>
+  </div>
 </div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -1766,11 +1823,17 @@ function setBoardMetrics(cw,ch,bh){
   if(_mCh!==ch){_mCh=ch;board.style.setProperty('--ch',ch+'px');}
   if(_mBh!==bh){_mBh=bh;board.style.height=bh+'px';}
 }
+function fitWidth(wMax,hMax,minW,deskFloor){
+  var shortLand=window.innerHeight<=520&&window.innerWidth>window.innerHeight;
+  var targetH=shortLand?Math.round(hMax*1.45):hMax;
+  var floor=shortLand?minW:deskFloor;
+  return Math.max(minW,Math.min(wMax,Math.max(targetH,floor)));
+}
 function layoutGolf(W,avail){
   var gg=Math.max(5,Math.round(W*.013));
   var gcw=Math.floor((W-gg*6)/7);
   var gcwH=Math.floor((avail-gg*2.4)/(3.1*1.4));
-  gcw=Math.max(34,Math.min(gcw,Math.max(gcwH,100)));
+  gcw=fitWidth(gcw,gcwH,34,100);
   var gch=Math.round(gcw*1.4);
   L={W:W,gap:gg,cw:gcw,ch:gch,tabY:gch+Math.round(gg*2.4),off:Math.floor((W-(7*gcw+6*gg))/2),du:gch*.27};
   setBoardMetrics(gcw,gch,L.tabY+gch+4*L.du+10);
@@ -1779,7 +1842,7 @@ function layoutFree(W,avail){
   var fg=Math.max(4,Math.round(W*.01));
   var fcw=Math.floor((W-fg*7)/8);
   var fcwH=Math.floor((avail-fg*2.4)/(5.4*1.4));
-  fcw=Math.max(30,Math.min(fcw,Math.max(fcwH,70)));
+  fcw=fitWidth(fcw,fcwH,30,70);
   var fch=Math.round(fcw*1.4);
   L={W:W,gap:fg,cw:fcw,ch:fch,tabY:fch+Math.round(fg*2.4),off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.27,allowed:fch*3.4};
   setBoardMetrics(fcw,fch,L.tabY+L.allowed+fch+8);
@@ -1788,7 +1851,7 @@ function layoutSpider(W,avail){
   var sg=Math.max(4,Math.round(W*.009));
   var scw=Math.floor((W-sg*9)/10);
   var scwH=Math.floor((avail-sg*3)/(5.3*1.4));
-  scw=Math.max(26,Math.min(scw,Math.max(scwH,60)));
+  scw=fitWidth(scw,scwH,26,60);
   var sch=Math.round(scw*1.4);
   L={W:W,gap:sg,cw:scw,ch:sch,tabY:sch+Math.round(sg*2.4),off:Math.floor((W-(10*scw+9*sg))/2),du:sch*.26,dd:sch*.1,allowed:sch*3.3};
   setBoardMetrics(scw,sch,L.tabY+L.allowed+sch+8);
@@ -1797,7 +1860,7 @@ function layoutTri(W,avail){
   var tg=Math.max(4,Math.round(W*.009));
   var tcw=Math.floor((W-tg*9)/10);
   var tcwH=Math.floor((avail-tg*2.5)/(3.5*1.4));
-  tcw=Math.max(26,Math.min(tcw,Math.max(tcwH,64)));
+  tcw=fitWidth(tcw,tcwH,26,64);
   var tch=Math.round(tcw*1.4);
   L={W:W,gap:tg,cw:tcw,ch:tch,off:Math.floor((W-(10*tcw+9*tg))/2),deckY:Math.round(tch*2.5+tg*2.5)};
   setBoardMetrics(tcw,tch,L.deckY+tch+8);
@@ -1806,7 +1869,7 @@ function layoutPyramid(W,avail){
   var pg=Math.max(5,Math.round(W*.013));
   var pcw=Math.floor((W-pg*6)/7);
   var pcwH=Math.floor((avail-pg*2)/(3.85*1.4));
-  pcw=Math.max(34,Math.min(pcw,Math.max(pcwH,96)));
+  pcw=fitWidth(pcw,pcwH,34,96);
   var pch=Math.round(pcw*1.4);
   L={W:W,gap:pg,cw:pcw,ch:pch,off:Math.floor((W-(7*pcw+6*pg))/2),rowStep:pch*.44};
   setBoardMetrics(pcw,pch,6*L.rowStep+pch+12);
@@ -1815,7 +1878,7 @@ function layoutBlackHole(W,avail){
   var bg=Math.max(5,Math.round(W*.014));
   var bcw=Math.floor((W-bg*5)/6);
   var bcwH=Math.floor((avail-bg*2.8)/(4.14*1.4));
-  bcw=Math.max(36,Math.min(bcw,Math.max(bcwH,92)));
+  bcw=fitWidth(bcw,bcwH,36,92);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.19);
   var rowH=bch+2*bdu+Math.round(bg*1.3);
@@ -1826,7 +1889,7 @@ function layoutEightOff(W,avail){
   var fg=Math.max(4,Math.round(W*.01));
   var fcw=Math.floor((W-fg*7)/8);
   var fcwH=Math.floor((avail-fg*3)/(5.8*1.4));
-  fcw=Math.max(30,Math.min(fcw,Math.max(fcwH,70)));
+  fcw=fitWidth(fcw,fcwH,30,70);
   var fch=Math.round(fcw*1.4);
   var row1=fch+Math.round(fg*1.4);
   var tabY=2*row1;
@@ -1838,7 +1901,7 @@ function layoutBisley(W,avail){
   var bg=Math.max(4,Math.round(W*.01));
   var bcw=Math.floor((W-bg*7)/8);
   var bcwH=Math.floor((avail-bg*2.8)/(4.65*1.4));
-  bcw=Math.max(30,Math.min(bcw,Math.max(bcwH,72)));
+  bcw=fitWidth(bcw,bcwH,30,72);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.22);
   var rowH=bch+3*bdu+Math.round(bg*1.5);
@@ -1850,7 +1913,7 @@ function layoutCastle(W,avail){
   var cg=Math.max(5,Math.round(W*.014));
   var ccw=Math.floor((W-cg*2)/5.8);
   var ccwH=Math.floor((avail-cg*3)/(4.2*1.4));
-  ccw=Math.max(32,Math.min(ccw,Math.max(ccwH,84)));
+  ccw=fitWidth(ccw,ccwH,32,84);
   var cch=Math.round(ccw*1.4);
   var rowH=cch+Math.round(cg*1.3);
   var totalW=Math.round(5.8*ccw+2*cg);
@@ -1863,7 +1926,7 @@ function layoutBelle(W,avail){
   var bg=Math.max(5,Math.round(W*.013));
   var bcw=Math.floor((W-bg*5)/6);
   var bcwH=Math.floor((avail-bg*3.4)/(5.2*1.4));
-  bcw=Math.max(34,Math.min(bcw,Math.max(bcwH,82)));
+  bcw=fitWidth(bcw,bcwH,34,82);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.18);
   var rowH=bch+2*bdu+Math.round(bg*1.2);
@@ -1875,7 +1938,7 @@ function layoutAcesUp(W,avail){
   var ag=Math.max(5,Math.round(W*.015));
   var acw=Math.floor((W-ag*5)/6);
   var acwH=Math.floor((avail-ag*2)/(4.2*1.4));
-  acw=Math.max(36,Math.min(acw,Math.max(acwH,96)));
+  acw=fitWidth(acw,acwH,36,96);
   var ach=Math.round(acw*1.4);
   L={W:W,gap:ag,cw:acw,ch:ach,off:Math.floor((W-(6*acw+5*ag))/2),du:ach*.26,allowed:ach*2.8};
   setBoardMetrics(acw,ach,L.allowed+ach+12);
@@ -1884,7 +1947,7 @@ function layoutMonteCarlo(W,avail){
   var mg=Math.max(5,Math.round(W*.013));
   var mcw=Math.floor((W-mg*5)/6);
   var mcwH=Math.floor((avail-mg*4)/(5*1.4));
-  mcw=Math.max(32,Math.min(mcw,Math.max(mcwH,84)));
+  mcw=fitWidth(mcw,mcwH,32,84);
   var mch=Math.round(mcw*1.4);
   var rowH=mch+mg;
   L={W:W,gap:mg,cw:mcw,ch:mch,rowH:rowH,off:Math.floor((W-(6*mcw+5*mg))/2)};
@@ -1895,7 +1958,7 @@ function layoutKlondike(W,avail){
   var gap=Math.max(5,Math.round(W*.013));
   var cw=Math.floor((W-gap*6)/7);
   var cwH=Math.floor((avail-gap*2.4)/(4.9*1.4));
-  cw=Math.max(34,Math.min(cw,Math.max(cwH,100)));
+  cw=fitWidth(cw,cwH,34,100);
   var ch=Math.round(cw*1.4);
   L={W:W,gap:gap,cw:cw,ch:ch,tabY:ch+Math.round(gap*2.4),off:Math.floor((W-(7*cw+6*gap))/2),du:ch*.27,dd:ch*.115,allowed:ch*3.3};
   setBoardMetrics(cw,ch,L.tabY+L.allowed+ch+8);
@@ -1903,7 +1966,9 @@ function layoutKlondike(W,avail){
 function gameOf(g){return GAMES[(g&&g.mode)||'klondike'];}
 function metrics(){
   var W=board.clientWidth||320;
-  var pageY=board.getBoundingClientRect().top+(board.parentElement?board.parentElement.scrollTop:window.scrollY);
+  var scroller=board.parentElement,scrollTop=0;
+  while(scroller&&scroller!==document.body){scrollTop+=scroller.scrollTop||0;scroller=scroller.parentElement;}
+  var pageY=board.getBoundingClientRect().top+scrollTop;
   var avail=window.innerHeight-pageY-10;
   gameOf(G).layout(W,avail);
 }
