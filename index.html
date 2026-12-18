@@ -707,11 +707,22 @@ body::before{
     <div class="setting-row">
       <div>
         <div class="setting-label">Auto-Complete</div>
-        <div class="setting-sub">Automatically finish when Klondike, Yukon, or FreeCell is won</div>
+        <div class="setting-sub">Automatically finish when a game is clearly won</div>
       </div>
       <div class="seg" id="autoPromptSeg" role="group" aria-label="Auto-complete prompt toggle">
         <button type="button" data-autoprompt="on" aria-pressed="true">On</button>
         <button type="button" data-autoprompt="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Smart Auto-Move</div>
+        <div class="setting-sub">Auto-send safe Aces, Twos, and locked cards to foundations</div>
+      </div>
+      <div class="seg" id="smartAutoSeg" role="group" aria-label="Smart auto-move toggle">
+        <button type="button" data-smartauto="on" aria-pressed="false">On</button>
+        <button type="button" data-smartauto="off" aria-pressed="true">Off</button>
       </div>
     </div>
 
@@ -723,6 +734,62 @@ body::before{
       <div class="seg" id="singleClickSeg" role="group" aria-label="Single-click to move toggle">
         <button type="button" data-singleclick="on" aria-pressed="false">On</button>
         <button type="button" data-singleclick="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Golf A–K Wrap</div>
+        <div class="setting-sub">Allow Aces on Kings and Kings on Aces in Golf</div>
+      </div>
+      <div class="seg" id="golfWrapSeg" role="group" aria-label="Golf wraparound toggle">
+        <button type="button" data-golfwrap="on" aria-pressed="false">On</button>
+        <button type="button" data-golfwrap="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">La Belle Lucie Merci</div>
+        <div class="setting-sub">Pull one buried card to the top of its fan after the last redeal</div>
+      </div>
+      <div class="seg" id="belleMerciSeg" role="group" aria-label="La Belle Lucie Merci toggle">
+        <button type="button" data-bellemerci="on" aria-pressed="false">On</button>
+        <button type="button" data-bellemerci="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Forty Thieves Redeal</div>
+        <div class="setting-sub">Allow recycling the waste pile back to stock once</div>
+      </div>
+      <div class="seg" id="fortyRedealSeg" role="group" aria-label="Forty Thieves redeal toggle">
+        <button type="button" data-fortyredeal="on" aria-pressed="false">On</button>
+        <button type="button" data-fortyredeal="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Forty Thieves Runs</div>
+        <div class="setting-sub">Move descending same-suit sequences together</div>
+      </div>
+      <div class="seg" id="fortySeqSeg" role="group" aria-label="Forty Thieves sequence move toggle">
+        <button type="button" data-fortyseq="on" aria-pressed="false">On</button>
+        <button type="button" data-fortyseq="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Pyramid Redeals</div>
+        <div class="setting-sub">Maximum times the waste pile can recycle</div>
+      </div>
+      <div class="seg" id="pyrRedealsSeg" role="group" aria-label="Pyramid redeal limit">
+        <button type="button" data-pyrredeals="0" aria-pressed="false">0</button>
+        <button type="button" data-pyrredeals="2" aria-pressed="true">2</button>
+        <button type="button" data-pyrredeals="-1" aria-pressed="false">∞</button>
       </div>
     </div>
 
@@ -789,6 +856,49 @@ function canTab(s,id,t){
   return !!s.up[top]&&RED(top)!==RED(id)&&R(top)===R(id)+1;
 }
 function allTabUp(s){return s.tab.every(function(c){return c.every(function(id){return s.up[id];});});}
+function bisCanAuto(s){
+  var tab=s.tab.map(function(c){return c.slice();});
+  var fu=s.foundUp.map(function(p){return p.slice();});
+  var fd=s.foundDown.map(function(p){return p.slice();});
+  var moved=true,t,f,id,su;
+  while(moved){
+    moved=false;
+    for(t=0;t<tab.length;t++){
+      var c=tab[t];if(!c.length)continue;
+      id=c[c.length-1];
+      for(f=0;f<4;f++){
+        if(fu[f].length&&S(fu[f][0])===S(id)&&R(id)===fu[f].length+1&&fu[f].length+fd[f].length<13){fu[f].push(c.pop());moved=true;break;}
+        su=fd[f].length?S(fd[f][0]):-1;
+        if((!fd[f].length&&R(id)===13&&fu[f].length<13)||(fd[f].length&&S(id)===su&&R(id)===13-fd[f].length&&fu[f].length+fd[f].length<13)){fd[f].push(c.pop());moved=true;break;}
+      }
+    }
+  }
+  for(f=0;f<4;f++)if(fu[f].length+fd[f].length<13)return false;
+  return true;
+}
+function belleCanAuto(s){
+  var fans=s.fans.map(function(c){return c.slice();});
+  var f=s.found.map(function(p){return p.length;}),moved=true,i,id;
+  while(moved){
+    moved=false;
+    for(i=0;i<fans.length;i++){
+      var c=fans[i];if(!c.length)continue;
+      id=c[c.length-1];
+      if(f[S(id)]===R(id)-1){f[S(id)]++;c.pop();moved=true;}
+    }
+  }
+  return f.every(function(n){return n===13;});
+}
+function scCanAuto(s){
+  if(s.stock.length||!allTabUp(s))return false;
+  for(var t=0;t<s.tab.length;t++){
+    var c=s.tab[t];
+    for(var i=0;i<c.length-1;i++){
+      if(S(c[i])!==S(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
+    }
+  }
+  return true;
+}
 function canAutoFinish(mode,s){
   if(mode==='klondike')return !s.stock.length&&!s.waste.length&&allTabUp(s);
   if(mode==='yukon'||mode==='russian')return allTabUp(s);
@@ -796,6 +906,9 @@ function canAutoFinish(mode,s){
   if(mode==='eightoff'||mode==='seahaven')return Rules.eoCanAuto(s);
   if(mode==='canfield')return cfCanAuto(s);
   if(mode==='forty')return ftCanAuto(s);
+  if(mode==='bisley')return bisCanAuto(s);
+  if(mode==='belle')return belleCanAuto(s);
+  if(mode==='scorpion')return scCanAuto(s);
   return false;
 }
 /* Definitive "is any progress still possible?" search for Klondike and Yukon.
@@ -805,7 +918,7 @@ function canAutoFinish(mode,s){
    visited set, so repeated states cannot loop. Any winning line must begin with a
    progress event, so if no reachable state offers one the position is truly stuck.
    Returns 'progress', 'stuck', or 'unknown' (state cap hit; callers must not claim a loss). */
-function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
+function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit,sameSuit){
   var start={tab:tab0.map(function(c){return c.slice();}),fc:fc0.slice(),stock:stock0.slice(),waste:waste0.slice()};
   var base=fc0[0]+fc0[1]+fc0[2]+fc0[3];
   var seen=Object.create(null),queue=[start],qi=0;
@@ -815,7 +928,7 @@ function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
   function fits(id,col){
     if(!col.length)return R(id)===13;
     var top=col[col.length-1];
-    return RED(top)!==RED(id)&&R(top)===R(id)+1;
+    return (sameSuit?S(top)===S(id):RED(top)!==RED(id))&&R(top)===R(id)+1;
   }
   function add(s){var k=key(s);if(!seen[k]){seen[k]=1;queue.push(s);}}
   function copy(s){return{tab:s.tab.map(function(c){return c.slice();}),fc:s.fc.slice(),stock:s.stock.slice(),waste:s.waste.slice()};}
@@ -874,7 +987,7 @@ function searchProgress(tab0,up,fc0,stock0,waste0,draw,limit){
 }
 function progressStatus(s,mode,draw,limit){
   var kl=mode==='klondike';
-  return searchProgress(s.tab,s.up,s.found.map(len),kl?s.stock:[],kl?s.waste:[],kl?draw:0,limit||30000);
+  return searchProgress(s.tab,s.up,s.found.map(len),kl?s.stock:[],kl?s.waste:[],kl?draw:0,limit||30000,mode==='russian');
 }
 
 /* ----- FreeCell ----- */
@@ -992,12 +1105,14 @@ function spiderCandidates(s){
 }
 
 /* ----- Golf ----- */
-function golfFits(s,id){
-  return s.waste.length>0&&Math.abs(R(id)-R(s.waste[s.waste.length-1]))===1;
+function golfFits(s,id,wrap){
+  if(!s.waste.length)return false;
+  var d=Math.abs(R(id)-R(s.waste[s.waste.length-1]));
+  return d===1||(!!wrap&&d===12);
 }
-function golfMoves(s){
+function golfMoves(s,wrap){
   var out=[];
-  for(var t=0;t<7;t++){var c=s.tab[t];if(c.length&&golfFits(s,c[c.length-1]))out.push(t);}
+  for(var t=0;t<7;t++){var c=s.tab[t];if(c.length&&golfFits(s,c[c.length-1],wrap))out.push(t);}
   return out;
 }
 
@@ -1055,8 +1170,10 @@ function pyrPairs(s){
   return pairs;
 }
 /* Lost = nothing left to draw or recycle and no removable card or pair is exposed. */
-function pyrLost(s){
-  return !s.stock.length&&((s.recycles||0)>=2||!s.waste.length)&&!pyrPairs(s).length;
+function pyrLost(s,maxRecycles){
+  var lim=maxRecycles===undefined?2:maxRecycles;
+  var noRec=lim>=0&&(s.recycles||0)>=lim;
+  return !s.stock.length&&(noRec||!s.waste.length)&&!pyrPairs(s).length;
 }
 
 /* ----- Saved-state validation ----- */
@@ -1198,6 +1315,14 @@ function ftCanTab(s,id,t){
   var top=p[p.length-1];
   return S(top)===S(id)&&R(top)===R(id)+1;
 }
+function ftRun(s,t,pos){
+  var c=s.tab[t];
+  if(pos<0||pos>=c.length)return false;
+  for(var i=pos;i<c.length-1;i++){
+    if(S(c[i])!==S(c[i+1])||R(c[i])!==R(c[i+1])+1)return false;
+  }
+  return true;
+}
 function ftCanAuto(s){
   if(s.stock.length||s.waste.length)return false;
   var tab=s.tab.map(function(c){return c.slice();}),f=s.found.map(function(p){return p.slice();}),moved=true,t,fi;
@@ -1215,8 +1340,8 @@ function ftCanAuto(s){
   }
   return f.every(function(p){return p.length===13;});
 }
-function ftMoves(s){
-  var out=[],t,t2,id,fs;
+function ftMoves(s,allowSeq){
+  var out=[],t,t2,id,fs,pos;
   if(s.waste.length){
     id=s.waste[s.waste.length-1];
     fs=ftFoundSlot(s,id);
@@ -1230,10 +1355,15 @@ function ftMoves(s){
     id=c[c.length-1];
     fs=ftFoundSlot(s,id);
     if(fs>=0)out.push({loc:{pile:'tab',idx:t,pos:c.length-1},tgt:{pile:'found',idx:fs},id:id,pr:1});
-    for(t2=0;t2<10;t2++){
-      if(t2===t||!ftCanTab(s,id,t2))continue;
-      if(!s.tab[t2].length&&c.length===1)continue;
-      out.push({loc:{pile:'tab',idx:t,pos:c.length-1},tgt:{pile:'tab',idx:t2},id:id,pr:s.tab[t2].length?3:4});
+    var startPos=allowSeq?0:c.length-1;
+    for(pos=startPos;pos<c.length;pos++){
+      if(allowSeq&&!ftRun(s,t,pos))continue;
+      id=c[pos];
+      for(t2=0;t2<10;t2++){
+        if(t2===t||!ftCanTab(s,id,t2))continue;
+        if(!s.tab[t2].length&&pos===0)continue;
+        out.push({loc:{pile:'tab',idx:t,pos:pos},tgt:{pile:'tab',idx:t2},id:id,pr:s.tab[t2].length?3:4});
+      }
     }
   }
   return out;
@@ -1292,7 +1422,8 @@ return{
   fcRun:fcRun,fcEmptyCells:fcEmptyCells,fcLimit:fcLimit,fcTabFits:fcTabFits,fcFoundFits:fcFoundFits,fcCanAuto:fcCanAuto,fcMoves:fcMoves,
   bgRun:bgRun,bgTabFits:bgTabFits,bgMoves:bgMoves,
   cfFoundSlot:cfFoundSlot,cfCanFound:cfCanFound,cfCanTab:cfCanTab,cfRun:cfRun,cfCanAuto:cfCanAuto,
-  ftFoundSlot:ftFoundSlot,ftCanFound:ftCanFound,ftCanTab:ftCanTab,ftCanAuto:ftCanAuto,ftMoves:ftMoves,
+  ftFoundSlot:ftFoundSlot,ftCanFound:ftCanFound,ftCanTab:ftCanTab,ftRun:ftRun,ftCanAuto:ftCanAuto,ftMoves:ftMoves,
+  bisCanAuto:bisCanAuto,belleCanAuto:belleCanAuto,scCanAuto:scCanAuto,
   scCanTab:scCanTab,scCollect:scCollect,scMoves:scMoves,
   spiderRun:spiderRun,spiderFits:spiderFits,spiderCollect:spiderCollect,spiderCanDeal:spiderCanDeal,spiderCandidates:spiderCandidates,
   golfFits:golfFits,golfMoves:golfMoves,
@@ -1362,8 +1493,8 @@ function spiderFits(id,t){return Rules.spiderFits(G,id,t);}
 function spiderCollect(){var got=Rules.spiderCollect(G);if(got.length)SFX.flick();return got;}
 function spiderCanDeal(){return Rules.spiderCanDeal(G);}
 function spiderCandidates(){return Rules.spiderCandidates(G);}
-function golfFits(id){return Rules.golfFits(G,id);}
-function golfMoves(){return Rules.golfMoves(G);}
+function golfFits(id){return Rules.golfFits(G,id,!!prefs.golfWrap);}
+function golfMoves(){return Rules.golfMoves(G,!!prefs.golfWrap);}
 function triFree(i){return Rules.triFree(G,i);}
 function triFits(id){return Rules.triFits(G,id);}
 function triMoves(){return Rules.triMoves(G);}
@@ -1418,7 +1549,13 @@ function migrateSave(data){
 var prefs={
   volume:75,
   autoPrompt:true,
+  smartAutoMove:false,
   singleClick:false,
+  golfWrap:false,
+  belleMerci:false,
+  fortyRedeal:false,
+  fortySeq:false,
+  pyrRedeals:2,
   themeId:'monolith',
   lastMode:'klondike'
 };
@@ -1431,7 +1568,13 @@ function loadPrefs(){
       if(typeof p.volume==='number'&&p.volume>=0&&p.volume<=100)prefs.volume=Math.round(p.volume);
       else if(typeof p.audio==='boolean')prefs.volume=p.audio?75:0;
       if(typeof p.autoPrompt==='boolean')prefs.autoPrompt=p.autoPrompt;
+      if(typeof p.smartAutoMove==='boolean')prefs.smartAutoMove=p.smartAutoMove;
       if(typeof p.singleClick==='boolean'){prefs.singleClick=p.singleClick;hasSingleClick=true;}
+      if(typeof p.golfWrap==='boolean')prefs.golfWrap=p.golfWrap;
+      if(typeof p.belleMerci==='boolean')prefs.belleMerci=p.belleMerci;
+      if(typeof p.fortyRedeal==='boolean')prefs.fortyRedeal=p.fortyRedeal;
+      if(typeof p.fortySeq==='boolean')prefs.fortySeq=p.fortySeq;
+      if(p.pyrRedeals===0||p.pyrRedeals===2||p.pyrRedeals===-1)prefs.pyrRedeals=p.pyrRedeals;
       if(typeof p.themeId==='string'&&getCustomTheme(p.themeId))prefs.themeId=p.themeId;
       if(MODE_NAMES[p.lastMode])prefs.lastMode=p.lastMode;
     }
@@ -2136,8 +2279,68 @@ function startDeal(populateFn){
     });
   });
 }
+var seenStates=Object.create(null),seenCount=0,smartAutoT=0;
+function resetSeenStates(){seenStates=Object.create(null);seenCount=0;}
+function boardLoopKey(){
+  if(!G)return '';
+  var parts=[G.mode];
+  if(G.tab)parts.push(G.tab.map(function(c){return c.join('.');}).join('|'));
+  if(G.cells)parts.push(G.cells.join('.'));
+  if(G.found)parts.push(G.found.map(function(c){return c.length;}).join('.'));
+  if(G.foundUp)parts.push(G.foundUp.map(function(c){return c.length;}).join('.')+'/'+G.foundDown.map(function(c){return c.length;}).join('.'));
+  return parts.join('#');
+}
+function checkLoopWarning(){
+  if(won||autoRun||busy||!G)return;
+  var k=boardLoopKey();if(!k)return;
+  if(seenStates[k]){say('Note: you returned to an earlier board position.',true);return;}
+  if(seenCount<400){seenStates[k]=1;seenCount++;}
+}
+function isSafeToFound(id,mode){
+  var r=R(id);
+  if(mode==='canfield'){
+    var br=G.baseRank||1,dist=(r-br+13)%13;
+    if(dist<=1)return true;
+    var minLen=Math.min(G.found[0].length,G.found[1].length,G.found[2].length,G.found[3].length);
+    return minLen>=dist-1;
+  }
+  if(r<=2)return true;
+  if(mode==='klondike'||mode==='free'){
+    var red=RED(id),opp=red?[0,2]:[1,3];
+    return G.found[opp[0]].length>=r-1&&G.found[opp[1]].length>=r-1;
+  }
+  if(mode==='bakers'||mode==='eightoff'||mode==='seahaven'){
+    return Math.min(G.found[0].length,G.found[1].length,G.found[2].length,G.found[3].length)>=r-1;
+  }
+  return false;
+}
+function scheduleSmartAuto(){
+  clearTimeout(smartAutoT);
+  if(!prefs.smartAutoMove||autoRun||won||busy||!G)return;
+  var m=G.mode;
+  if(m!=='klondike'&&m!=='free'&&m!=='bakers'&&m!=='eightoff'&&m!=='seahaven'&&m!=='canfield')return;
+  smartAutoT=setTimeout(function(){
+    if(!prefs.smartAutoMove||autoRun||won||busy||!G||G.mode!==m)return;
+    var i,t,c,id;
+    if(m==='klondike'){
+      if(G.waste.length){id=G.waste[G.waste.length-1];if(canFound(id)&&isSafeToFound(id,m)){moveRun({pile:'waste',idx:0,pos:G.waste.length-1},{pile:'found',idx:S(id)});return;}}
+      for(t=0;t<G.tab.length;t++){c=G.tab[t];if(c.length){id=c[c.length-1];if(G.up[id]&&canFound(id)&&isSafeToFound(id,m)){moveRun({pile:'tab',idx:t,pos:c.length-1},{pile:'found',idx:S(id)});return;}}}
+    }else if(m==='free'||m==='bakers'){
+      for(i=0;i<G.cells.length;i++){id=G.cells[i];if(id>=0&&fcFoundFits(id)&&isSafeToFound(id,m)){fcMove({pile:'cell',idx:i,pos:0},{pile:'found',idx:S(id)});return;}}
+      for(t=0;t<G.tab.length;t++){c=G.tab[t];if(c.length){id=c[c.length-1];if(fcFoundFits(id)&&isSafeToFound(id,m)){fcMove({pile:'tab',idx:t,pos:c.length-1},{pile:'found',idx:S(id)});return;}}}
+    }else if(m==='eightoff'||m==='seahaven'){
+      for(i=0;i<G.cells.length;i++){id=G.cells[i];if(id>=0&&fcFoundFits(id)&&isSafeToFound(id,m)){eoMove({pile:'cell',idx:i,pos:0},{pile:'found',idx:S(id)});return;}}
+      for(t=0;t<G.tab.length;t++){c=G.tab[t];if(c.length){id=c[c.length-1];if(fcFoundFits(id)&&isSafeToFound(id,m)){eoMove({pile:'tab',idx:t,pos:c.length-1},{pile:'found',idx:S(id)});return;}}}
+    }else if(m==='canfield'){
+      var fs;
+      if(G.reserve.length){id=G.reserve[G.reserve.length-1];fs=Rules.cfFoundSlot(G,id);if(fs>=0&&isSafeToFound(id,m)){cfMove({pile:'reserve',idx:0,pos:G.reserve.length-1},{pile:'found',idx:fs});return;}}
+      if(G.waste.length){id=G.waste[G.waste.length-1];fs=Rules.cfFoundSlot(G,id);if(fs>=0&&isSafeToFound(id,m)){cfMove({pile:'waste',idx:0,pos:G.waste.length-1},{pile:'found',idx:fs});return;}}
+      for(t=0;t<G.tab.length;t++){c=G.tab[t];if(c.length){id=c[c.length-1];fs=Rules.cfFoundSlot(G,id);if(fs>=0&&isSafeToFound(id,m)){cfMove({pile:'tab',idx:t,pos:c.length-1},{pile:'found',idx:fs});return;}}}
+    }
+  },110);
+}
 function newGame(){
-  resetHint();clearStockHint();
+  resetHint();clearStockHint();resetSeenStates();clearTimeout(smartAutoT);
   breakStreakIfAbandoned();
   clearTimeout(dealT1);clearTimeout(dealT2);clearTimeout(dealCoverT);clearTimeout(settleT);cancelAnimationFrame(dealRaf);board.classList.remove('dealing');if(dealCover)dealCover.hidden=true;
   cancelDrag();autoRun=false;won=false;busy=false;hist.length=0;pyrSel=null;autoPrompted=false;lostShown=false;
@@ -2265,10 +2468,11 @@ function afterMove(){
   }
   var gm=gameOf(G);
   if(gm.stuckCheck)gm.stuckCheck();
+  scheduleSmartAuto();
 }
 function undo(){
   if(!hist.length||won||busy)return;
-  resetHint();
+  resetHint();clearTimeout(smartAutoT);resetSeenStates();
   autoRun=false;pyrSel=null;lostShown=false;autoPrompted=false;
   $('#loseModal').hidden=true;
   G=JSON.parse(hist.pop());lift=new Set();SFX.flick();render();ui();
@@ -2353,7 +2557,7 @@ function stockHasNoMoves(){
   }
   if(m==='tri')return G.stock.length>0&&!triMoves().length;
   if(m==='golf')return G.stock.length>0&&!golfMoves().length;
-  if(m==='pyramid')return (G.stock.length>0||((G.recycles||0)<2&&G.waste.length>0))&&!pyrPairs().length;
+  if(m==='pyramid')return (G.stock.length>0||((prefs.pyrRedeals<0||(G.recycles||0)<prefs.pyrRedeals)&&G.waste.length>0))&&!pyrPairs().length;
   if(m==='spider')return spiderCanDeal()&&!spiderCandidates().some(function(x){return x.sc>0;});
   if(m==='canfield'){
     if(!G.stock.length&&!G.waste.length)return false;
@@ -2627,7 +2831,8 @@ function pyrDraw(){
   pyrSel=null;
   if(!G.stock.length){
     if(!G.waste.length){say('The stock is empty.');SFX.error();render();return;}
-    if((G.recycles||0)>=2){say('No stock recycles remaining (max 2).');SFX.error();render();return;}
+    var maxRec=prefs.pyrRedeals;
+    if(maxRec>=0&&(G.recycles||0)>=maxRec){say(maxRec===0?'No stock recycles allowed.':'No stock recycles remaining (max '+maxRec+').');SFX.error();render();return;}
     snapshot();
     if(G.waste.length>3)board.classList.add('dealing');
     while(G.waste.length){var w=G.waste.pop();G.up[w]=false;G.stock.push(w);}
@@ -2636,7 +2841,8 @@ function pyrDraw(){
     G.score=Math.max(0,G.score-pen);
     G.moves++;lift=new Set(G.stock);SFX.flip();
     render();pyrAfter();
-    say('Warning: Stock recycled (-'+pen+' pts penalty, '+(2-G.recycles)+' recycle left).',true);
+    var leftMsg=maxRec<0?'unlimited recycles left':(maxRec-G.recycles)+' recycle'+(maxRec-G.recycles===1?'':'s')+' left';
+    say('Warning: Stock recycled (-'+pen+' pts penalty, '+leftMsg+').',true);
     showPenaltyPop(colX(0),0,'-'+pen);
     return;
   }
@@ -2697,7 +2903,7 @@ function pyrClickCard(id){
 function pyrAfter(){
   ui();settle();
   if(G.p.every(function(v){return v<0;})){G.score+=100;ui();win();return;}
-  if(Rules.pyrLost(G))showLost('No pairs left to remove.');
+  if(Rules.pyrLost(G,prefs.pyrRedeals))showLost('No pairs left to remove.');
 }
 function pyrHint(){
   var pairs=pyrPairs();
@@ -3037,7 +3243,9 @@ function freeAfter(){
   var can=fcCanAuto();
   $('#auto').hidden=!can;
   if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
-  if(fcEmptyCells()===0&&!fcMoves().length)showLost('No free cells or legal moves remain.');
+  if(fcEmptyCells()===0&&!fcMoves().length){showLost('No free cells or legal moves remain.');return;}
+  checkLoopWarning();
+  scheduleSmartAuto();
 }
 function freeHint(){
   var m=fcMoves().sort(function(a,b){return a.pr-b.pr;});
@@ -3157,7 +3365,9 @@ function bakersAfter(){
   var can=fcCanAuto();
   $('#auto').hidden=!can;
   if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
-  if(fcEmptyCells()===0&&!Rules.bgMoves(G).length)showLost('No free cells or legal moves remain.');
+  if(fcEmptyCells()===0&&!Rules.bgMoves(G).length){showLost('No free cells or legal moves remain.');return;}
+  checkLoopWarning();
+  scheduleSmartAuto();
 }
 function bakersHint(){
   var m=Rules.bgMoves(G).sort(function(a,b){return a.pr-b.pr;});
@@ -3357,12 +3567,48 @@ function cfMove(loc,to){
   if(POS[run[0]]&&to.pile==='found'&&G.found[to.idx].length===13&&!G.found.every(function(p){return p.length===13;}))burstFx(POS[run[0]].x,POS[run[0]].y);
   cfAfter();
 }
+function cfHasAnyMove(){
+  var t,t2,pos,id;
+  if(G.reserve.length){
+    id=G.reserve[G.reserve.length-1];
+    if(Rules.cfFoundSlot(G,id)>=0)return true;
+    for(t=0;t<4;t++)if(Rules.cfCanTab(G,id,t))return true;
+  }
+  if(G.waste.length){
+    id=G.waste[G.waste.length-1];
+    if(Rules.cfFoundSlot(G,id)>=0)return true;
+    for(t=0;t<4;t++)if(Rules.cfCanTab(G,id,t))return true;
+  }
+  for(t=0;t<4;t++){
+    var c=G.tab[t];if(!c.length)continue;
+    id=c[c.length-1];
+    if(Rules.cfFoundSlot(G,id)>=0)return true;
+    for(pos=0;pos<c.length;pos++){
+      if(!Rules.cfRun(G,t,pos))continue;
+      id=c[pos];
+      for(t2=0;t2<4;t2++){
+        if(t2===t||!Rules.cfCanTab(G,id,t2))continue;
+        if(!G.tab[t2].length&&pos===0)continue;
+        return true;
+      }
+    }
+  }
+  var pool=G.stock.concat(G.waste.slice().reverse());
+  for(var i=0;i<pool.length;i++){
+    var cid=pool[i];
+    if(Rules.cfFoundSlot(G,cid)>=0)return true;
+    for(t=0;t<4;t++)if(Rules.cfCanTab(G,cid,t))return true;
+  }
+  return false;
+}
 function cfAfter(){
   ui();settle();
   if(G.found.every(function(p){return p.length===13;})){$('#auto').hidden=true;win();return;}
   var can=Rules.cfCanAuto(G);
   $('#auto').hidden=!can;
-  if(can){say('Every card is face up. Auto-finish will play it out.');promptAutoComplete();}
+  if(can){say('Every card is face up. Auto-finish will play it out.');promptAutoComplete();return;}
+  if(!cfHasAnyMove()){showLost('No legal moves remain in the deck or tableau.');return;}
+  scheduleSmartAuto();
 }
 function pdCanfield(e){
   var ce=e.target.closest('.card');
@@ -3529,23 +3775,31 @@ function ftPileArr(l){
 }
 function ftDraw(){
   if(won||busy)return;
-  if(!G.stock.length){say('The stock is empty.');SFX.error();return;}
+  if(!G.stock.length){
+    if(prefs.fortyRedeal&&!(G.recycles||0)&&G.waste.length){
+      snapshot();
+      while(G.waste.length){var w=G.waste.pop();G.up[w]=false;G.stock.push(w);}
+      G.recycles=1;G.moves++;lift=new Set(G.stock);SFX.flip();
+      say('Stock recycled (1 redeal used).');render();ftAfter();return;
+    }
+    say('The stock is empty.');SFX.error();return;
+  }
   snapshot();
   var id=G.stock.pop();G.up[id]=true;G.waste.push(id);
   G.moves++;lift=new Set([id]);SFX.flip();say('');render();ftAfter();
 }
 function ftMove(loc,to){
   snapshot();
-  var src=ftPileArr(loc),id=src.pop();
+  var src=ftPileArr(loc),run=src.splice(loc.pos),id=run[0];
   var dst=to.pile==='found'?G.found[to.idx]:G.tab[to.idx];
-  dst.push(id);
+  Array.prototype.push.apply(dst,run);
   if(to.pile==='found'){G.score+=10;SFX.flick();}
   else{
     if(loc.pile==='waste')G.score+=5;
     if(loc.pile==='found')G.score=Math.max(0,G.score-15);
     SFX.slide();
   }
-  G.moves++;lift=new Set([id]);say('');render();
+  G.moves++;lift=new Set(run);say('');render();
   if(POS[id]&&to.pile==='found'&&R(id)===13&&!G.found.every(function(p){return p.length===13;}))burstFx(POS[id].x,POS[id].y);
   ftAfter();
 }
@@ -3555,7 +3809,8 @@ function ftAfter(){
   var can=Rules.ftCanAuto(G);
   $('#auto').hidden=!can;
   if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
-  if(!G.stock.length&&!Rules.ftMoves(G).length)showLost('No stock cards or legal moves remain.');
+  var canRedeal=prefs.fortyRedeal&&!(G.recycles||0)&&G.waste.length>0;
+  if(!G.stock.length&&!canRedeal&&!Rules.ftMoves(G,!!prefs.fortySeq).length)showLost('No stock cards or legal moves remain.');
 }
 function pdForty(e){
   var ce=e.target.closest('.card');
@@ -3564,8 +3819,8 @@ function pdForty(e){
   if(!loc)return;
   if(loc.pile==='stock'){ftDraw();return;}
   var arr=ftPileArr(loc);
-  if(loc.pos!==arr.length-1){shakeCard(id);return;}
-  beginDrag(e,id,loc,[id]);
+  if(loc.pos!==arr.length-1&&!(prefs.fortySeq&&loc.pile==='tab'&&Rules.ftRun(G,loc.idx,loc.pos))){shakeCard(id);return;}
+  beginDrag(e,id,loc,arr.slice(loc.pos));
 }
 function markTargetsForty(d){
   var id=d.ids[0];
@@ -3710,8 +3965,34 @@ function scMove(loc,tgt){
 }
 function scAfter(){
   ui();settle();say('');
-  if(G.done.length===4){win();return;}
+  if(G.done.length===4){$('#auto').hidden=true;win();return;}
+  var can=Rules.scCanAuto(G);
+  $('#auto').hidden=!can;
+  if(can){say('All cards are ordered. Auto-finish will collect them.');promptAutoComplete();return;}
   if(!G.stock.length&&!Rules.scMoves(G).length)showLost('No stock cards or legal moves remain.');
+}
+function scAutoFinish(){
+  if(autoRun||won)return;
+  autoRun=true;
+  (function step(){
+    if(!autoRun||won){autoRun=false;return;}
+    var got=Rules.scCollect(G);
+    if(got.length){SFX.flick();render();ui();settle();if(G.done.length===4){autoRun=false;$('#auto').hidden=true;win();return;}setTimeout(step,140);return;}
+    var moved=false,t,t2,pos,id;
+    for(t=0;t<7&&!moved;t++){
+      var c=G.tab[t];if(!c.length)continue;
+      for(pos=0;pos<c.length&&!moved;pos++){
+        id=c[pos];
+        if(pos>0&&S(c[pos-1])===S(id)&&R(c[pos-1])===R(id)+1)continue;
+        for(t2=0;t2<7;t2++){
+          if(t2===t||!Rules.scCanTab(G,id,t2))continue;
+          if(!G.tab[t2].length&&pos===0)continue;
+          scMove({pile:'tab',idx:t,pos:pos},{pile:'tab',idx:t2});moved=true;break;
+        }
+      }
+    }
+    if(moved)setTimeout(step,110);else autoRun=false;
+  })();
 }
 function pdScorpion(e){
   var ce=e.target.closest('.card');
@@ -4011,7 +4292,9 @@ function eoAfter(){
   var can=Rules.eoCanAuto(G);
   $('#auto').hidden=!can;
   if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
-  if(fcEmptyCells()===0&&!Rules.eoMoves(G).length)showLost('No free cells or legal moves remain.');
+  if(fcEmptyCells()===0&&!Rules.eoMoves(G).length){showLost('No free cells or legal moves remain.');return;}
+  checkLoopWarning();
+  scheduleSmartAuto();
 }
 function eoAutoFinish(){
   if(autoRun||won)return;
@@ -4122,8 +4405,29 @@ function bisMove(loc,tgt){
 function bisAfter(){
   ui();settle();say('');
   var done=true;for(var f=0;f<4;f++)if(G.foundUp[f].length+G.foundDown[f].length<13){done=false;break;}
-  if(done){G.score+=100;ui();win();return;}
-  if(!Rules.bisMoves(G).length)showLost('No legal moves remain.');
+  if(done){$('#auto').hidden=true;G.score+=100;ui();win();return;}
+  var can=Rules.bisCanAuto(G);
+  $('#auto').hidden=!can;
+  if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
+  if(!Rules.bisMoves(G).length){showLost('No legal moves remain.');return;}
+  checkLoopWarning();
+}
+function bisAutoFinish(){
+  if(autoRun||won)return;
+  autoRun=true;
+  (function step(){
+    if(!autoRun||won){autoRun=false;return;}
+    var moved=false;
+    for(var t=0;t<13&&!moved;t++){
+      var c=G.tab[t];if(!c.length)continue;
+      var id=c[c.length-1];
+      for(var f=0;f<4;f++){
+        if(Rules.bisCanUp(G,id,f)){bisMove({pile:'tab',idx:t,pos:c.length-1},{pile:'up',idx:f});moved=true;break;}
+        if(Rules.bisCanDown(G,id,f)){bisMove({pile:'tab',idx:t,pos:c.length-1},{pile:'down',idx:f});moved=true;break;}
+      }
+    }
+    if(moved)setTimeout(step,95);else autoRun=false;
+  })();
 }
 function pdBisley(e){
   var ce=e.target.closest('.card');if(!ce)return;
@@ -4213,7 +4517,8 @@ function casAfter(){
   var can=G.tab.every(function(c){for(var i=0;i<c.length-1;i++)if(R(c[i])<R(c[i+1]))return false;return true;});
   $('#auto').hidden=!can;
   if(can){say('All rows are ordered. Auto-finish will play it out.');promptAutoComplete();return;}
-  if(!Rules.casMoves(G).length)showLost('No legal moves remain.');
+  if(!Rules.casMoves(G).length){showLost('No legal moves remain.');return;}
+  checkLoopWarning();
 }
 function casAutoFinish(){
   if(autoRun||won)return;
@@ -4309,16 +4614,52 @@ function belleMove(loc,tgt){
   if(POS[id]&&tgt.pile==='found'&&R(id)===13&&!G.found.every(full13))burstFx(POS[id].x,POS[id].y);
   belleAfter();
 }
+function belleAutoFinish(){
+  if(autoRun||won)return;
+  autoRun=true;
+  (function step(){
+    if(!autoRun||won){autoRun=false;return;}
+    var moved=false;
+    for(var f=0;f<18&&!moved;f++){
+      var fan=G.fans[f];if(!fan.length)continue;
+      var id=fan[fan.length-1];
+      if(fcFoundFits(id)){belleMove({pile:'fan',idx:f,pos:fan.length-1},{pile:'found',idx:S(id)});moved=true;}
+    }
+    if(moved)setTimeout(step,95);else autoRun=false;
+  })();
+}
 function belleAfter(){
   ui();settle();
   if(G.found.every(full13)){$('#auto').hidden=true;win();return;}
-  if((G.redeals||0)<=0&&!Rules.belleMoves(G).length)showLost('No redeals or legal moves remain.');
+  var can=Rules.belleCanAuto(G);
+  $('#auto').hidden=!can;
+  if(can){say('Every card can go up. Auto-finish will play it out.');promptAutoComplete();return;}
+  if((G.redeals||0)<=0&&!Rules.belleMoves(G).length){
+    if(prefs.belleMerci&&!G.merciUsed&&G.fans.some(function(fan){return fan.length>1;})){
+      say('No moves left — click any buried card to use your Merci.',true);
+      return;
+    }
+    showLost('No redeals or legal moves remain.');
+  }
 }
 function pdBelle(e){
   var ce=e.target.closest('.card');
   if(!ce){if(e.target.closest('.slot.stock'))belleRedeal();return;}
   var id=+ce.dataset.id;
-  for(var f=0;f<18;f++){var fan=G.fans[f];if(fan.length&&fan[fan.length-1]===id){beginDrag(e,id,{pile:'fan',idx:f,pos:fan.length-1},[id]);return;}}
+  for(var f=0;f<18;f++){
+    var fan=G.fans[f],pos=fan.indexOf(id);
+    if(pos<0)continue;
+    if(pos===fan.length-1){beginDrag(e,id,{pile:'fan',idx:f,pos:pos},[id]);return;}
+    if(prefs.belleMerci&&!G.merciUsed&&(G.redeals||0)<=0&&!Rules.belleMoves(G).length){
+      snapshot();
+      fan.splice(pos,1);fan.push(id);
+      G.merciUsed=true;G.moves++;lift=new Set([id]);SFX.flip();
+      render();belleAfter();
+      say('Merci used: pulled '+nm(id)+' to the top.');
+      return;
+    }
+    return;
+  }
 }
 function markTargetsBelle(d){
   var id=d.ids[0];
@@ -4979,8 +5320,26 @@ function syncSettingsUI(){
   document.querySelectorAll('#autoPromptSeg button').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.autoprompt==='on')===prefs.autoPrompt));
   });
+  document.querySelectorAll('#smartAutoSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.smartauto==='on')===prefs.smartAutoMove));
+  });
   document.querySelectorAll('#singleClickSeg button').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.singleclick==='on')===prefs.singleClick));
+  });
+  document.querySelectorAll('#golfWrapSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.golfwrap==='on')===prefs.golfWrap));
+  });
+  document.querySelectorAll('#belleMerciSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.bellemerci==='on')===prefs.belleMerci));
+  });
+  document.querySelectorAll('#fortyRedealSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.fortyredeal==='on')===prefs.fortyRedeal));
+  });
+  document.querySelectorAll('#fortySeqSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.fortyseq==='on')===prefs.fortySeq));
+  });
+  document.querySelectorAll('#pyrRedealsSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String(+b.dataset.pyrredeals===prefs.pyrRedeals));
   });
 }
 function showSettings(){
@@ -5007,6 +5366,45 @@ $('#volumeSlider').addEventListener('change',function(){
 document.querySelectorAll('#autoPromptSeg button').forEach(function(b){
   b.addEventListener('click',function(){
     prefs.autoPrompt=(b.dataset.autoprompt==='on');
+    savePrefs();syncSettingsUI();
+  });
+});
+document.querySelectorAll('#smartAutoSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.smartAutoMove=(b.dataset.smartauto==='on');
+    savePrefs();syncSettingsUI();
+    if(prefs.smartAutoMove)scheduleSmartAuto();
+  });
+});
+document.querySelectorAll('#golfWrapSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.golfWrap=(b.dataset.golfwrap==='on');
+    savePrefs();syncSettingsUI();
+    if(G&&G.mode==='golf')golfAfter();
+  });
+});
+document.querySelectorAll('#belleMerciSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.belleMerci=(b.dataset.bellemerci==='on');
+    savePrefs();syncSettingsUI();
+    if(G&&G.mode==='belle')belleAfter();
+  });
+});
+document.querySelectorAll('#fortyRedealSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.fortyRedeal=(b.dataset.fortyredeal==='on');
+    savePrefs();syncSettingsUI();
+  });
+});
+document.querySelectorAll('#fortySeqSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.fortySeq=(b.dataset.fortyseq==='on');
+    savePrefs();syncSettingsUI();
+  });
+});
+document.querySelectorAll('#pyrRedealsSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.pyrRedeals=+b.dataset.pyrredeals;
     savePrefs();syncSettingsUI();
   });
 });
@@ -5290,7 +5688,7 @@ defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,dra
     ['Shortcuts',['Double-click a card to send it to the best place. Press Spacebar to draw, U to undo, and H for a hint.']]
   ]}});
 defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:true,state:{cards:52,fields:{stock:'pile',tab:'piles:7',done:'runs:13'}},name:'Scorpion',difficulty:'Hard',sel:'scorpion',hasStock:true,
-  layout:layoutKlondike,render:renderScorpion,deal:function(){dealScorpion(shuffledDeck(52));},draw:scDraw,hint:scHint,auto:scAuto,
+  layout:layoutKlondike,render:renderScorpion,deal:function(){dealScorpion(shuffledDeck(52));},draw:scDraw,hint:scHint,auto:scAuto,autoFinish:scAutoFinish,
   pointerDown:pdScorpion,markTargets:markTargetsScorpion,pickTarget:pickTargetScorpion,drop:scMove,
   stockPos:stockPosDefault,winText:'All four suits are completed from king down to ace.',
   winOrder:function(){var o=[];for(var r=13;r>=1;r--)G.done.forEach(function(run){o.push(run[13-r]);});return o;},
@@ -5312,7 +5710,7 @@ defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){r
     ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']],
     ['Shortcuts',['Press U to undo and H for a hint.']]
   ]}});
-defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},name:'Russian Solitaire',difficulty:'Hard',sel:'russian',
+defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position.'),name:'Russian Solitaire',difficulty:'Hard',sel:'russian',
   layout:layoutKlondike,render:renderYukon,deal:function(){dealRussian(shuffledDeck(52));},hint:rsHint,auto:rsAuto,autoFinish:tableauAutoFinish,
   pointerDown:pdKlondike,markTargets:markTargetsRussian,pickTarget:pickTargetRussian,drop:moveRun,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:foundWinX,
@@ -5343,7 +5741,7 @@ defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{car
     ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
   ]}});
 defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},bfoundDown:{n:4,html:function(){return '<span class="k">K</span>';}},btab:{n:13}},draggable:true,state:{cards:52,fields:{foundUp:'piles:4',foundDown:'piles:4',tab:'piles:13'}},name:'Bisley',difficulty:'Medium',sel:'bisley',
-  layout:layoutBisley,render:renderBisley,deal:function(){dealBisley(shuffledDeck(52));},hint:bisHint,auto:bisAuto,
+  layout:layoutBisley,render:renderBisley,deal:function(){dealBisley(shuffledDeck(52));},hint:bisHint,auto:bisAuto,autoFinish:bisAutoFinish,
   pointerDown:pdBisley,markTargets:markTargetsBisley,pickTarget:pickTargetBisley,drop:bisMove,
   stockPos:stockPosDefault,winText:'All four suits met in the middle.',winStartX:function(id){return colX(S(id));},
   resumable:function(d){for(var f=0;f<4;f++)if(d.foundUp[f].length+d.foundDown[f].length<13)return true;return false;},rules:{title:'Bisley rules',goal:'Move all 52 cards onto the four Ace-up and four King-down foundations until each suit meets in the middle.',sections:[
@@ -5363,7 +5761,7 @@ defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:tr
     ['Shortcuts',['Double-click a card to send it to a foundation or row. Press U to undo and H for a hint.']]
   ]}});
 defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fields:{found:'piles:4',fans:'piles:18'}},name:'La Belle Lucie',difficulty:'Hard',sel:'belle',hasStock:true,stockCount:function(){return G.redeals||0;},
-  layout:layoutBelle,render:renderBelle,deal:function(){dealBelle(shuffledDeck(52));},draw:belleRedeal,hint:belleHint,auto:belleAuto,
+  layout:layoutBelle,render:renderBelle,deal:function(){dealBelle(shuffledDeck(52));},draw:belleRedeal,hint:belleHint,auto:belleAuto,autoFinish:belleAutoFinish,
   pointerDown:pdBelle,markTargets:markTargetsBelle,pickTarget:pickTargetBelle,drop:belleMove,
   stockPos:stockPosDefault,winText:STD_WIN,winStartX:function(id){return colX(2+S(id));},
   resumable:function(d){return !d.found.every(full13);},rules:{title:'La Belle Lucie rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
