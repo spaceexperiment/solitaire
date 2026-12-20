@@ -333,8 +333,10 @@ body::before{
 .card.dragging .face{box-shadow:0 14px 28px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.3)}
 .card.drop .face{box-shadow:0 0 0 2px var(--brass),0 0 16px 3px rgba(226,184,106,.65)}
 .card.selected .face{box-shadow:0 0 0 2.5px #ffe08a,0 0 20px 5px rgba(255,215,110,.85)}
-.board .slot.hint,.board .slot.stock-hint{z-index:5;border-style:solid;border-color:#ffe3a3;background:rgba(226,184,106,.18);box-shadow:0 0 20px rgba(226,184,106,.55)}
-.card.hint .face,.card.hint .back,.card.stock-hint .face,.card.stock-hint .back{box-shadow:0 0 0 3px #ffe3a3,0 0 22px 6px rgba(226,184,106,.9)}
+.board .slot.hint{z-index:5;border-style:solid;border-color:#ffe3a3;background:rgba(226,184,106,.18);box-shadow:0 0 20px rgba(226,184,106,.55)}
+.board .slot.stock-hint{z-index:5;border-style:solid;border-color:rgba(255,227,163,.5);background:rgba(226,184,106,.09);box-shadow:0 0 16px rgba(226,184,106,.28)}
+.card.hint .face,.card.hint .back{box-shadow:0 0 0 3px #ffe3a3,0 0 22px 6px rgba(226,184,106,.9)}
+.card.stock-hint .face,.card.stock-hint .back{box-shadow:0 0 0 2px rgba(255,227,163,.5),0 0 18px 4px rgba(226,184,106,.45)}
 .card.shake .inner{animation:shake .32s}
 @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 #hintArrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2500;overflow:visible;opacity:0;transition:opacity .45s ease}
@@ -734,6 +736,16 @@ body::before{
       <div class="seg" id="singleClickSeg" role="group" aria-label="Single-click to move toggle">
         <button type="button" data-singleclick="on" aria-pressed="false">On</button>
         <button type="button" data-singleclick="off" aria-pressed="true">Off</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <div>
+        <div class="setting-label">Stock Highlight</div>
+        <div class="setting-sub">Highlight the stock pile when no other moves are available</div>
+      </div>
+      <div class="seg" id="stockHighlightSeg" role="group" aria-label="Stock highlight toggle">
+        <button type="button" data-stockhighlight="on" aria-pressed="true">On</button>
+        <button type="button" data-stockhighlight="off" aria-pressed="false">Off</button>
       </div>
     </div>
 
@@ -1551,6 +1563,7 @@ var prefs={
   autoPrompt:true,
   smartAutoMove:false,
   singleClick:false,
+  stockHighlight:true,
   golfWrap:false,
   belleMerci:false,
   fortyRedeal:false,
@@ -1570,6 +1583,7 @@ function loadPrefs(){
       if(typeof p.autoPrompt==='boolean')prefs.autoPrompt=p.autoPrompt;
       if(typeof p.smartAutoMove==='boolean')prefs.smartAutoMove=p.smartAutoMove;
       if(typeof p.singleClick==='boolean'){prefs.singleClick=p.singleClick;hasSingleClick=true;}
+    if(typeof p.stockHighlight==='boolean')prefs.stockHighlight=p.stockHighlight;
       if(typeof p.golfWrap==='boolean')prefs.golfWrap=p.golfWrap;
       if(typeof p.belleMerci==='boolean')prefs.belleMerci=p.belleMerci;
       if(typeof p.fortyRedeal==='boolean')prefs.fortyRedeal=p.fortyRedeal;
@@ -2527,7 +2541,9 @@ function clearHint(){
   document.querySelectorAll('.hint').forEach(function(n){n.classList.remove('hint','hint-fade');});
   if(hintArrowEl){hintArrowEl.classList.remove('on','fade');}
 }
+var stockHintTimer=0,stockHintShown=false,stockHintMoves=-1,STOCK_HINT_DELAY=10000;
 function clearStockHint(){
+  clearTimeout(stockHintTimer);stockHintTimer=0;stockHintShown=false;stockHintMoves=-1;
   document.querySelectorAll('.stock-hint').forEach(function(n){n.classList.remove('stock-hint');});
 }
 function stockHasNoMoves(){
@@ -2585,8 +2601,9 @@ function stockHasNoMoves(){
   if(m==='montecarlo')return (Rules.mcCanCompact(G)||(G.stock.length>0&&G.grid.some(function(v){return v<0;})))&&!Rules.mcPairs(G).length;
   return false;
 }
-function syncStockHint(){
-  if(!stockHasNoMoves()){clearStockHint();return;}
+function applyStockHint(){
+  if(!prefs.stockHighlight||!stockHasNoMoves()){clearStockHint();return;}
+  stockHintShown=true;
   var targets=[];
   if(slots.stock)targets.push(slots.stock);
   if(G.stock&&G.stock.length)targets.push(els[G.stock[G.stock.length-1]]);
@@ -2594,6 +2611,19 @@ function syncStockHint(){
     if(targets.indexOf(n)<0)n.classList.remove('stock-hint');
   });
   targets.forEach(function(n){if(n)n.classList.add('stock-hint');});
+}
+function syncStockHint(){
+  if(!prefs.stockHighlight||!stockHasNoMoves()){clearStockHint();return;}
+  if(stockHintMoves!==G.moves){
+    clearStockHint();
+    stockHintMoves=G.moves;
+  }
+  if(stockHintShown){applyStockHint();return;}
+  if(stockHintTimer)return;
+  stockHintTimer=setTimeout(function(){
+    stockHintTimer=0;
+    applyStockHint();
+  },STOCK_HINT_DELAY);
 }
 function resetHint(){hintIdx=0;clearHint();}
 function pickHint(list){
@@ -5323,6 +5353,9 @@ function syncSettingsUI(){
   document.querySelectorAll('#smartAutoSeg button').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.smartauto==='on')===prefs.smartAutoMove));
   });
+  document.querySelectorAll('#stockHighlightSeg button').forEach(function(b){
+    b.setAttribute('aria-pressed',String((b.dataset.stockhighlight==='on')===prefs.stockHighlight));
+  });
   document.querySelectorAll('#singleClickSeg button').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.singleclick==='on')===prefs.singleClick));
   });
@@ -5374,6 +5407,13 @@ document.querySelectorAll('#smartAutoSeg button').forEach(function(b){
     prefs.smartAutoMove=(b.dataset.smartauto==='on');
     savePrefs();syncSettingsUI();
     if(prefs.smartAutoMove)scheduleSmartAuto();
+  });
+});
+document.querySelectorAll('#stockHighlightSeg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    prefs.stockHighlight=(b.dataset.stockhighlight==='on');
+    savePrefs();syncSettingsUI();
+    syncStockHint();
   });
 });
 document.querySelectorAll('#golfWrapSeg button').forEach(function(b){
