@@ -111,6 +111,7 @@ body::before{
 .seg button{font:700 .76rem var(--font-ui);letter-spacing:.03em;color:var(--text);background:transparent;border:0;padding:.46rem .74rem;min-height:34px;cursor:pointer}
 .seg button+button{border-left:1px solid rgba(0,0,0,.18)}
 .seg button[aria-pressed="true"]{background:var(--brass);color:#2a1a0c}
+.bar .stat span{color:var(--text)}
 
 .status{min-height:2.2rem;margin:8px 4px 6px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 12px;color:var(--muted);font-size:.86rem;text-align:center}
 .status #msg{
@@ -563,13 +564,17 @@ body::before{
   .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
   .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
   #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .stats{width:100%;gap:4px;justify-content:space-between;padding:1px 0}
-  .stat{min-width:0;flex:1;text-align:center}
+  .stats{display:flex;flex-direction:column;width:100%;gap:4px;padding:1px 0}
+  .stat{width:100%;min-width:0;flex:none;text-align:center}
   .stat span{font-size:.55rem}
   .stat b{font-size:.88rem}
-  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
+  .actions{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;flex:1 1 auto;min-height:0}
   .action-sep{display:none}
-  .actions #new,.actions .seg{grid-column:1 / -1;width:100%}
+  .actions .btn,.actions .seg{width:100%;flex:0 0 auto}
+  .actions #drawSeg,.actions #suitSeg{order:0}
+  .actions #rules{order:1;margin-top:auto}
+  .actions #statsBtn{order:2}
+  .actions #settingsBtn{order:3}
   .btn{padding:.22rem .26rem;font-size:.64rem;min-height:28px;text-align:center;border-radius:7px}
   .btn.icon-btn{padding:.22rem;min-width:0;width:100%}
   .btn.icon-btn svg{width:14px;height:14px}
@@ -695,6 +700,15 @@ body::before{
 <div class="modal" id="settingsModal" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="settitle">
     <h2 id="settitle">Settings</h2>
+    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;border-bottom:none;padding-top:2px">
+      <div>
+        <div class="setting-label">Theme</div>
+        <div class="setting-sub">Cohesive table wallpaper, card back, and card face pairs</div>
+      </div>
+      <div class="swatch-grid" id="themeGrid" style="max-height:260px"></div>
+    </div>
+
+    <h3>General Settings</h3>
     <div class="setting-row">
       <div>
         <div class="setting-label">Audio Volume</div>
@@ -738,7 +752,8 @@ body::before{
         <button type="button" data-singleclick="off" aria-pressed="true">Off</button>
       </div>
     </div>
-    <div class="setting-row">
+
+    <div class="setting-row" style="border-bottom:none">
       <div>
         <div class="setting-label">Stock Highlight</div>
         <div class="setting-sub">Highlight the stock pile when no other moves are available</div>
@@ -749,6 +764,7 @@ body::before{
       </div>
     </div>
 
+    <h3>Game Specific</h3>
     <div class="setting-row">
       <div>
         <div class="setting-label">Golf A–K Wrap</div>
@@ -793,7 +809,7 @@ body::before{
       </div>
     </div>
 
-    <div class="setting-row">
+    <div class="setting-row" style="border-bottom:none">
       <div>
         <div class="setting-label">Pyramid Redeals</div>
         <div class="setting-sub">Maximum times the waste pile can recycle</div>
@@ -803,14 +819,6 @@ body::before{
         <button type="button" data-pyrredeals="2" aria-pressed="true">2</button>
         <button type="button" data-pyrredeals="-1" aria-pressed="false">∞</button>
       </div>
-    </div>
-
-    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;border-bottom:none">
-      <div>
-        <div class="setting-label">Theme</div>
-        <div class="setting-sub">Cohesive table wallpaper, card back, and card face pairs</div>
-      </div>
-      <div class="swatch-grid" id="themeGrid" style="max-height:260px"></div>
     </div>
 
     <button class="btn primary close-btn" id="setclose" type="button">Done</button>
