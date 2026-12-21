@@ -4766,7 +4766,7 @@ function belleHint(){
     if(b.tgt.pile==='found'){say('Send the '+nm(b.id)+' up to its foundation.');flash([els[b.id],slots.found[b.tgt.idx]]);}
     else{var top=G.fans[b.tgt.idx][G.fans[b.tgt.idx].length-1];say('Move the '+nm(b.id)+' onto the '+nm(top)+'.');flash([els[b.id],els[top]]);}
   }else if((G.redeals||0)>0){
-    say('No plays left. Click the redeal slot (or press Spacebar) to reshuffle.');flash([slots.stock]);
+    say('No plays left. Click the redeal slot to reshuffle.');flash([slots.stock]);
   }else say('No moves left. Undo a few moves or start a new deal.');
 }
 
@@ -4919,7 +4919,7 @@ function mcHint(){
     var p=pickHint(pairs),id1=G.grid[p[0]],id2=G.grid[p[1]];
     say('Pair the '+nm(id1)+' with the adjacent '+nm(id2)+'.');flash([els[id1],els[id2]]);
   }else if(Rules.mcCanCompact(G)||(G.stock.length&&G.grid.some(function(v){return v<0;}))){
-    say('Click the stock (or press Spacebar) to compact and deal.');flash([slots.stock]);
+    say('Click the stock to compact and deal.');flash([slots.stock]);
   }else say('No moves left. Undo a few moves or start a new deal.');
 }
 
@@ -5719,9 +5719,8 @@ defGame({key:'klondike',slots:['stock','waste','found','tab'],draggable:true,sta
   winText:STD_WIN,winStartX:foundWinX,resumable:function(d){return !d.found.every(full13);},rules:{title:'Klondike rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Seven columns hold 1 to 7 cards. Only the top card of each column starts face up.','Cards you have not played sit in the stock, top left.']],
     ['Moving cards',['Build columns downward in alternating colors, for example a red 6 on a black 7.','Drag the top card of a run to move the whole run together.','Only a King, or a run that starts with a King, can go into an empty column.','Foundations start with an Ace and go up in the same suit. You can also move a foundation card back to a column.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over 1 or 3 cards, depending on the Draw setting.','When the stock runs out, recycling the waste pile costs -100 pts (Draw 1) or -20 pts (Draw 3).']],
-    ['Scoring',['+10 for a card to a foundation, +5 for a waste card to a column, +5 for turning a card face up.','-15 for taking a card back from a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to turn over 1 or 3 cards, depending on the Draw setting.','When the stock runs out, recycling the waste pile costs -100 pts (Draw 1) or -20 pts (Draw 3).']],
+    ['Scoring',['+10 for a card to a foundation, +5 for a waste card to a column, +5 for turning a card face up.','-15 for taking a card back from a foundation.']]
   ]}});
 defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{t:'pile?:28',stock:'pile',waste:'pile'}},name:'Tri-Peaks',difficulty:'Easy',sel:'tripeaks',hasStock:true,streak:true,
   layout:layoutTri,render:renderTri,deal:function(){dealTri(shuffledDeck(52));},draw:triDraw,hint:triHint,
@@ -5729,9 +5728,8 @@ defGame({key:'tri',slots:['stock','waste'],stockIcon:false,state:{cards:52,field
   winText:'All three peaks are cleared.',winStartX:function(id){return colX(1.5+3*(S(id)%3));},
   resumable:function(d){return d.t.some(function(v){return v>=0;});},rules:{title:'Tri-Peaks rules',goal:'Clear all 28 cards from the three overlapping peaks.',sections:[
     ['How to play',['Click any uncovered card one rank higher or lower than the waste pile. Kings and Aces wrap around.']],
-    ['The stock',['Click the stock (or press Spacebar) to draw a new card. Stock cannot be recycled.']],
-    ['Scoring',['Streak points: 5, 10, 15... per consecutive play. Clearing a peak earns +100.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to draw a new card. Stock cannot be recycled.']],
+    ['Scoring',['Streak points: 5, 10, 15... per consecutive play. Clearing a peak earns +100.']]
   ]}});
 defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:true,cards:104,suitMap:spiderMap,state:{cards:104,fields:{tab:'piles:10',stock:'pile',done:'runs:13'}},name:'Spider',difficulty:'Easy / Medium / Hard',sel:'spider',suitOption:true,hasStock:true,
   layout:layoutSpider,render:renderSpider,deal:dealSpider,draw:spiderDeal,hint:spiderHint,auto:spiderAuto,
@@ -5743,9 +5741,8 @@ defGame({key:'spider',slots:['stock','sfound','stab'],stockIcon:false,draggable:
   resumable:function(d){return d.done.length<8;},rules:{title:'Spider rules',goal:'Build eight complete runs from King down to Ace, each in a single suit.',sections:[
     ['The table',['Two decks (104 cards). Ten columns hold 54 cards; 50 remain in the stock.']],
     ['Moving cards',['Place a card or suited run onto a card one rank higher regardless of suit. Only same-suit descending runs can be dragged together.']],
-    ['The stock',['Click the stock (or press Spacebar) to deal 10 cards onto the columns (-1 pt penalty). Every column must have at least one card first.']],
-    ['Scoring',['Start with 500 points, -1 per move or deal, +100 per completed run.']],
-    ['Shortcuts',['Double-click a card to move it to the best column. Press Spacebar to deal, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to deal 10 cards onto the columns (-1 pt penalty). Every column must have at least one card first.']],
+    ['Scoring',['Start with 500 points, -1 per move or deal, +100 per completed run.']]
   ]}});
 defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fields:{tab:'piles:7',stock:'pile',waste:'pile'}},name:'Golf',difficulty:'Hard',sel:'golf',hasStock:true,streak:true,
   layout:layoutGolf,render:renderGolf,deal:function(){dealGolf(shuffledDeck(52));},draw:golfDraw,hint:golfHint,
@@ -5753,9 +5750,8 @@ defGame({key:'golf',slots:['stock','waste'],stockIcon:false,state:{cards:52,fiel
   winText:'The whole tableau is cleared.',winStartX:function(){return colX(3.6);},
   resumable:function(d){return d.tab.some(function(c){return c.length>0;});},rules:{title:'Golf rules',goal:'Clear all 35 cards from the seven columns.',sections:[
     ['How to play',['Only the bottom card of each column is available.','Click an available card that is one rank higher or lower than the top card of the waste pile. Suits do not matter.','Kings and Aces do not connect.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over a new waste card. The stock holds 16 cards and cannot be recycled.']],
-    ['Scoring',['Each card in a row without drawing is worth 5, 10, 15, and so on. Clearing a column earns +50.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to turn over a new waste card. The stock holds 16 cards and cannot be recycled.']],
+    ['Scoring',['Each card in a row without drawing is worth 5, 10, 15, and so on. Clearing a column earns +50.']]
   ]}});
 defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:'FreeCell',difficulty:'Easy',sel:'freecell',
   layout:layoutFree,render:renderFree,deal:function(){dealFree(shuffledDeck(52));},hint:freeHint,auto:freeAuto,autoFinish:freeAutoFinish,
@@ -5764,8 +5760,7 @@ defGame({key:'free',slots:['found','fcell','ftab'],draggable:true,state:{cards:5
   resumable:function(d){return !d.found.every(full13);},rules:{title:'FreeCell rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Eight columns hold all 52 cards face up. Four free cells sit top left; four foundations sit top right.']],
     ['Moving cards',['Build columns downward in alternating colors. Any card can go into an empty column.','You can drag an ordered run as one move up to (empty free cells + 1) × 2^(empty columns) cards.']],
-    ['Scoring',['+10 for every card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 for every card sent to a foundation.']]
   ]}});
 defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position, even by shuffling cards between columns.'),name:'Yukon',difficulty:'Medium',sel:'yukon',
   layout:layoutKlondike,render:renderYukon,deal:function(){dealYukon(shuffledDeck(52));},hint:yukonHint,auto:yukonAuto,autoFinish:tableauAutoFinish,
@@ -5774,8 +5769,7 @@ defGame({key:'yukon',slots:['found','tab'],draggable:true,state:{cards:52,fields
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Yukon rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['All 52 cards are dealt into seven columns with no stock or waste pile.','The first column has 1 face-up card; columns 2 through 7 have 1 to 6 face-down cards topped by 5 face-up cards each.']],
     ['Moving cards',['Build columns downward in alternating colors (e.g. red 6 on black 7).','Unlike Klondike, you can grab ANY face-up card and move it together with all cards on top of it, even if they are not in sequence.','Only a King (and the cards above it) can move into an empty column.']],
-    ['Scoring',['+10 for each card sent to a foundation, +5 for revealing a face-down card, -15 for pulling a card back from a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to the best place for it.','Press U to undo and H for a hint. Auto-finish appears once every card is face up.']]
+    ['Scoring',['+10 for each card sent to a foundation, +5 for revealing a face-down card, -15 for pulling a card back from a foundation.']]
   ]}});
 defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:28',stock:'pile',waste:'pile',removed:'pile'}},name:'Pyramid',difficulty:'Hard',sel:'pyramid',hasStock:true,
   layout:layoutPyramid,render:renderPyramid,deal:function(){dealPyramid(shuffledDeck(52));},draw:pyrDraw,hint:pyrHint,
@@ -5784,9 +5778,8 @@ defGame({key:'pyramid',slots:['stock','waste'],state:{cards:52,fields:{p:'pile?:
   winText:'The entire pyramid is cleared.',winStartX:function(){return colX(3);},
   resumable:function(d){return d.p.some(function(v){return v>=0;});},rules:{title:'Pyramid rules',goal:'Clear all 28 cards from the 7-row pyramid by pairing cards that add up to 13.',sections:[
     ['How to play',['Only uncovered cards in the pyramid and the top card of the waste pile are available.','Kings (13) are removed with a single click.','Click two available cards whose ranks sum to 13 (Q+A, J+2, 10+3, 9+4, 8+5, 7+6) to remove both.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn a card onto the waste pile.','You may recycle the waste pile up to 2 times, at a -25 pt penalty per recycle.']],
-    ['Scoring',['+10 per card removed, +50 bonus for clearing a full row, +100 for clearing the pyramid.']],
-    ['Shortcuts',['Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to turn a card onto the waste pile.','You may recycle the waste pile up to 2 times, at a -25 pt penalty per recycle.']],
+    ['Scoring',['+10 per card removed, +50 bonus for clearing a full row, +100 for clearing the pyramid.']]
   ]}});
 defGame({key:'bakers',slots:['found','fcell','ftab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:8',stock:'pile'}},name:"Baker's Game",difficulty:'Medium',sel:'bakers',
   layout:layoutFree,render:renderFree,deal:function(){dealBakers(shuffledDeck(52));},hint:bakersHint,auto:bakersAuto,autoFinish:freeAutoFinish,
@@ -5795,8 +5788,7 @@ defGame({key:'bakers',slots:['found','fcell','ftab'],draggable:true,state:{cards
   resumable:function(d){return !d.found.every(full13);},rules:{title:"Baker's Game rules",goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Eight columns hold all 52 cards face up. Four free cells sit top left; four foundations sit top right.']],
     ['Moving cards',['Build columns downward by the SAME suit (unlike FreeCell, which alternates colors). Any card can go into an empty column.','You can drag a same-suit descending run as one move up to (empty free cells + 1) × 2^(empty columns) cards.']],
-    ['Scoring',['+10 for every card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 for every card sent to a foundation.']]
   ]}});
 defGame({key:'canfield',slots:['stock','waste','cfound','reserve','cftab'],slotKinds:{cfound:{n:4},reserve:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.22);letter-spacing:.04em">RES</span>';}},cftab:{n:4}},draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',reserve:'pile',tab:'piles:4'}},name:'Canfield',difficulty:'Medium / Hard',sel:'canfield',drawOption:true,hasStock:true,
   layout:layoutKlondike,render:renderCanfield,deal:function(){dealCanfield(shuffledDeck(52));},draw:cfDraw,hint:cfHint,auto:cfAuto,autoFinish:cfAutoFinish,
@@ -5807,9 +5799,8 @@ defGame({key:'canfield',slots:['stock','waste','cfound','reserve','cftab'],slotK
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Canfield rules',goal:'Build all four foundations up by suit for 13 cards each, starting from the rank of the first dealt foundation card (wrapping King to Ace).',sections:[
     ['The table',['13 cards go to the Reserve (top card face up), 1 card sets the starting foundation rank, and 4 columns start with 1 card each.']],
     ['Moving cards',['Build columns downward in alternating colors, wrapping Ace onto 2 and King onto Ace.','Whenever a column becomes empty, the top Reserve card fills it automatically. Once the Reserve is empty, any card or run can fill an empty column.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over 1 or 3 cards, with unlimited penalty-free recycles.']],
-    ['Scoring',['+10 per card to a foundation, +5 from waste or reserve to a column, -15 from a foundation back to a column.']],
-    ['Shortcuts',['Double-click a card to send it to the best place. Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to turn over 1 or 3 cards, with unlimited penalty-free recycles.']],
+    ['Scoring',['+10 per card to a foundation, +5 from waste or reserve to a column, -15 from a foundation back to a column.']]
   ]}});
 defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,draggable:true,cards:104,state:{cards:104,fields:{stock:'pile',waste:'pile',found:'piles:8',tab:'piles:10'}},name:'Forty Thieves',difficulty:'Hard',sel:'fortythieves',hasStock:true,
   layout:layoutSpider,render:renderForty,deal:dealForty,draw:ftDraw,hint:ftHint,auto:ftAuto,autoFinish:ftAutoFinish,
@@ -5820,9 +5811,8 @@ defGame({key:'forty',slots:['stock','waste','sfound','stab'],stockIcon:false,dra
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Forty Thieves rules',goal:'Move all 104 cards onto the eight foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Two decks (104 cards). Ten columns hold 4 face-up cards each; 64 cards remain in the stock.']],
     ['Moving cards',['Build columns downward by the SAME suit.','Only a single card can be moved at a time. Any card can fill an empty column.']],
-    ['The stock',['Click the stock (or press Spacebar) to turn over 1 card onto the waste pile. The stock cannot be recycled.']],
-    ['Scoring',['+10 per card to a foundation, +5 from waste to a column, -15 from a foundation back to a column.']],
-    ['Shortcuts',['Double-click a card to send it to the best place. Press Spacebar to draw, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to turn over 1 card onto the waste pile. The stock cannot be recycled.']],
+    ['Scoring',['+10 per card to a foundation, +5 from waste to a column, -15 from a foundation back to a column.']]
   ]}});
 defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:true,state:{cards:52,fields:{stock:'pile',tab:'piles:7',done:'runs:13'}},name:'Scorpion',difficulty:'Hard',sel:'scorpion',hasStock:true,
   layout:layoutKlondike,render:renderScorpion,deal:function(){dealScorpion(shuffledDeck(52));},draw:scDraw,hint:scHint,auto:scAuto,autoFinish:scAutoFinish,
@@ -5833,9 +5823,8 @@ defGame({key:'scorpion',slots:['stock','found','tab'],stockIcon:false,draggable:
   resumable:function(d){return d.done.length<4;},rules:{title:'Scorpion rules',goal:'Build four complete runs from King down to Ace in the same suit.',sections:[
     ['The table',['Seven columns hold 7 cards each (columns 1–4 have 3 face-down cards; columns 5–7 are all face up). 3 reserve cards sit in the stock.']],
     ['Moving cards',['Build columns downward by the SAME suit.','Like Yukon, you can grab ANY face-up card and move it together with all cards on top of it.','Only a King (and the cards above it) can move into an empty column.']],
-    ['The stock',['Click the stock (or press Spacebar) to deal the 3 reserve cards face up onto the first three columns.']],
-    ['Scoring',['+100 per completed King-to-Ace run, +5 for turning a face-down card up.']],
-    ['Shortcuts',['Double-click a card to move it to a valid column. Press Spacebar to deal the reserve, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to deal the 3 reserve cards face up onto the first three columns.']],
+    ['Scoring',['+100 per completed King-to-Ace run, +5 for turning a face-down card up.']]
   ]}});
 defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){return '<span class="k" style="font-size:calc(var(--cw)*.2);letter-spacing:.05em">HOLE</span>';}}},state:{cards:52,fields:{fans:'piles:17',hole:'pile'}},name:'Black Hole',difficulty:'Medium',sel:'blackhole',
   layout:layoutBlackHole,render:renderBlackHole,deal:function(){dealBlackHole(shuffledDeck(52));},hint:bhHint,
@@ -5844,8 +5833,7 @@ defGame({key:'blackhole',slots:['bhole'],slotKinds:{bhole:{n:1,html:function(){r
   resumable:function(d){return d.fans.some(function(c){return c.length>0;});},rules:{title:'Black Hole rules',goal:'Move all 51 cards from the 17 fans into the central Black Hole.',sections:[
     ['The table',['The Ace of Spades starts in the center Black Hole. The remaining 51 cards are dealt face up into 17 fans of 3 cards each.']],
     ['How to play',['Only the top card of each fan is playable.','Click a playable card that is one rank higher or lower than the top card of the Black Hole. Suits do not matter, and Kings wrap around to Aces.']],
-    ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']],
-    ['Shortcuts',['Press U to undo and H for a hint.']]
+    ['Scoring',['+10 per card played into the Black Hole, +100 bonus for clearing all 17 fans.']]
   ]}});
 defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fields:{stock:'pile',waste:'pile',found:'piles:4',tab:'piles:7'}},stuckCheck:stuckCheckFor('No further progress is possible from this position.'),name:'Russian Solitaire',difficulty:'Hard',sel:'russian',
   layout:layoutKlondike,render:renderYukon,deal:function(){dealRussian(shuffledDeck(52));},hint:rsHint,auto:rsAuto,autoFinish:tableauAutoFinish,
@@ -5854,8 +5842,7 @@ defGame({key:'russian',slots:['found','tab'],draggable:true,state:{cards:52,fiel
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Russian Solitaire rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Dealt just like Yukon: 7 columns with no stock. Column 1 has 1 face-up card; columns 2–7 have 1 to 6 face-down cards topped by 5 face-up cards.']],
     ['Moving cards',['Build columns downward by the SAME suit (unlike Yukon, which alternates colors).','You can grab ANY face-up card and move it together with all cards on top of it.','Only a King (and the cards above it) can move into an empty column.']],
-    ['Scoring',['+10 per card to a foundation, +5 for revealing a face-down card, -15 from a foundation back to a column.']],
-    ['Shortcuts',['Double-click a card to send it to the best place. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 per card to a foundation, +5 for revealing a face-down card, -15 from a foundation back to a column.']]
   ]}});
 defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},draggable:true,state:{cards:52,fields:{cells:'pile?:8',found:'piles:4',tab:'piles:8'}},name:'Eight Off',difficulty:'Medium',sel:'eightoff',
   layout:layoutEightOff,render:renderEightOff,deal:function(){dealEightOff(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
@@ -5864,8 +5851,7 @@ defGame({key:'eightoff',slots:['found','ecell','ftab'],slotKinds:{ecell:{n:8}},d
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Eight Off rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Eight columns hold 6 face-up cards each (48 cards). Four of the 8 free cells start occupied; four start empty.']],
     ['Moving cards',['Build columns downward by the SAME suit. Only a King (or same-suit run starting with a King) can fill an empty column.','You can drag a same-suit descending run up to (empty cells + 1) × 2^(empty columns) cards.']],
-    ['Scoring',['+10 for every card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 for every card sent to a foundation.']]
   ]}});
 defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{cards:52,fields:{cells:'pile?:4',found:'piles:4',tab:'piles:10'}},name:'Seahaven Towers',difficulty:'Medium',sel:'seahaven',
   layout:layoutSpider,render:renderSeahaven,deal:function(){dealSeahaven(shuffledDeck(52));},hint:eoHint,auto:eoAuto,autoFinish:eoAutoFinish,
@@ -5874,8 +5860,7 @@ defGame({key:'seahaven',slots:['found','fcell','stab'],draggable:true,state:{car
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Seahaven Towers rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['Ten columns hold 5 face-up cards each (50 cards). Two of the 4 free cells start occupied; two start empty.']],
     ['Moving cards',['Build columns downward by the SAME suit. Only a King (or same-suit run starting with a King) can fill an empty column.','You can drag a same-suit descending run up to (empty cells + 1) × 2^(empty columns) cards.']],
-    ['Scoring',['+10 for every card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation, column, or free cell. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 for every card sent to a foundation.']]
   ]}});
 defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp:{n:4,html:function(f){return '<svg class="wm" viewBox="0 0 100 100" aria-hidden="true"><use href="#s'+f+'"/></svg>';}},bfoundDown:{n:4,html:function(){return '<span class="k">K</span>';}},btab:{n:13}},draggable:true,state:{cards:52,fields:{foundUp:'piles:4',foundDown:'piles:4',tab:'piles:13'}},name:'Bisley',difficulty:'Medium',sel:'bisley',
   layout:layoutBisley,render:renderBisley,deal:function(){dealBisley(shuffledDeck(52));},hint:bisHint,auto:bisAuto,autoFinish:bisAutoFinish,
@@ -5884,8 +5869,7 @@ defGame({key:'bisley',slots:['bfoundUp','bfoundDown','btab'],slotKinds:{bfoundUp
   resumable:function(d){for(var f=0;f<4;f++)if(d.foundUp[f].length+d.foundDown[f].length<13)return true;return false;},rules:{title:'Bisley rules',goal:'Move all 52 cards onto the four Ace-up and four King-down foundations until each suit meets in the middle.',sections:[
     ['The table',['The four Aces start in the top-left foundations. The remaining 48 cards are dealt face up into 13 columns.']],
     ['Moving cards',['Only the top card of each column can move. Build columns either UP or DOWN by the SAME suit.','Empty columns cannot be filled.','Foundations on the left build up from Ace; foundations on the right build down from King in the matching suit.']],
-    ['Scoring',['+10 per card sent to a foundation, +100 bonus for clearing the table.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation or column. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 per card sent to a foundation, +100 bonus for clearing the table.']]
   ]}});
 defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:true,state:{cards:52,fields:{found:'piles:4',tab:'piles:8'}},name:'Beleaguered Castle',difficulty:'Medium',sel:'castle',
   layout:layoutCastle,render:renderCastle,deal:function(){dealCastle(shuffledDeck(52));},hint:casHint,auto:casAuto,autoFinish:casAutoFinish,
@@ -5894,8 +5878,7 @@ defGame({key:'castle',slots:['found','ctab'],slotKinds:{ctab:{n:8}},draggable:tr
   resumable:function(d){return !d.found.every(full13);},rules:{title:'Beleaguered Castle rules',goal:'Move all 52 cards onto the four center foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['The four Aces start in the center. The remaining 48 cards are dealt face up into 8 flanking rows of 6 cards each.']],
     ['Moving cards',['Only the outermost card of each row can move.','Build rows downward by rank regardless of suit. Any single card can fill an empty row.']],
-    ['Scoring',['+10 per card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation or row. Press U to undo and H for a hint.']]
+    ['Scoring',['+10 per card sent to a foundation.']]
   ]}});
 defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fields:{found:'piles:4',fans:'piles:18'}},name:'La Belle Lucie',difficulty:'Hard',sel:'belle',hasStock:true,stockCount:function(){return G.redeals||0;},
   layout:layoutBelle,render:renderBelle,deal:function(){dealBelle(shuffledDeck(52));},draw:belleRedeal,hint:belleHint,auto:belleAuto,autoFinish:belleAutoFinish,
@@ -5904,9 +5887,8 @@ defGame({key:'belle',slots:['stock','found'],draggable:true,state:{cards:52,fiel
   resumable:function(d){return !d.found.every(full13);},rules:{title:'La Belle Lucie rules',goal:'Move all 52 cards onto the four foundation stacks, each built up by suit from Ace to King.',sections:[
     ['The table',['All 52 cards are dealt face up into 17 fans of 3 cards and 1 fan of a single card.']],
     ['Moving cards',['Only the top card of each fan is playable. Build fans downward by the SAME suit. Empty fans cannot be filled.']],
-    ['Redeals',['Click the redeal slot (or press Spacebar) to gather, shuffle, and redeal the remaining fan cards into fans of 3 (up to 2 redeals).']],
-    ['Scoring',['+10 per card sent to a foundation.']],
-    ['Shortcuts',['Double-click a card to send it to a foundation or fan. Press Spacebar to redeal, U to undo, and H for a hint.']]
+    ['Redeals',['Click the redeal slot to gather, shuffle, and redeal the remaining fan cards into fans of 3 (up to 2 redeals).']],
+    ['Scoring',['+10 per card sent to a foundation.']]
   ]}});
 defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:false,state:{cards:52,fields:{stock:'pile',discard:'pile',tab:'piles:4'}},name:'Aces Up',difficulty:'Hard',sel:'acesup',hasStock:true,
   layout:layoutAcesUp,render:renderAcesUp,deal:function(){dealAcesUp(shuffledDeck(52));},draw:auDeal,hint:auHint,
@@ -5914,9 +5896,8 @@ defGame({key:'acesup',slots:['stock','atab'],slotKinds:{atab:{n:4}},stockIcon:fa
   winText:'Only the four Aces remain!',winStartX:function(id){return colX(1+S(id));},
   resumable:function(d){return d.stock.length>0||!d.tab.every(function(c){return c.length===1&&R(c[0])===1;});},rules:{title:'Aces Up rules',goal:'Discard all 48 non-Ace cards, leaving only the four Aces at the bottom of the four columns.',sections:[
     ['How to play',['If two or more top cards share the same suit, click the lower-ranked card to discard it (Aces are high).','Click any top card when there is an empty column to move it into the empty space.']],
-    ['The stock',['Click the stock (or press Spacebar) to deal 1 card onto each of the 4 columns.']],
-    ['Scoring',['+10 per card discarded, +100 bonus for leaving only the four Aces.']],
-    ['Shortcuts',['Press Spacebar to deal, U to undo, and H for a hint.']]
+    ['The stock',['Click the stock to deal 1 card onto each of the 4 columns.']],
+    ['Scoring',['+10 per card discarded, +100 bonus for leaving only the four Aces.']]
   ]}});
 defGame({key:'montecarlo',slots:['stock','waste'],state:{cards:52,fields:{grid:'pile?:25',stock:'pile',removed:'pile'}},name:'Monte Carlo',difficulty:'Hard',sel:'montecarlo',hasStock:true,
   layout:layoutMonteCarlo,render:renderMonteCarlo,deal:function(){dealMonteCarlo(shuffledDeck(52));},draw:mcConsolidate,hint:mcHint,
@@ -5924,9 +5905,8 @@ defGame({key:'montecarlo',slots:['stock','waste'],state:{cards:52,fields:{grid:'
   winText:'The entire 5×5 grid is cleared.',winStartX:function(){return colX(0);},
   resumable:function(d){return d.stock.length>0||d.grid.some(function(v){return v>=0;});},rules:{title:'Monte Carlo rules',goal:'Remove all 52 cards in adjacent pairs of the same rank.',sections:[
     ['How to play',['25 cards are dealt face up into a 5×5 grid.','Click two cards of the SAME rank that touch horizontally, vertically, or diagonally to remove both.']],
-    ['Compact & Deal',['Click the stock (or press Spacebar) to slide remaining cards together to fill gaps and deal new cards from the stock.']],
-    ['Scoring',['+10 per pair removed, +100 bonus for clearing all 52 cards.']],
-    ['Shortcuts',['Press Spacebar to compact/deal, U to undo, and H for a hint.']]
+    ['Compact & Deal',['Click the stock to slide remaining cards together to fill gaps and deal new cards from the stock.']],
+    ['Scoring',['+10 per pair removed, +100 bonus for clearing all 52 cards.']]
   ]}});
 
 loadPrefs();
