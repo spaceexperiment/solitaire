@@ -113,10 +113,13 @@ body::before{
 .seg button[aria-pressed="true"]{background:var(--brass);color:#2a1a0c}
 .bar .stat span{color:var(--text)}
 .bar .stats{
-  padding:5px 12px;border-radius:10px;
+  padding:5px 12px;border-radius:10px;cursor:pointer;
   background:rgba(0,0,0,.045);border:1px solid rgba(0,0,0,.1);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
+  transition:background .15s ease,border-color .15s ease;
 }
+.bar .stats:hover{background:rgba(0,0,0,.085);border-color:rgba(0,0,0,.18)}
+.bar .stats:focus,.bar .stats:focus-visible{outline:none}
 
 .status{min-height:2.2rem;margin:8px 4px 6px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 12px;color:var(--muted);font-size:.86rem;text-align:center}
 .status #msg{
@@ -575,19 +578,19 @@ body::before{
   .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
   .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
   #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .stats{display:flex;flex-direction:column;width:100%;gap:4px;padding:6px 4px}
+  .bar .stats{display:flex;flex-direction:column;width:100%;gap:4px;padding:1px 0;background:none;border:0;box-shadow:none;border-radius:0}
   .stat{width:100%;min-width:0;flex:none;text-align:center}
   .stat span{font-size:.55rem}
   .stat b{font-size:.88rem}
-  .actions{display:flex;flex-direction:column;align-items:stretch;gap:4px;width:100%;flex:1 1 auto;min-height:0}
-  .action-sep{display:block;order:1;width:100%;height:1px;background:rgba(0,0,0,.16);margin:auto 0 2px;flex:0 0 auto}
+  .actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;flex:1 1 auto;min-height:0}
+  .action-sep{display:none}
   .actions .btn,.actions .seg{width:100%;flex:0 0 auto}
-  .actions #rules{order:2}
-  .actions #statsBtn{order:3}
-  .actions #settingsBtn{order:4}
+  .actions #rules{order:2;margin-top:auto}
+  .actions #settingsBtn{order:3}
   .btn{padding:.22rem .26rem;font-size:.64rem;min-height:28px;text-align:center;border-radius:7px}
-  .btn.icon-btn{padding:.22rem;min-width:0;width:100%}
-  .btn.icon-btn svg{width:14px;height:14px}
+  .btn.icon-btn{padding:.22rem .26rem;min-width:0;width:100%}
+  .btn.icon-btn svg{display:none}
+  .btn.icon-btn::after{content:attr(aria-label)}
   .seg button{flex:1;padding:.2rem .18rem;font-size:.6rem;min-height:26px}
   .main-col{
     display:flex;flex-direction:column;min-width:0;height:100%;
@@ -632,7 +635,7 @@ body::before{
         <svg class="game-picker-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <div class="stats" aria-label="Game statistics">
+    <div class="stats" id="statsTray" role="button" tabindex="0" aria-label="View player statistics" title="View stats">
       <div class="stat"><span>Score</span><b id="score">0</b></div>
       <div class="stat"><span>Moves</span><b id="moves">0</b></div>
       <div class="stat" id="streakStat" hidden><span>Streak</span><b id="streak">0</b></div>
@@ -646,13 +649,6 @@ body::before{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
           <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-        </svg>
-      </button>
-      <button class="btn icon-btn" id="statsBtn" type="button" aria-label="Stats" title="Stats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="20" x2="18" y2="10"/>
-          <line x1="12" y1="20" x2="12" y2="4"/>
-          <line x1="6" y1="20" x2="6" y2="14"/>
         </svg>
       </button>
       <button class="btn icon-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">
@@ -5328,8 +5324,9 @@ function showStats(){
   $('#statsModal').hidden=false;
   try{$('#sclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
-function hideStats(){$('#statsModal').hidden=true;$('#statsBtn').focus();}
-$('#statsBtn').addEventListener('click',function(){if(!$('#statsModal').hidden)hideStats();else showStats();});
+function hideStats(){$('#statsModal').hidden=true;$('#statsTray').focus();}
+$('#statsTray').addEventListener('click',function(){if(!$('#statsModal').hidden)hideStats();else showStats();});
+$('#statsTray').addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!$('#statsModal').hidden)hideStats();else showStats();}});
 $('#sclose').addEventListener('click',hideStats);
 $('#statsModal').addEventListener('click',function(e){if(e.target===this)hideStats();});
 $('#sreset').addEventListener('click',function(){
