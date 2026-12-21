@@ -58,8 +58,8 @@ body::before{
 }
 
 .bar{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;
-  padding:11px 15px;border-radius:14px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;
+  padding:7px 14px;border-radius:14px;
   background:linear-gradient(180deg,var(--walnut-2),var(--walnut));
   border:1px solid rgba(0,0,0,.15);
   box-shadow:0 6px 18px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.7);
@@ -111,13 +111,16 @@ body::before{
 .seg button{font:700 .76rem var(--font-ui);letter-spacing:.03em;color:var(--text);background:transparent;border:0;padding:.46rem .74rem;min-height:34px;cursor:pointer}
 .seg button+button{border-left:1px solid rgba(0,0,0,.18)}
 .seg button[aria-pressed="true"]{background:var(--brass);color:#2a1a0c}
-.bar .stat span{color:var(--text)}
 .bar .stats{
-  padding:5px 12px;border-radius:10px;cursor:pointer;
+  align-items:center;gap:14px;
+  padding:0 12px;min-height:36px;border-radius:10px;cursor:pointer;
   background:rgba(0,0,0,.045);border:1px solid rgba(0,0,0,.1);
   box-shadow:inset 0 1px 2px rgba(0,0,0,.06);
   transition:background .15s ease,border-color .15s ease;
 }
+.bar .stat{flex-direction:row;align-items:baseline;gap:5px;min-width:0}
+.bar .stat span{color:var(--text);font-size:.66rem;letter-spacing:.1em}
+.bar .stat b{font-size:1.08rem;line-height:1}
 .bar .stats:hover{background:rgba(0,0,0,.085);border-color:rgba(0,0,0,.18)}
 .bar .stats:focus,.bar .stats:focus-visible{outline:none}
 
@@ -578,10 +581,10 @@ body::before{
   .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
   .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
   #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bar .stats{display:flex;flex-direction:column;width:100%;gap:4px;padding:1px 0;background:none;border:0;box-shadow:none;border-radius:0}
-  .stat{width:100%;min-width:0;flex:none;text-align:center}
-  .stat span{font-size:.55rem}
-  .stat b{font-size:.88rem}
+  .bar .stats{display:flex;flex-direction:column;width:100%;min-height:0;gap:4px;padding:1px 0;background:none;border:0;box-shadow:none;border-radius:0}
+  .bar .stat{flex-direction:column;align-items:center;gap:0;width:100%;min-width:0;flex:none;text-align:center}
+  .bar .stat span{font-size:.55rem;letter-spacing:.14em}
+  .bar .stat b{font-size:.88rem;line-height:1.15}
   .actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;flex:1 1 auto;min-height:0}
   .action-sep{display:none}
   .actions .btn,.actions .seg{width:100%;flex:0 0 auto}
