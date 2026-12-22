@@ -64,7 +64,7 @@ body::before{
   border:1px solid rgba(0,0,0,.15);
   box-shadow:0 6px 18px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.7);
 }
-.brand{min-width:0;display:flex;align-items:center}
+.brand{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .game-picker{
   position:relative;display:inline-flex;align-items:center;gap:9px;
   padding:4px 12px 4px 11px;border-radius:12px;cursor:pointer;
@@ -596,7 +596,7 @@ body::before{
     gap:5px;padding:6px;border-radius:10px;height:100%;
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   }
-  .brand{width:100%}
+  .brand{width:100%;flex-direction:column;align-items:stretch;gap:7px}
   .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
   .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
   #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -656,6 +656,7 @@ body::before{
         <span id="gameName">Klondike</span>
         <svg class="game-picker-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
+      <button class="btn" id="new" type="button">New deal</button>
     </div>
     <div class="stats" id="statsTray" role="button" tabindex="0" aria-label="View player statistics" title="View stats">
       <div class="stat"><span>Score</span><b id="score">0</b></div>
@@ -663,7 +664,6 @@ body::before{
       <div class="stat" id="streakStat" hidden><span>Streak</span><b id="streak">0</b></div>
     </div>
     <div class="actions">
-      <button class="btn" id="new" type="button">New deal</button>
       <button class="btn" id="undo" type="button" disabled>Undo</button>
       <button class="btn" id="hint" type="button">Hint</button>
       <span class="action-sep" aria-hidden="true"></span>
