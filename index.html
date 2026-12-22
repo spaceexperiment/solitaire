@@ -458,14 +458,21 @@ body::before{
 #settingsModal .vol-slider{background:rgba(0,0,0,.2)}
 #settingsModal .vol-slider::-webkit-slider-thumb{background:var(--text);border-color:var(--walnut-2)}
 #settingsModal .vol-slider::-moz-range-thumb{background:var(--text);border-color:var(--walnut-2)}
-#settingsModal .swatch,#settingsModal .back-opt{
+#settingsModal .back-opt{
   background:rgba(0,0,0,.05);border-color:rgba(0,0,0,.2);color:var(--text);
 }
-#settingsModal .swatch:hover,#settingsModal .back-opt:hover{border-color:var(--text)}
-#settingsModal .swatch[aria-pressed="true"],#settingsModal .back-opt[aria-pressed="true"]{
+#settingsModal .back-opt:hover{border-color:var(--text)}
+#settingsModal .back-opt[aria-pressed="true"]{
   border-color:var(--text);box-shadow:0 0 0 1px var(--text);background:rgba(0,0,0,.1);
 }
-#settingsModal .swatch-box{border-color:rgba(0,0,0,.2)}
+#settingsModal .swatch{
+  padding:2px;border:2px solid transparent;border-radius:11px;background:transparent;box-shadow:none;
+}
+#settingsModal .swatch:hover{border-color:transparent;background:transparent;transform:none}
+#settingsModal .swatch[aria-pressed="true"]{
+  border-color:#d49b35;box-shadow:0 0 0 1px rgba(212,155,53,.35);background:transparent;
+}
+#settingsModal .swatch-box{border:0;border-radius:8px}
 #gamesModal .btn,#rulesModal .btn,#statsModal .btn,#settingsModal .btn{
   color:var(--text);border-color:rgba(0,0,0,.22);background:rgba(0,0,0,.05);
 }
@@ -519,7 +526,7 @@ body::before{
 .setting-label{font-weight:700;color:var(--text)}
 .setting-sub{font-size:.76rem;color:var(--muted);margin-top:2px}
 .face-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
-.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;margin-top:8px}
+.swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:8px}
 .swatch-sep{grid-column:1/-1;border:none;border-top:1px solid rgba(110,76,40,.28);margin:4px 0;width:100%}
 .swatch{
   border:1.5px solid rgba(226,184,106,.28);border-radius:10px;padding:6px;cursor:pointer;
@@ -528,7 +535,7 @@ body::before{
 }
 .swatch:hover{border-color:var(--brass);transform:translateY(-1px)}
 .swatch[aria-pressed="true"]{border-color:#ffe08a;box-shadow:0 0 0 1px #ffe08a;background:rgba(226,184,106,.16)}
-.swatch-box{width:100%;height:34px;border-radius:6px;border:1px solid rgba(255,255,255,.18)}
+.swatch-box{width:100%;height:76px;border-radius:6px;border:1px solid rgba(255,255,255,.18);background-size:cover;background-position:center;background-repeat:no-repeat}
 .back-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px;max-height:220px;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 .back-opt{
   border:1.5px solid rgba(226,184,106,.28);border-radius:10px;padding:5px;cursor:pointer;
@@ -746,13 +753,8 @@ body::before{
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
-    <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:8px;border-bottom:none;padding-top:2px">
-      <div>
-        <div class="setting-label">Theme</div>
-        <div class="setting-sub">Cohesive table wallpaper, card back, and card face pairs</div>
-      </div>
-      <div class="swatch-grid" id="themeGrid"></div>
-    </div>
+    <h3 style="margin-top:0">Theme</h3>
+    <div class="swatch-grid" id="themeGrid"></div>
 
     <h3>General Settings</h3>
     <div class="setting-row">
@@ -5381,14 +5383,10 @@ function buildSettingsGrids(){
   var tg=$('#themeGrid');
   if(tg){
     function renderSwatch(ct){
-      var boxBg='radial-gradient(circle at 35% 35%,'+ct.lit+','+ct.mid+' 55%,'+ct.deep+')';
-      var cardBg='linear-gradient(160deg,'+ct.back.c1+','+ct.back.c2+')';
-      var cardBorder=(ct.back&&ct.back.ink)?ct.back.ink:'#000';
-      return '<button type="button" class="swatch" data-themeid="'+ct.id+'" aria-pressed="false">'+
-        '<span class="swatch-box" style="background:'+boxBg+';display:flex;align-items:center;justify-content:center;gap:4px">'+
-        '<span style="width:14px;height:20px;border-radius:3px;border:1px solid '+cardBorder+';background:'+cardBg+'"></span>'+
-        '</span>'+
-        '<span>'+ct.n+'</span></button>';
+      var fallback='radial-gradient(circle at 35% 35%,'+ct.lit+','+ct.mid+' 55%,'+ct.deep+')';
+      var boxBg=ct.tableImg?"url('"+ct.tableImg+"'),"+fallback:fallback;
+      return '<button type="button" class="swatch" data-themeid="'+ct.id+'" aria-label="'+ct.n+'" title="'+ct.n+'" aria-pressed="false">'+
+        '<span class="swatch-box" style="background-image:'+boxBg+'"></span></button>';
     }
     tg.innerHTML=CUSTOM_THEMES.map(renderSwatch).join('');
   }
