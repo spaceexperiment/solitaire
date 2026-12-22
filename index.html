@@ -66,18 +66,16 @@ body::before{
 }
 .brand{min-width:0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .game-picker{
-  position:relative;display:inline-flex;align-items:center;gap:9px;
-  padding:4px 12px 4px 11px;border-radius:12px;cursor:pointer;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(226,184,106,.22));
-  border:1.5px solid rgba(110,78,24,.38);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 6px rgba(0,0,0,.08);
-  transition:border-color .15s ease,background .15s ease,box-shadow .15s ease;
-  font:800 clamp(1.02rem,2.1vw,1.25rem)/1.2 var(--font-display);letter-spacing:.01em;color:var(--brass-deep);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:.46rem .8rem;min-height:36px;border-radius:9px;cursor:pointer;
+  background:rgba(0,0,0,.05);
+  border:1px solid rgba(0,0,0,.22);
+  box-shadow:none;
+  transition:background .15s ease,border-color .15s ease;
+  font:700 .78rem var(--font-ui);letter-spacing:.03em;color:var(--text);
 }
 .game-picker:hover{
-  border-color:rgba(110,78,24,.65);
-  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(226,184,106,.34));
-  color:var(--text);
+  background:rgba(0,0,0,.11);
 }
 .game-picker-badge{
   width:24px;height:28px;border-radius:5px;flex:0 0 auto;
@@ -555,7 +553,7 @@ body::before{
     padding-right:max(8px,env(safe-area-inset-right,0px));
   }
   .bar{padding:8px 10px;gap:7px 10px;border-radius:12px}
-  .game-picker{padding:4px 9px;gap:7px}
+  .game-picker{padding:.36rem .56rem;font-size:.72rem;min-height:36px;gap:5px}
   .game-picker-badge{width:20px;height:24px;font-size:11px}
   .stats{gap:10px}
   .stat{min-width:2.5rem}
@@ -597,9 +595,10 @@ body::before{
     overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   }
   .brand{width:100%;flex-direction:column;align-items:stretch;gap:7px}
-  .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
+  .game-picker{width:100%;justify-content:space-between;padding:4px 4px 4px 5px;gap:2px;min-height:28px;border-radius:7px;font-weight:700}
   .game-picker-badge{display:none}
-  #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .game-picker-caret{width:8px;height:6px;margin-left:0}
+  #gameName{flex:1 1 auto;min-width:0;font-size:.68rem;font-weight:700;line-height:1.1;text-align:left;white-space:normal;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word}
   .bar .stats{display:flex;flex-direction:column;width:100%;min-height:0;gap:4px;padding:1px 0;margin:auto 0;background:none;border:0;box-shadow:none;border-radius:0}
   .bar .stat{flex-direction:column;align-items:center;gap:0;width:100%;min-width:0;flex:none;text-align:center}
   .bar .stat span{font-size:.55rem;letter-spacing:.14em}
@@ -654,7 +653,6 @@ body::before{
   <header class="bar">
     <div class="brand">
       <button type="button" class="game-picker" id="gameBtn" aria-label="Choose game" aria-haspopup="dialog">
-        <span class="game-picker-badge" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#s0"/></svg></span>
         <span id="gameName">Klondike</span>
         <svg class="game-picker-caret" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5L6 6.5L11 1.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
