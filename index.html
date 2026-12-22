@@ -598,22 +598,23 @@ body::before{
   }
   .brand{width:100%;flex-direction:column;align-items:stretch;gap:7px}
   .game-picker{width:100%;justify-content:space-between;padding:3px 6px;gap:4px;border-radius:9px}
-  .game-picker-badge{width:16px;height:20px;font-size:10px;flex:0 0 auto}
+  .game-picker-badge{display:none}
   #gameName{font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bar .stats{display:flex;flex-direction:column;width:100%;min-height:0;gap:4px;padding:1px 0;background:none;border:0;box-shadow:none;border-radius:0}
+  .bar .stats{display:flex;flex-direction:column;width:100%;min-height:0;gap:4px;padding:1px 0;margin:auto 0;background:none;border:0;box-shadow:none;border-radius:0}
   .bar .stat{flex-direction:column;align-items:center;gap:0;width:100%;min-width:0;flex:none;text-align:center}
   .bar .stat span{font-size:.55rem;letter-spacing:.14em}
   .bar .stat b{font-size:.88rem;line-height:1.15}
-  .actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;flex:1 1 auto;min-height:0}
-  .action-sep{display:none}
-  .actions .btn,.actions .seg{width:100%;flex:0 0 auto}
-  .actions #rules{order:2;margin-top:auto}
-  .actions #settingsBtn{order:3}
-  .actions #undo,.actions #hint{min-height:36px}
+  .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:end;gap:7px;width:100%;flex:0 0 auto;min-height:0}
+  .action-sep{display:block;grid-column:1 / -1;order:2;width:100%;height:1px;background:rgba(0,0,0,.18);margin:0}
+  .actions .btn,.actions .seg{width:100%}
+  .actions #undo{grid-column:1 / -1;order:0;margin-top:0;min-height:36px}
+  .actions #hint{grid-column:1 / -1;order:1;min-height:36px}
+  .actions #rules{order:3}
+  .actions #settingsBtn{order:4}
   .btn{padding:.22rem .26rem;font-size:.64rem;min-height:28px;text-align:center;border-radius:7px}
-  .btn.icon-btn{padding:.22rem .26rem;min-width:0;width:100%}
-  .btn.icon-btn svg{display:none}
-  .btn.icon-btn::after{content:attr(aria-label)}
+  .btn.icon-btn{padding:.22rem;min-width:0;width:100%;min-height:32px}
+  .btn.icon-btn svg{display:block;width:15px;height:15px}
+  .btn.icon-btn::after{content:none}
   .seg button{flex:1;padding:.2rem .18rem;font-size:.6rem;min-height:26px}
   .main-col{
     display:flex;flex-direction:column;min-width:0;height:100%;
