@@ -405,7 +405,7 @@ body::before{
 .modal ul{margin:0;padding-left:1.15rem;display:grid;gap:.4rem;color:var(--text);line-height:1.5}
 .modal li::marker{color:var(--brass)}
 .modal .close-btn{margin-top:1.25rem;width:100%}
-#rulesModal .panel,#settingsModal .panel{padding-top:0}
+#gamesModal .panel,#rulesModal .panel,#settingsModal .panel{padding-top:0}
 .modal-head{
   position:sticky;top:0;z-index:2;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -701,10 +701,14 @@ body::before{
 
 <div class="modal" id="gamesModal" hidden>
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="gtitle">
-    <h2 id="gtitle">Choose Game</h2>
+    <div class="modal-head">
+      <h2 id="gtitle">Choose Game</h2>
+      <button class="btn icon-btn modal-x" id="gclose" type="button" aria-label="Close" title="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
     <p id="gamesWarn" class="games-warn" hidden></p>
     <div class="game-grid" id="gamesGrid"></div>
-    <button class="btn primary close-btn" id="gclose" type="button">Close</button>
   </div>
 </div>
 
