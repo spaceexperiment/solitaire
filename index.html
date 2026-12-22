@@ -483,21 +483,25 @@ body::before{
 #gamesModal .btn.primary:hover:not(:disabled),#rulesModal .btn.primary:hover:not(:disabled),#statsModal .btn.primary:hover:not(:disabled),#settingsModal .btn.primary:hover:not(:disabled){
   opacity:.9;
 }
-.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
-.game-family{grid-column:1/-1;font:700 .66rem/1.2 var(--font-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
-.game-sep{grid-column:1/-1;border:none;border-top:1px solid rgba(0,0,0,.16);margin:4px 0;width:100%}
+.game-grid{display:flex;flex-direction:column;gap:4px}
+.game-family{font:700 .6rem/1.1 var(--font-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:2px 0 0}
+.game-sep{border:none;border-top:1px solid rgba(0,0,0,.16);margin:2px 0;width:100%}
 .game-opt{
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  border:1px solid rgba(0,0,0,.2);border-radius:10px;padding:9px 10px;cursor:pointer;
-  background:rgba(0,0,0,.05);color:var(--text);text-align:center;
-  font:700 .9rem/1.2 var(--font-display);transition:border-color .15s,background .15s,transform .12s;
+  display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;
+  border:1px solid rgba(0,0,0,.2);border-radius:8px;padding:6px 10px;cursor:pointer;
+  background:rgba(0,0,0,.05);color:var(--text);text-align:left;
+  font:700 .8rem/1.15 var(--font-display);transition:border-color .15s,background .15s;
 }
-.game-diff{font:600 .66rem/1.2 var(--font-ui);color:var(--muted);letter-spacing:.01em}
-.game-opt:hover{border-color:var(--text);background:rgba(0,0,0,.09);transform:translateY(-1px)}
+.game-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+.game-diff{font:700 .62rem/1.1 var(--font-ui);color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.game-opt:hover{border-color:var(--text);background:rgba(0,0,0,.09)}
 .game-opt[aria-pressed="true"]{border-color:var(--text);box-shadow:0 0 0 1px var(--text);background:rgba(0,0,0,.1)}
-.game-opt.has-opts{padding:8px 6px 6px;gap:4px}
-.game-sub-opts{display:flex;width:100%;border:1px solid rgba(0,0,0,.2);border-radius:6px;overflow:hidden;margin-top:2px;background:rgba(255,255,255,.35)}
-.game-sub-opts button{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font:700 .58rem/1 var(--font-ui);padding:5px 2px;white-space:nowrap;cursor:pointer;transition:background .12s}
+.game-opt.has-opts{padding:6px 10px}
+.game-sub-list{display:flex;flex-direction:column;gap:4px;margin-top:5px;padding-top:5px;border-top:1px solid rgba(0,0,0,.14)}
+.game-sub-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.game-sub-label{font:700 .66rem/1.1 var(--font-ui);color:var(--muted)}
+.game-sub-opts{display:inline-flex;flex:0 0 auto;border:1px solid rgba(0,0,0,.22);border-radius:6px;overflow:hidden;background:rgba(255,255,255,.35)}
+.game-sub-opts button{min-width:38px;border:0;background:transparent;color:var(--text);font:700 .62rem/1 var(--font-ui);padding:4px 8px;white-space:nowrap;cursor:pointer;transition:background .12s}
 .game-sub-opts button+button{border-left:1px solid rgba(0,0,0,.18)}
 .game-sub-opts button:hover{background:rgba(0,0,0,.08)}
 .game-sub-opts button[aria-pressed="true"]{background:var(--text);color:var(--walnut-2)}
@@ -581,7 +585,7 @@ body::before{
     max-width:100%;max-height:88dvh;border-radius:18px 18px 0 0;
     padding:18px 16px max(18px,env(safe-area-inset-bottom,0px));
   }
-  .game-opt,.modal .btn{min-height:44px}
+  .modal .btn{min-height:44px}
   #fullscreenBtn{display:none}
 }
 @media (pointer:coarse){#fullscreenBtn{display:none}}
@@ -812,62 +816,6 @@ body::before{
       </div>
     </div>
 
-    <h3>Game Specific</h3>
-    <div class="setting-row">
-      <div>
-        <div class="setting-label">Golf A–K Wrap</div>
-        <div class="setting-sub">Allow Aces on Kings and Kings on Aces in Golf</div>
-      </div>
-      <div class="seg" id="golfWrapSeg" role="group" aria-label="Golf wraparound toggle">
-        <button type="button" data-golfwrap="on" aria-pressed="false">On</button>
-        <button type="button" data-golfwrap="off" aria-pressed="true">Off</button>
-      </div>
-    </div>
-
-    <div class="setting-row">
-      <div>
-        <div class="setting-label">La Belle Lucie Merci</div>
-        <div class="setting-sub">Pull one buried card to the top of its fan after the last redeal</div>
-      </div>
-      <div class="seg" id="belleMerciSeg" role="group" aria-label="La Belle Lucie Merci toggle">
-        <button type="button" data-bellemerci="on" aria-pressed="false">On</button>
-        <button type="button" data-bellemerci="off" aria-pressed="true">Off</button>
-      </div>
-    </div>
-
-    <div class="setting-row">
-      <div>
-        <div class="setting-label">Forty Thieves Redeal</div>
-        <div class="setting-sub">Allow recycling the waste pile back to stock once</div>
-      </div>
-      <div class="seg" id="fortyRedealSeg" role="group" aria-label="Forty Thieves redeal toggle">
-        <button type="button" data-fortyredeal="on" aria-pressed="false">On</button>
-        <button type="button" data-fortyredeal="off" aria-pressed="true">Off</button>
-      </div>
-    </div>
-
-    <div class="setting-row">
-      <div>
-        <div class="setting-label">Forty Thieves Runs</div>
-        <div class="setting-sub">Move descending same-suit sequences together</div>
-      </div>
-      <div class="seg" id="fortySeqSeg" role="group" aria-label="Forty Thieves sequence move toggle">
-        <button type="button" data-fortyseq="on" aria-pressed="false">On</button>
-        <button type="button" data-fortyseq="off" aria-pressed="true">Off</button>
-      </div>
-    </div>
-
-    <div class="setting-row" style="border-bottom:none">
-      <div>
-        <div class="setting-label">Pyramid Redeals</div>
-        <div class="setting-sub">Maximum times the waste pile can recycle</div>
-      </div>
-      <div class="seg" id="pyrRedealsSeg" role="group" aria-label="Pyramid redeal limit">
-        <button type="button" data-pyrredeals="0" aria-pressed="false">0</button>
-        <button type="button" data-pyrredeals="2" aria-pressed="true">2</button>
-        <button type="button" data-pyrredeals="-1" aria-pressed="false">∞</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -5410,19 +5358,19 @@ function syncSettingsUI(){
   document.querySelectorAll('#singleClickSeg button').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.singleclick==='on')===prefs.singleClick));
   });
-  document.querySelectorAll('#golfWrapSeg button').forEach(function(b){
+  document.querySelectorAll('#gamesGrid button[data-golfwrap]').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.golfwrap==='on')===prefs.golfWrap));
   });
-  document.querySelectorAll('#belleMerciSeg button').forEach(function(b){
+  document.querySelectorAll('#gamesGrid button[data-bellemerci]').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.bellemerci==='on')===prefs.belleMerci));
   });
-  document.querySelectorAll('#fortyRedealSeg button').forEach(function(b){
+  document.querySelectorAll('#gamesGrid button[data-fortyredeal]').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.fortyredeal==='on')===prefs.fortyRedeal));
   });
-  document.querySelectorAll('#fortySeqSeg button').forEach(function(b){
+  document.querySelectorAll('#gamesGrid button[data-fortyseq]').forEach(function(b){
     b.setAttribute('aria-pressed',String((b.dataset.fortyseq==='on')===prefs.fortySeq));
   });
-  document.querySelectorAll('#pyrRedealsSeg button').forEach(function(b){
+  document.querySelectorAll('#gamesGrid button[data-pyrredeals]').forEach(function(b){
     b.setAttribute('aria-pressed',String(+b.dataset.pyrredeals===prefs.pyrRedeals));
   });
 }
@@ -5465,38 +5413,6 @@ document.querySelectorAll('#stockHighlightSeg button').forEach(function(b){
     prefs.stockHighlight=(b.dataset.stockhighlight==='on');
     savePrefs();syncSettingsUI();
     syncStockHint();
-  });
-});
-document.querySelectorAll('#golfWrapSeg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    prefs.golfWrap=(b.dataset.golfwrap==='on');
-    savePrefs();syncSettingsUI();
-    if(G&&G.mode==='golf')golfAfter();
-  });
-});
-document.querySelectorAll('#belleMerciSeg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    prefs.belleMerci=(b.dataset.bellemerci==='on');
-    savePrefs();syncSettingsUI();
-    if(G&&G.mode==='belle')belleAfter();
-  });
-});
-document.querySelectorAll('#fortyRedealSeg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    prefs.fortyRedeal=(b.dataset.fortyredeal==='on');
-    savePrefs();syncSettingsUI();
-  });
-});
-document.querySelectorAll('#fortySeqSeg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    prefs.fortySeq=(b.dataset.fortyseq==='on');
-    savePrefs();syncSettingsUI();
-  });
-});
-document.querySelectorAll('#pyrRedealsSeg button').forEach(function(b){
-  b.addEventListener('click',function(){
-    prefs.pyrRedeals=+b.dataset.pyrredeals;
-    savePrefs();syncSettingsUI();
   });
 });
 $('#loseUndo').addEventListener('click',function(){undo();});
@@ -5554,21 +5470,43 @@ function buildGameSelect(){
     html+='<div class="game-family">'+grp.label+'</div>';
     html+=grp.keys.map(function(k){
       var g=GAMES[k],diff=g.difficulty?'<span class="game-diff">'+g.difficulty+'</span>':'';
-      var sub='';
+      var rows=[];
       if(g.drawOption){
-        sub='<div class="game-sub-opts" role="group" aria-label="Cards drawn from the stock">'+
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Draw</span><div class="game-sub-opts" role="group" aria-label="Cards drawn from the stock">'+
           '<button type="button" data-draw="1" aria-pressed="'+String(drawMode===1)+'">Draw 1</button>'+
-          '<button type="button" data-draw="3" aria-pressed="'+String(drawMode===3)+'">Draw 3</button></div>';
+          '<button type="button" data-draw="3" aria-pressed="'+String(drawMode===3)+'">Draw 3</button></div></div>');
       }else if(g.suitOption){
-        sub='<div class="game-sub-opts" role="group" aria-label="Number of suits">'+
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Suits</span><div class="game-sub-opts" role="group" aria-label="Number of suits">'+
           '<button type="button" data-suits="1" aria-pressed="'+String(suits===1)+'">1 suit</button>'+
           '<button type="button" data-suits="2" aria-pressed="'+String(suits===2)+'">2 suits</button>'+
-          '<button type="button" data-suits="4" aria-pressed="'+String(suits===4)+'">4 suits</button></div>';
+          '<button type="button" data-suits="4" aria-pressed="'+String(suits===4)+'">4 suits</button></div></div>');
       }
-      if(sub){
-        return '<div class="game-opt has-opts" role="button" tabindex="0" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'"><span class="game-title">'+g.name+'</span>'+diff+sub+'</div>';
+      if(k==='golf'){
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">A–K Wrap</span><div class="game-sub-opts" role="group" aria-label="Golf wraparound toggle">'+
+          '<button type="button" data-golfwrap="on" aria-pressed="'+String(!!prefs.golfWrap)+'">On</button>'+
+          '<button type="button" data-golfwrap="off" aria-pressed="'+String(!prefs.golfWrap)+'">Off</button></div></div>');
+      }else if(k==='belle'){
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Merci</span><div class="game-sub-opts" role="group" aria-label="La Belle Lucie Merci toggle">'+
+          '<button type="button" data-bellemerci="on" aria-pressed="'+String(!!prefs.belleMerci)+'">On</button>'+
+          '<button type="button" data-bellemerci="off" aria-pressed="'+String(!prefs.belleMerci)+'">Off</button></div></div>');
+      }else if(k==='forty'){
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Redeal</span><div class="game-sub-opts" role="group" aria-label="Forty Thieves redeal toggle">'+
+          '<button type="button" data-fortyredeal="on" aria-pressed="'+String(!!prefs.fortyRedeal)+'">On</button>'+
+          '<button type="button" data-fortyredeal="off" aria-pressed="'+String(!prefs.fortyRedeal)+'">Off</button></div></div>');
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Runs</span><div class="game-sub-opts" role="group" aria-label="Forty Thieves sequence move toggle">'+
+          '<button type="button" data-fortyseq="on" aria-pressed="'+String(!!prefs.fortySeq)+'">On</button>'+
+          '<button type="button" data-fortyseq="off" aria-pressed="'+String(!prefs.fortySeq)+'">Off</button></div></div>');
+      }else if(k==='pyramid'){
+        rows.push('<div class="game-sub-row"><span class="game-sub-label">Redeals</span><div class="game-sub-opts" role="group" aria-label="Pyramid redeal limit">'+
+          '<button type="button" data-pyrredeals="0" aria-pressed="'+String(prefs.pyrRedeals===0)+'">0</button>'+
+          '<button type="button" data-pyrredeals="2" aria-pressed="'+String(prefs.pyrRedeals===2)+'">2</button>'+
+          '<button type="button" data-pyrredeals="-1" aria-pressed="'+String(prefs.pyrRedeals===-1)+'">∞</button></div></div>');
       }
-      return '<button type="button" class="game-opt" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'"><span class="game-title">'+g.name+'</span>'+diff+'</button>';
+      var head='<div class="game-row-head"><span class="game-title">'+g.name+'</span>'+diff+'</div>';
+      if(rows.length){
+        return '<div class="game-opt has-opts" role="button" tabindex="0" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'">'+head+'<div class="game-sub-list">'+rows.join('')+'</div></div>';
+      }
+      return '<button type="button" class="game-opt" data-mode="'+k+'" aria-pressed="'+String(k===mode)+'">'+head+'</button>';
     }).join('');
   });
   grid.innerHTML=html;
@@ -5576,7 +5514,7 @@ function buildGameSelect(){
 function showGames(){
   closeAllModals();
   $('#gamesWarn').hidden=true;$('#gamesWarn').textContent='';
-  syncModeUI();
+  syncModeUI();syncSettingsUI();
   $('#gamesModal').hidden=false;
   try{$('#gclose').focus({preventScroll:true});}catch(err){dbg('ignored',err);}
 }
@@ -5608,6 +5546,16 @@ $('#gamesGrid').addEventListener('click',function(e){
     }
     return;
   }
+  var subGW=e.target.closest('button[data-golfwrap]');
+  if(subGW){prefs.golfWrap=(subGW.dataset.golfwrap==='on');savePrefs();syncSettingsUI();if(G&&G.mode==='golf')golfAfter();return;}
+  var subBM=e.target.closest('button[data-bellemerci]');
+  if(subBM){prefs.belleMerci=(subBM.dataset.bellemerci==='on');savePrefs();syncSettingsUI();if(G&&G.mode==='belle')belleAfter();return;}
+  var subFR=e.target.closest('button[data-fortyredeal]');
+  if(subFR){prefs.fortyRedeal=(subFR.dataset.fortyredeal==='on');savePrefs();syncSettingsUI();return;}
+  var subFS=e.target.closest('button[data-fortyseq]');
+  if(subFS){prefs.fortySeq=(subFS.dataset.fortyseq==='on');savePrefs();syncSettingsUI();return;}
+  var subPR=e.target.closest('button[data-pyrredeals]');
+  if(subPR){prefs.pyrRedeals=+subPR.dataset.pyrredeals;savePrefs();syncSettingsUI();return;}
   var subSuit=e.target.closest('button[data-suits]');
   if(subSuit){
     var sn=+subSuit.dataset.suits;
