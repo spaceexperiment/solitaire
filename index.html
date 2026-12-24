@@ -49,10 +49,10 @@ body::before{
 }
 [hidden]{display:none!important}
 .app{
-  max-width:1208px;height:100%;margin:0 auto;
-  overflow-y:auto;overflow-x:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch;
+  max-width:none;width:100%;height:100%;margin:0 auto;
+  overflow:visible;
   padding-top:max(14px,env(safe-area-inset-top,0px));
-  padding-bottom:max(24px,env(safe-area-inset-bottom,0px));
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
   padding-left:max(14px,env(safe-area-inset-left,0px));
   padding-right:max(14px,env(safe-area-inset-right,0px));
 }
@@ -562,7 +562,7 @@ body::before{
 @media (max-width:560px){
   .app{
     padding-top:max(8px,env(safe-area-inset-top,0px));
-    padding-bottom:max(14px,env(safe-area-inset-bottom,0px));
+    padding-bottom:max(8px,env(safe-area-inset-bottom,0px));
     padding-left:max(8px,env(safe-area-inset-left,0px));
     padding-right:max(8px,env(safe-area-inset-right,0px));
   }
@@ -597,7 +597,7 @@ body::before{
     grid-template-columns:98px minmax(0,1fr);
     grid-template-rows:minmax(0,1fr);
     column-gap:8px;
-    overflow:hidden;
+    overflow:visible;
     padding-top:max(5px,env(safe-area-inset-top,0px));
     padding-bottom:max(5px,env(safe-area-inset-bottom,0px));
     padding-left:max(6px,env(safe-area-inset-left,0px));
@@ -631,7 +631,7 @@ body::before{
   .bar .seg button{flex:1;padding:.2rem .18rem;font-size:.6rem;min-height:26px}
   .main-col{
     display:flex;flex-direction:column;min-width:0;height:100%;
-    overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    overflow:visible;
   }
   .status{min-height:0;margin:0;gap:6px;font-size:.78rem}
   .status:has(#msg:not(:empty)),.status:has(#auto:not([hidden])){margin-bottom:4px}
@@ -1991,16 +1991,14 @@ function setBoardMetrics(cw,ch,bh){
   if(_mBh!==bh){_mBh=bh;board.style.height=bh+'px';}
 }
 function fitWidth(wMax,hMax,minW,deskFloor){
-  var shortLand=window.innerHeight<=520&&window.innerWidth>window.innerHeight;
-  var targetH=shortLand?Math.round(hMax*1.45):hMax;
-  var floor=shortLand?minW:deskFloor;
-  return Math.max(minW,Math.min(wMax,Math.max(targetH,floor)));
+  void minW;void deskFloor;
+  return Math.max(16,Math.min(wMax,hMax));
 }
 function layoutGolf(W,avail){
   var gg=Math.max(5,Math.round(W*.013));
   var gcw=Math.floor((W-gg*6)/7);
-  var gcwH=Math.floor((avail-gg*2.4)/(3.1*1.4));
-  gcw=fitWidth(gcw,gcwH,34,100);
+  var gcwH=Math.floor((avail-gg*2.4-12)/(3.08*1.4));
+  gcw=fitWidth(gcw,gcwH,30,100);
   var gch=Math.round(gcw*1.4);
   L={W:W,gap:gg,cw:gcw,ch:gch,tabY:gch+Math.round(gg*2.4),off:Math.floor((W-(7*gcw+6*gg))/2),du:gch*.27};
   setBoardMetrics(gcw,gch,L.tabY+gch+4*L.du+10);
@@ -2008,26 +2006,30 @@ function layoutGolf(W,avail){
 function layoutFree(W,avail){
   var fg=Math.max(4,Math.round(W*.01));
   var fcw=Math.floor((W-fg*7)/8);
-  var fcwH=Math.floor((avail-fg*2.4)/(5.4*1.4));
-  fcw=fitWidth(fcw,fcwH,30,70);
+  var fcwH=Math.floor((avail-fg*2.4-8)/(4.6*1.4));
+  fcw=fitWidth(fcw,fcwH,28,70);
   var fch=Math.round(fcw*1.4);
-  L={W:W,gap:fg,cw:fcw,ch:fch,tabY:fch+Math.round(fg*2.4),off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.27,allowed:fch*3.4};
-  setBoardMetrics(fcw,fch,L.tabY+L.allowed+fch+8);
+  var tabY=fch+Math.round(fg*2.4);
+  var allowed=Math.max(fch*1.6,avail-tabY-fch-8);
+  L={W:W,gap:fg,cw:fcw,ch:fch,tabY:tabY,off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.27,allowed:allowed};
+  setBoardMetrics(fcw,fch,tabY+allowed+fch+8);
 }
 function layoutSpider(W,avail){
   var sg=Math.max(4,Math.round(W*.009));
   var scw=Math.floor((W-sg*9)/10);
-  var scwH=Math.floor((avail-sg*3)/(5.3*1.4));
-  scw=fitWidth(scw,scwH,26,60);
+  var scwH=Math.floor((avail-sg*2.4-8)/(4.6*1.4));
+  scw=fitWidth(scw,scwH,24,60);
   var sch=Math.round(scw*1.4);
-  L={W:W,gap:sg,cw:scw,ch:sch,tabY:sch+Math.round(sg*2.4),off:Math.floor((W-(10*scw+9*sg))/2),du:sch*.26,dd:sch*.1,allowed:sch*3.3};
-  setBoardMetrics(scw,sch,L.tabY+L.allowed+sch+8);
+  var tabY=sch+Math.round(sg*2.4);
+  var allowed=Math.max(sch*1.6,avail-tabY-sch-8);
+  L={W:W,gap:sg,cw:scw,ch:sch,tabY:tabY,off:Math.floor((W-(10*scw+9*sg))/2),du:sch*.26,dd:sch*.1,allowed:allowed};
+  setBoardMetrics(scw,sch,tabY+allowed+sch+8);
 }
 function layoutTri(W,avail){
   var tg=Math.max(4,Math.round(W*.009));
   var tcw=Math.floor((W-tg*9)/10);
-  var tcwH=Math.floor((avail-tg*2.5)/(3.5*1.4));
-  tcw=fitWidth(tcw,tcwH,26,64);
+  var tcwH=Math.floor((avail-tg*2.5-10)/(3.5*1.4));
+  tcw=fitWidth(tcw,tcwH,24,64);
   var tch=Math.round(tcw*1.4);
   L={W:W,gap:tg,cw:tcw,ch:tch,off:Math.floor((W-(10*tcw+9*tg))/2),deckY:Math.round(tch*2.5+tg*2.5)};
   setBoardMetrics(tcw,tch,L.deckY+tch+8);
@@ -2035,8 +2037,8 @@ function layoutTri(W,avail){
 function layoutPyramid(W,avail){
   var pg=Math.max(5,Math.round(W*.013));
   var pcw=Math.floor((W-pg*6)/7);
-  var pcwH=Math.floor((avail-pg*2)/(3.85*1.4));
-  pcw=fitWidth(pcw,pcwH,34,96);
+  var pcwH=Math.floor((avail-14)/(3.64*1.4));
+  pcw=fitWidth(pcw,pcwH,30,96);
   var pch=Math.round(pcw*1.4);
   L={W:W,gap:pg,cw:pcw,ch:pch,off:Math.floor((W-(7*pcw+6*pg))/2),rowStep:pch*.44};
   setBoardMetrics(pcw,pch,6*L.rowStep+pch+12);
@@ -2044,8 +2046,8 @@ function layoutPyramid(W,avail){
 function layoutBlackHole(W,avail){
   var bg=Math.max(5,Math.round(W*.014));
   var bcw=Math.floor((W-bg*5)/6);
-  var bcwH=Math.floor((avail-bg*2.8)/(4.14*1.4));
-  bcw=fitWidth(bcw,bcwH,36,92);
+  var bcwH=Math.floor((avail-bg*2.6-14)/(4.14*1.4));
+  bcw=fitWidth(bcw,bcwH,32,92);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.19);
   var rowH=bch+2*bdu+Math.round(bg*1.3);
@@ -2055,20 +2057,20 @@ function layoutBlackHole(W,avail){
 function layoutEightOff(W,avail){
   var fg=Math.max(4,Math.round(W*.01));
   var fcw=Math.floor((W-fg*7)/8);
-  var fcwH=Math.floor((avail-fg*3)/(5.8*1.4));
-  fcw=fitWidth(fcw,fcwH,30,70);
+  var fcwH=Math.floor((avail-fg*2.8-8)/(5.2*1.4));
+  fcw=fitWidth(fcw,fcwH,28,70);
   var fch=Math.round(fcw*1.4);
   var row1=fch+Math.round(fg*1.4);
   var tabY=2*row1;
-  var allowed=fch*2.8;
+  var allowed=Math.max(fch*1.6,avail-tabY-fch-8);
   L={W:W,gap:fg,cw:fcw,ch:fch,row1:row1,tabY:tabY,off:Math.floor((W-(8*fcw+7*fg))/2),du:fch*.26,allowed:allowed};
   setBoardMetrics(fcw,fch,tabY+allowed+fch+8);
 }
 function layoutBisley(W,avail){
   var bg=Math.max(4,Math.round(W*.01));
   var bcw=Math.floor((W-bg*7)/8);
-  var bcwH=Math.floor((avail-bg*2.8)/(4.65*1.4));
-  bcw=fitWidth(bcw,bcwH,30,72);
+  var bcwH=Math.floor((avail-bg*3.3-14)/(4.32*1.4));
+  bcw=fitWidth(bcw,bcwH,28,72);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.22);
   var rowH=bch+3*bdu+Math.round(bg*1.5);
@@ -2079,8 +2081,8 @@ function layoutBisley(W,avail){
 function layoutCastle(W,avail){
   var cg=Math.max(5,Math.round(W*.014));
   var ccw=Math.floor((W-cg*2)/5.8);
-  var ccwH=Math.floor((avail-cg*3)/(4.2*1.4));
-  ccw=fitWidth(ccw,ccwH,32,84);
+  var ccwH=Math.floor((avail-cg*3.9-12)/(4*1.4));
+  ccw=fitWidth(ccw,ccwH,30,84);
   var cch=Math.round(ccw*1.4);
   var rowH=cch+Math.round(cg*1.3);
   var totalW=Math.round(5.8*ccw+2*cg);
@@ -2092,8 +2094,8 @@ function layoutCastle(W,avail){
 function layoutBelle(W,avail){
   var bg=Math.max(5,Math.round(W*.013));
   var bcw=Math.floor((W-bg*5)/6);
-  var bcwH=Math.floor((avail-bg*3.4)/(5.2*1.4));
-  bcw=fitWidth(bcw,bcwH,34,82);
+  var bcwH=Math.floor((avail-bg*4.2-14)/(5.08*1.4));
+  bcw=fitWidth(bcw,bcwH,30,82);
   var bch=Math.round(bcw*1.4);
   var bdu=Math.round(bch*.18);
   var rowH=bch+2*bdu+Math.round(bg*1.2);
@@ -2104,17 +2106,18 @@ function layoutBelle(W,avail){
 function layoutAcesUp(W,avail){
   var ag=Math.max(5,Math.round(W*.015));
   var acw=Math.floor((W-ag*5)/6);
-  var acwH=Math.floor((avail-ag*2)/(4.2*1.4));
-  acw=fitWidth(acw,acwH,36,96);
+  var acwH=Math.floor((avail-12)/(3.8*1.4));
+  acw=fitWidth(acw,acwH,32,96);
   var ach=Math.round(acw*1.4);
-  L={W:W,gap:ag,cw:acw,ch:ach,off:Math.floor((W-(6*acw+5*ag))/2),du:ach*.26,allowed:ach*2.8};
-  setBoardMetrics(acw,ach,L.allowed+ach+12);
+  var allowed=Math.max(ach*1.6,avail-ach-12);
+  L={W:W,gap:ag,cw:acw,ch:ach,off:Math.floor((W-(6*acw+5*ag))/2),du:ach*.26,allowed:allowed};
+  setBoardMetrics(acw,ach,allowed+ach+12);
 }
 function layoutMonteCarlo(W,avail){
   var mg=Math.max(5,Math.round(W*.013));
   var mcw=Math.floor((W-mg*5)/6);
-  var mcwH=Math.floor((avail-mg*4)/(5*1.4));
-  mcw=fitWidth(mcw,mcwH,32,84);
+  var mcwH=Math.floor((avail-mg*4-12)/(5*1.4));
+  mcw=fitWidth(mcw,mcwH,30,84);
   var mch=Math.round(mcw*1.4);
   var rowH=mch+mg;
   L={W:W,gap:mg,cw:mcw,ch:mch,rowH:rowH,off:Math.floor((W-(6*mcw+5*mg))/2)};
@@ -2124,19 +2127,21 @@ function layoutMonteCarlo(W,avail){
 function layoutKlondike(W,avail){
   var gap=Math.max(5,Math.round(W*.013));
   var cw=Math.floor((W-gap*6)/7);
-  var cwH=Math.floor((avail-gap*2.4)/(4.9*1.4));
-  cw=fitWidth(cw,cwH,34,100);
+  var cwH=Math.floor((avail-gap*2.4-8)/(4.5*1.4));
+  cw=fitWidth(cw,cwH,30,100);
   var ch=Math.round(cw*1.4);
-  L={W:W,gap:gap,cw:cw,ch:ch,tabY:ch+Math.round(gap*2.4),off:Math.floor((W-(7*cw+6*gap))/2),du:ch*.27,dd:ch*.115,allowed:ch*3.3};
-  setBoardMetrics(cw,ch,L.tabY+L.allowed+ch+8);
+  var tabY=ch+Math.round(gap*2.4);
+  var allowed=Math.max(ch*1.6,avail-tabY-ch-8);
+  L={W:W,gap:gap,cw:cw,ch:ch,tabY:tabY,off:Math.floor((W-(7*cw+6*gap))/2),du:ch*.27,dd:ch*.115,allowed:allowed};
+  setBoardMetrics(cw,ch,tabY+allowed+ch+8);
 }
 function gameOf(g){return GAMES[(g&&g.mode)||'klondike'];}
 function metrics(){
   var W=board.clientWidth||320;
-  var scroller=board.parentElement,scrollTop=0;
-  while(scroller&&scroller!==document.body){scrollTop+=scroller.scrollTop||0;scroller=scroller.parentElement;}
-  var pageY=board.getBoundingClientRect().top+scrollTop;
-  var avail=window.innerHeight-pageY-10;
+  var appEl=document.querySelector('.app');
+  var padB=appEl?(parseFloat(getComputedStyle(appEl).paddingBottom)||8):10;
+  var pageY=Math.max(0,board.getBoundingClientRect().top);
+  var avail=Math.max(120,window.innerHeight-pageY-padB);
   gameOf(G).layout(W,avail);
 }
 
