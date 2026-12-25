@@ -3099,8 +3099,6 @@ function spiderDeal(){
   lift=new Set(moved.concat(got));
   SFX.flip();
   render();if(got.length&&G.done.length<8)burstFx(colX(2+G.done.length-1),0);spiderAfter();
-  say('Warning: Dealt 10 cards from stock (-1 pt penalty).',true);
-  showPenaltyPop(colX(0),0,'-1');
   setTimeout(function(){moved.forEach(function(i){els[i].style.removeProperty('--d');els[i].style.removeProperty('--fd');});},900);
 }
 function spiderMove(loc,tgt){
